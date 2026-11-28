@@ -28,10 +28,10 @@ class ShowcaseTests(unittest.TestCase):
             for mobile in (False,True):
                 source=p.render(theme,mobile);root=ET.fromstring(source)
                 scenes=[x for x in root.findall(NS+'g') if 'scene' in x.attrib.get('class','').split()]
-                self.assertEqual(len(scenes),4)
+                self.assertEqual(len(scenes),5)
                 self.assertIsNotNone(root.find(NS+'desc'))
                 self.assertIn('prefers-reduced-motion:reduce',source)
-                for label in ('DynamicIsland','HWMonitor','TorrentPlayer','BMSTU','EARLY MVP'):
+                for label in ('DynamicIsland','HWMonitor','TorrentPlayer','BMSTU','EARLY MVP','Activity'):
                     self.assertIn(label,source)
                 self.assertEqual(root.attrib['width'],'420' if mobile else '900')
     def test_corrupt_icon_preserves_last_good_output(self):
@@ -58,3 +58,31 @@ class ReadmeVersionTests(unittest.TestCase):
             self.assertIn('assets/b.svg?v='+p.content_version(root/'assets/b.svg'),readme.read_text())
             self.assertIn('keep ?v=abc',readme.read_text())
             self.assertEqual(p.sync_readme_versions(readme,root),0)
+
+
+class ActivitySceneTests(unittest.TestCase):
+    def test_activity_scene_uses_the_saved_calendar(self):
+        calendar=p.load_calendar(); cw=p.contribution_module(); days=cw.validate(calendar); info=cw.stats(days)
+        for theme in ('dark','light'):
+            for mobile in (False,True):
+                source=p.render(theme,mobile,calendar=calendar); root=ET.fromstring(source)
+                scene=[g for g in root.findall(NS+'g') if 's4' in g.attrib.get('class','').split()][0]
+                bars=[e for e in scene.iter(NS+'rect') if e.attrib.get('class')=='act-bar']
+                weeks=[w for w in cw.weekly(calendar) if w[2]]
+                self.assertEqual(len(bars),len(weeks))
+                texts=' '.join(e.text or '' for e in scene.iter(NS+'text'))
+                self.assertIn(f"{info['total']:,}",texts); self.assertIn(f"{info['active']} active days",texts)
+                self.assertIn('peak week',texts)
+                self.assertIn(f"{info['total']} contributions",source)
+    def test_demo_calendar_is_labelled_and_changes_output(self):
+        demo=p.contribution_module().demo()
+        source=p.render('dark',False,calendar=demo)
+        self.assertIn('synthetic demo',source); self.assertNotEqual(source,p.render('dark',False))
+    def test_removed_projects_are_not_mentioned(self):
+        for mobile in (False,True):
+            source=p.render('dark',mobile)
+            for word in ('voxel','transformer','MineAndCraft','gdf_ai'): self.assertNotIn(word,source)
+    def test_scene_timeline_covers_the_cycle_without_overlap(self):
+        self.assertEqual(p.SCENE_STARTS[0],0)
+        for a,b,length in zip(p.SCENE_STARTS,p.SCENE_STARTS[1:],p.SCENE_LENGTHS): self.assertEqual(a+length,b)
+        self.assertEqual(p.SCENE_STARTS[-1]+p.SCENE_LENGTHS[-1],p.CYCLE)

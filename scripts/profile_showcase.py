@@ -2,19 +2,22 @@
 """Render the self-contained profile showcase. No network or live metrics."""
 import argparse
 import base64
+import datetime
 import hashlib
 import html
+import importlib.util
+import json
 import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-# Scene lengths in seconds: identity, DynamicIsland, HWMonitor, TorrentPlayer.
-SCENE_LENGTHS = (5, 8, 4, 4)
+# Scene lengths in seconds: identity, DynamicIsland, HWMonitor, TorrentPlayer, Activity.
+SCENE_LENGTHS = (5, 7.5, 3.5, 3.5, 4)
 SCENE_STARTS = tuple(sum(SCENE_LENGTHS[:i]) for i in range(len(SCENE_LENGTHS)))
 CYCLE = sum(SCENE_LENGTHS)
 # DynamicIsland: three equal slots. Per slot: expand .35s, wait .1s, reveal .2s,
 # hold, fade .2s, contract .4s, rest .05s.
-ISLAND_HOLD = 1.2
+ISLAND_HOLD = 1.0
 ISLAND_SLOT = round(.35 + .1 + .2 + ISLAND_HOLD + .2 + .4 + .05, 6)
 assert ISLAND_SLOT * 3 + .5 <= SCENE_LENGTHS[1]
 
@@ -26,16 +29,24 @@ def pct(seconds):
 
 def timing_css():
     n = len(SCENE_LENGTHS)
-    i0, i1, i2, i3 = SCENE_STARTS[:4]
+    i1 = SCENE_STARTS[1]
     d0, d1 = SCENE_LENGTHS[0], SCENE_LENGTHS[1]
     c = f'{CYCLE}s'
     fade = .4
-    css = f'.scene{{opacity:0;animation:scene {c} ease-in-out infinite}}.s0{{opacity:1}}.s1{{animation-name:scene-island;animation-delay:{i1}s}}.s2{{animation-delay:{i2}s}}.s3{{animation-delay:{i3}s}}\n'
-    for name, d in (('scene', SCENE_LENGTHS[2]), ('scene-island', d1)):
-        css += f'@keyframes {name}{{0%{{opacity:0;transform:translateY(4px)}}{pct(fade)},{pct(d - fade)}{{opacity:1;transform:translateY(0)}}{pct(d)},100%{{opacity:0;transform:translateY(-4px)}}}}\n'
-    css += f'.chapter-progress{{stroke-dasharray:1;animation:chapter {c} linear infinite}}\n'
-    css += f'@keyframes chapter{{0%{{stroke-dashoffset:1}}{pct(SCENE_LENGTHS[2])},100%{{stroke-dashoffset:0}}}}\n'
-    css += f'.island-progress{{animation-name:chapter-island}}@keyframes chapter-island{{0%{{stroke-dashoffset:1}}{pct(d1)},100%{{stroke-dashoffset:0}}}}\n'
+    css = f'.scene{{opacity:0;animation:scene-0 {c} ease-in-out infinite}}.s0{{opacity:1}}'
+    css += ''.join(f'.s{i}{{animation-name:scene-{i};animation-delay:{SCENE_STARTS[i]:g}s}}' for i in range(1, n)) + '\n'
+    for i, d in enumerate(SCENE_LENGTHS):
+        css += f'@keyframes scene-{i}{{0%{{opacity:0;transform:translateY(4px)}}{pct(fade)},{pct(d - fade)}{{opacity:1;transform:translateY(0)}}{pct(d)},100%{{opacity:0;transform:translateY(-4px)}}}}\n'
+    css += f'.chapter-progress{{stroke-dasharray:1;animation:chapter-0 {c} linear infinite}}'
+    css += ''.join(f'.p{i}{{animation-name:chapter-{i}}}' for i in range(1, n)) + '\n'
+    for i, d in enumerate(SCENE_LENGTHS):
+        css += f'@keyframes chapter-{i}{{0%{{stroke-dashoffset:1}}{pct(d)},100%{{stroke-dashoffset:0}}}}\n'
+    # Activity scene: bars grow in as the scene appears.
+    a_start = SCENE_STARTS[4]
+    css += f'.act-bar{{transform-box:fill-box;transform-origin:50% 100%;animation:act-grow {c} cubic-bezier(.2,.7,.2,1) both infinite}}\n'
+    css += f'@keyframes act-grow{{0%{{opacity:0;transform:scaleY(.02)}}{pct(.15)}{{opacity:1}}{pct(1.1)},100%{{opacity:1;transform:scaleY(1)}}}}\n'
+    css += f'.act-peak{{animation:act-peak {c} ease both infinite;animation-delay:{a_start:g}s}}\n'
+    css += f'@keyframes act-peak{{0%,{pct(1.0)}{{opacity:0}}{pct(1.5)},100%{{opacity:1}}}}\n'
     # Identity entrance sequences share the cycle clock, so they replay on every loop.
     end, off = d0 - .14, d0
     css += f'/* All entrance sequences share the {c} cycle clock. */\n'
@@ -67,6 +78,23 @@ def text(x, y, value, size=14, cls='', extra=''):
     return f'<text x="{x}" y="{y}" font-size="{size}" class="{cls}" {extra}>{html.escape(str(value))}</text>'
 
 
+_CW = None
+
+
+def contribution_module():
+    """The contribution generator owns the calendar data model; reuse its helpers."""
+    global _CW
+    if _CW is None:
+        spec = importlib.util.spec_from_file_location('contribution_world', ROOT / 'scripts/contribution_world.py')
+        _CW = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(_CW)
+    return _CW
+
+
+def load_calendar(path=None):
+    return json.loads(Path(path or ROOT / 'assets/contribution-world/calendar.json').read_text(encoding='utf-8'))
+
+
 def image_uri(appdir, name):
     raw = (appdir / name).read_bytes()
     if not raw.startswith(b'\x89PNG\r\n\x1a\n'):
@@ -74,8 +102,13 @@ def image_uri(appdir, name):
     return 'data:image/png;base64,' + base64.b64encode(raw).decode('ascii')
 
 
-def render(theme, mobile=False, appdir=None):
+def render(theme, mobile=False, appdir=None, calendar=None):
     appdir = appdir or ROOT / 'assets/apps'
+    cw = contribution_module()
+    calendar = calendar if calendar is not None else load_calendar()
+    days = cw.validate(calendar)
+    weeks = cw.weekly(calendar)
+    info = cw.stats(days)
     icons = {name: image_uri(appdir, name + '.png') for name in ('dynamic-island', 'hwmonitor', 'clipshot')}
     w, h = (420, 620) if mobile else (900, 500)
     dark = theme == 'dark'
@@ -94,12 +127,13 @@ def render(theme, mobile=False, appdir=None):
         return b
     def frame(index,body,footer):
         bar=''
-        for j in range(4):
-            x=28+j*(w-56)/4
-            d=f'M{x:.1f} {h-37}h{(w-72)/4:.1f}'
+        count=len(SCENE_LENGTHS)
+        for j in range(count):
+            x=28+j*(w-56)/count
+            d=f'M{x:.1f} {h-37}h{(w-56)/count-4:.1f}'
             bar+=f'<path d="{d}" stroke="{line}" stroke-width="2"/>'
             if j==index:
-                bar+=f'<path class="chapter-progress {"island-progress" if index == 1 else ""}" d="{d}" pathLength="1" stroke="{accent}" stroke-width="2" style="animation-delay:{SCENE_STARTS[index]}s"/>'
+                bar+=f'<path class="chapter-progress p{index}" d="{d}" pathLength="1" stroke="{accent}" stroke-width="2" style="animation-delay:{SCENE_STARTS[index]}s"/>'
         return f'<g class="scene s{index}">{body}{bar}'+text(44,h-18,footer,9 if mobile else 10,'mono muted')+'</g>'
 
     body = rect(.5,.5,w-1,h-1,16,'background')
@@ -122,7 +156,7 @@ def render(theme, mobile=False, appdir=None):
         identity+=text(x,208,'macOS apps. Systems. Graphics. ML.',23,'muted')
         start,gap,keyx,valx=269,32,48,157
     identity+='</g>'
-    for i,(key,value) in enumerate([('study','CS @ BMSTU'),('native','Swift / SwiftUI / AppKit'),('exploring','Java / Python / C++'),('projects','apps, a voxel engine, a transformer')]):
+    for i,(key,value) in enumerate([('study','CS @ BMSTU'),('native','Swift / SwiftUI / AppKit'),('exploring','Java / Python / C++'),('projects','native macOS apps')]):
         identity+=f'<g class="intro-fact" style="animation-delay:{.48+i*.24:.2f}s">'+text(keyx,start+i*gap,key,11,'mono muted')+text(valx,start+i*gap,value,11 if mobile else 13,'mono')+'</g>'
     lx,ly,lw,lh=(112,418,196,116) if mobile else (620,162,220,157)
     identity+='<g class="intro-laptop">'
@@ -235,6 +269,47 @@ def render(theme, mobile=False, appdir=None):
         stage+=text(660,377,'EARLY MVP',11,'mono accent','letter-spacing="2"')
     body+=frame(3,stage,'TorrentPlayer / streaming · early MVP' if mobile else 'TorrentPlayer / streaming architecture · early MVP')
 
+    # Activity: real weekly totals from the saved GitHub calendar; nothing invented.
+    a_start = SCENE_STARTS[4]
+    demo = calendar.get('source') == 'synthetic-demo'
+    levels = ['#252c3c', '#6b6397', '#8175bb', '#a69bf7', '#d6cffb'] if dark else ['#dde2ed', '#b6acd9', '#9b8cc9', '#7c69b7', '#6756b3']
+    stage = heading(4, 'Activity', ['GitHub contributions', 'over the last year.'] if mobile else ['GitHub contributions over the last year.'])
+    card = (30, 192, 360, 211) if mobile else (52, 166, 536, 254)
+    x0, x1, base, maxh = (46, 374, 368, 128) if mobile else (74, 566, 378, 168)
+    stage += rect(*card, 12, 'outline')
+    stage += path(f'M{x0} {base + .5}H{x1}')
+    count_weeks = len(weeks)
+    pitch = (x1 - x0) / count_weeks
+    barw = max(2.0, pitch * .62)
+    peak = max(total for *_, total in weeks)
+    for index, (first, last, total) in enumerate(weeks):
+        bx = x0 + index * pitch + (pitch - barw) / 2
+        if total:
+            bh = cw.bar_height(total, peak, maxh)
+            level = min(4, 1 + int(4 * (total - 1) / peak))
+            stage += f'<rect class="act-bar" x="{bx:.2f}" y="{base - bh:.2f}" width="{barw:.2f}" height="{bh:.2f}" rx="1.6" fill="{levels[level]}" style="animation-delay:{a_start + index * .03:.2f}s"/>'
+        else:
+            stage += f'<rect x="{bx:.2f}" y="{base - 1.2:.2f}" width="{barw:.2f}" height="1.2" fill="{line}"/>'
+    for index, name in cw.month_labels(weeks):
+        stage += path(f'M{x0 + index * pitch + pitch / 2:.2f} {base + 4}v4') + text(f'{x0 + index * pitch:.2f}', base + 22, name, 9, 'mono muted')
+    if peak:
+        pi = next(i for i, (*_, t) in enumerate(weeks) if t == peak)
+        px_ = min(max(x0 + pi * pitch + pitch / 2, x0 + 52), x1 - 52)
+        stage += text(f'{px_:.2f}', f'{base - cw.bar_height(peak, peak, maxh) - 10:.2f}', f'peak week · {peak}', 10, 'mono accent act-peak', 'text-anchor="middle"')
+    best = info['best']
+    best_text = f"best day {best['contributionCount']} · {datetime.date.fromisoformat(best['date']).strftime('%b %d')}" if best else 'no activity yet'
+    span = 'LAST 12 MONTHS' if info['days'] >= 360 else f"LAST {info['days']} DAYS"
+    streak_text = f"streak {info['streak']} day{'s' if info['streak'] != 1 else ''} · {info['last30']} in 30 days"
+    if mobile:
+        stage += text(28, 464, f"{info['total']:,} contributions · {info['active']} active days", 12, 'mono')
+        stage += text(28, 494, best_text, 13, 'muted')
+        stage += text(28, 530, 'GitHub / ' + span.lower(), 12, 'mono accent')
+    else:
+        stage += text(650, 185, span, 11, 'mono muted')
+        stage += text(650, 230, f"{info['total']:,} contributions", 15) + text(650, 269, f"{info['active']} active days", 15) + text(650, 308, best_text, 15)
+        stage += text(650, 376, streak_text, 12, 'mono muted')
+    body += frame(4, stage, 'Activity / ' + ('synthetic demo, not real activity' if demo else f"{days[0]['date']} — {days[-1]['date']} · GitHub snapshot"))
+
     css = f':root{{--fg:{fg};--muted:{muted};--line:{line};--accent:{accent};--panel:{panel};--bg:{bg}}}' + '''
 text{font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;fill:var(--fg)}
 .mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.strong{font-weight:650}
@@ -270,7 +345,7 @@ __TIMING__
 .intro-screen-sheen,.bus-packet,.stream-packet,.core-halo{display:none}
 }
 '''.replace('__TIMING__', timing_css())
-    desc='Egor, gdfaler. CS student at BMSTU. Native macOS apps, systems, graphics and machine learning. Cycles through identity and original schematic illustrations of DynamicIsland, HWMonitor and TorrentPlayer. These illustrate application capabilities, not live measurements. TorrentPlayer is an early MVP. Full text and project links are below the image.'
+    desc=('Egor, gdfaler. CS student at BMSTU. Native macOS apps, systems, graphics and machine learning. Cycles through identity, original schematic illustrations of DynamicIsland, HWMonitor and TorrentPlayer, and a weekly summary of GitHub contributions over the last year (' + f"{info['total']} contributions, {info['active']} active days, longest streak {info['streak']} days; " + ('synthetic demo data' if demo else 'saved GitHub snapshot') + '). The project illustrations show application capabilities, not live measurements. TorrentPlayer is an early MVP. Full text and project links are below the image.')
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-labelledby="title desc"><title id="title">gdfaler / projects under the hood</title><desc id="desc">{html.escape(desc)}</desc><defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="{line}" stroke-width=".45"/></pattern></defs><style>{css}</style>{body}</svg>'''
 
 
@@ -280,8 +355,8 @@ def badge(name, theme):
     bg, fg, line = ('#0d1017','#a69bf7','#30384b') if theme=='dark' else ('#f4f5fa','#6756b3','#bfc9dc')
     return f'<svg xmlns="http://www.w3.org/2000/svg" width="{width:.1f}" height="28" viewBox="0 0 {width:.1f} 28" role="img" aria-labelledby="title"><title id="title">{html.escape(name)} repository</title><rect x=".5" y=".5" width="{width-1:.1f}" height="27" rx="7" fill="{bg}" stroke="{line}"/><text x="12" y="18" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="12" fill="{fg}">{html.escape(name)}</text></svg>'
 
-def generate(out,appdir=None):
-    files={f'showcase-{theme}{"-mobile" if mobile else ""}.svg':render(theme,mobile,appdir) for theme in ('dark','light') for mobile in (False,True)}
+def generate(out,appdir=None,calendar=None):
+    files={f'showcase-{theme}{"-mobile" if mobile else ""}.svg':render(theme,mobile,appdir,calendar) for theme in ('dark','light') for mobile in (False,True)}
     for theme in ('dark','light'):
         for name in ('DynamicIsland','HWMonitor','TorrentPlayer','ClipShot'):
             files[f'link-{name.lower()}-{theme}.svg']=badge(name,theme)
@@ -320,8 +395,9 @@ def sync_readme_versions(readme=None, root=None):
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--output-dir',type=Path,default=ROOT/'assets/showcase')
+    p.add_argument('--calendar',type=Path,default=None,help='saved contribution calendar JSON (default: assets/contribution-world/calendar.json)')
     p.add_argument('--sync-only',action='store_true',help='only refresh README ?v= hashes (e.g. after regenerating Contribution World)')
     args=p.parse_args()
     if not args.sync_only:
-        generate(args.output_dir);print('Rendered showcase and project navigation SVGs.')
+        generate(args.output_dir,calendar=load_calendar(args.calendar));print('Rendered showcase and project navigation SVGs.')
     print(f'Updated {sync_readme_versions()} README image version(s).')
