@@ -12,13 +12,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 # Scene lengths in seconds: identity, DynamicIsland, HWMonitor, TorrentPlayer, Activity.
-SCENE_LENGTHS = (5, 7.5, 3.5, 3.5, 4)
+SCENE_LENGTHS = (6, 9.8, 5, 5, 6)
 SCENE_STARTS = tuple(sum(SCENE_LENGTHS[:i]) for i in range(len(SCENE_LENGTHS)))
 CYCLE = sum(SCENE_LENGTHS)
-# DynamicIsland: three equal slots. Per slot: expand .35s, wait .1s, reveal .2s,
-# hold, fade .2s, contract .4s, rest .05s.
-ISLAND_HOLD = 1.0
-ISLAND_SLOT = round(.35 + .1 + .2 + ISLAND_HOLD + .2 + .4 + .05, 6)
+# DynamicIsland: three equal slots. Per slot: expand, wait, reveal, hold, fade, contract, rest.
+EXPAND, WAIT, REVEAL, ISLAND_HOLD, FADE_OUT, CONTRACT, REST = .5, .1, .3, 1.3, .3, .5, .1
+ISLAND_SLOT = round(EXPAND + WAIT + REVEAL + ISLAND_HOLD + FADE_OUT + CONTRACT + REST, 6)
 assert ISLAND_SLOT * 3 + .5 <= SCENE_LENGTHS[1]
 
 
@@ -32,7 +31,7 @@ def timing_css():
     i1 = SCENE_STARTS[1]
     d0, d1 = SCENE_LENGTHS[0], SCENE_LENGTHS[1]
     c = f'{CYCLE}s'
-    fade = .4
+    fade = .7
     css = f'.scene{{opacity:0;animation:scene-0 {c} ease-in-out infinite}}.s0{{opacity:1}}'
     css += ''.join(f'.s{i}{{animation-name:scene-{i};animation-delay:{SCENE_STARTS[i]:g}s}}' for i in range(1, n)) + '\n'
     for i, d in enumerate(SCENE_LENGTHS):
@@ -44,25 +43,25 @@ def timing_css():
     # Activity scene: bars grow in as the scene appears.
     a_start = SCENE_STARTS[4]
     css += f'.act-bar{{transform-box:fill-box;transform-origin:50% 100%;animation:act-grow {c} cubic-bezier(.2,.7,.2,1) both infinite}}\n'
-    css += f'@keyframes act-grow{{0%{{opacity:0;transform:scaleY(.02)}}{pct(.15)}{{opacity:1}}{pct(1.1)},100%{{opacity:1;transform:scaleY(1)}}}}\n'
+    css += f'@keyframes act-grow{{0%{{opacity:0;transform:scaleY(.02)}}{pct(.3)}{{opacity:1}}{pct(1.9)},100%{{opacity:1;transform:scaleY(1)}}}}\n'
     css += f'.act-peak{{animation:act-peak {c} ease both infinite;animation-delay:{a_start:g}s}}\n'
-    css += f'@keyframes act-peak{{0%,{pct(1.0)}{{opacity:0}}{pct(1.5)},100%{{opacity:1}}}}\n'
+    css += f'@keyframes act-peak{{0%,{pct(3.7)}{{opacity:0}}{pct(4.3)},100%{{opacity:1}}}}\n'
     # Identity entrance sequences share the cycle clock, so they replay on every loop.
     end, off = d0 - .14, d0
     css += f'/* All entrance sequences share the {c} cycle clock. */\n'
-    css += f'.intro-kicker,.intro-subtitle,.intro-fact{{animation:intro-reveal {c} ease both infinite}}\n.intro-subtitle{{animation-delay:.22s}}\n'
-    css += f'@keyframes intro-reveal{{0%,{pct(.56)}{{opacity:0;transform:translateY(10px)}}{pct(1.4)},{pct(d0 - .28)}{{opacity:1;transform:translateY(0)}}{pct(off)},100%{{opacity:0;transform:translateY(-3px)}}}}\n'
+    css += f'.intro-kicker,.intro-subtitle,.intro-fact{{animation:intro-reveal {c} ease both infinite}}\n.intro-subtitle{{animation-delay:.3s}}\n'
+    css += f'@keyframes intro-reveal{{0%,{pct(.8)}{{opacity:0;transform:translateY(10px)}}{pct(2.0)},{pct(d0 - .28)}{{opacity:1;transform:translateY(0)}}{pct(off)},100%{{opacity:0;transform:translateY(-3px)}}}}\n'
     css += f'.name-mask{{animation:name-type {c} cubic-bezier(.22,.61,.36,1) infinite}}\n'
-    css += f'@keyframes name-type{{0%,{pct(.28)}{{width:0;opacity:0;transform:translateY(6px)}}{pct(2.24)},{pct(end)}{{width:230px;opacity:1;transform:translateY(0)}}{pct(off)},100%{{width:0;opacity:0}}}}\n'
+    css += f'@keyframes name-type{{0%,{pct(.4)}{{width:0;opacity:0;transform:translateY(6px)}}{pct(3.1)},{pct(end)}{{width:230px;opacity:1;transform:translateY(0)}}{pct(off)},100%{{width:0;opacity:0}}}}\n'
     css += f'.intro-trace,.intro-rule,.intro-wire{{stroke-dasharray:1;animation:trace {c} ease both infinite}}\n'
-    css += f'@keyframes trace{{0%,{pct(.28)}{{stroke-dashoffset:1}}{pct(2.24)},{pct(end)}{{stroke-dashoffset:0}}{pct(off)},100%{{stroke-dashoffset:1}}}}\n'
-    css += f'.intro-laptop{{animation:laptop-assemble {c} cubic-bezier(.2,.7,.2,1) both infinite;animation-delay:.1s;transform-box:fill-box;transform-origin:center}}\n'
-    css += f'@keyframes laptop-assemble{{0%,{pct(.56)}{{opacity:0;transform:translateY(22px) scale(.94)}}{pct(1.68)},{pct(end)}{{opacity:1;transform:translateY(0) scale(1)}}{pct(off)},100%{{opacity:0;transform:translateY(0) scale(1)}}}}\n'
+    css += f'@keyframes trace{{0%,{pct(.4)}{{stroke-dashoffset:1}}{pct(3.1)},{pct(end)}{{stroke-dashoffset:0}}{pct(off)},100%{{stroke-dashoffset:1}}}}\n'
+    css += f'.intro-laptop{{animation:laptop-assemble {c} cubic-bezier(.2,.7,.2,1) both infinite;animation-delay:.14s;transform-box:fill-box;transform-origin:center}}\n'
+    css += f'@keyframes laptop-assemble{{0%,{pct(.8)}{{opacity:0;transform:translateY(22px) scale(.94)}}{pct(2.4)},{pct(end)}{{opacity:1;transform:translateY(0) scale(1)}}{pct(off)},100%{{opacity:0;transform:translateY(0) scale(1)}}}}\n'
     css += f'.intro-app{{animation:app-arrive {c} cubic-bezier(.16,.9,.25,1) both infinite;transform-box:fill-box;transform-origin:center}}\n'
-    css += f'@keyframes app-arrive{{0%,{pct(.56)}{{opacity:0;transform:translateY(10px) scale(.94)}}{pct(2.24)},{pct(end)}{{opacity:1;transform:translateY(0) scale(1)}}{pct(off)},100%{{opacity:0;transform:translateY(0) scale(1)}}}}\n'
+    css += f'@keyframes app-arrive{{0%,{pct(.8)}{{opacity:0;transform:translateY(10px) scale(.94)}}{pct(3.1)},{pct(end)}{{opacity:1;transform:translateY(0) scale(1)}}{pct(off)},100%{{opacity:0;transform:translateY(0) scale(1)}}}}\n'
     # DynamicIsland: the notch contracts between three real feature modes.
     L, H = ISLAND_SLOT, ISLAND_HOLD
-    expand, contract_at, compact = .35, .35 + .1 + .2 + H + .2, L - .05
+    expand, contract_at, compact = EXPAND, EXPAND + WAIT + REVEAL + H + FADE_OUT, L - REST
     shell = f'0%,{pct(compact)},{pct(L)},{pct(L + compact)},{pct(2 * L)},{pct(2 * L + compact)},100%{{transform:scale(var(--compact-x),.25)}}'
     for k, scale in enumerate(('1,1', '.86,1', '.9,.65')):
         shell += f'{pct(k * L + expand)},{pct(k * L + contract_at)}{{transform:scale({scale})}}'
@@ -70,7 +69,7 @@ def timing_css():
     css += f'@keyframes notch-morph{{{shell}}}\n'
     css += f'.music-mode,.timer-mode,.alert-mode{{opacity:0;animation:feature-mode {c} ease both infinite}}\n'
     css += f'.music-mode{{animation-delay:{i1}s}}.timer-mode{{animation-delay:{i1 + L:g}s}}.alert-mode{{animation-delay:{i1 + 2 * L:g}s}}\n'
-    css += f'@keyframes feature-mode{{0%,{pct(.45)}{{opacity:0;transform:translateY(3px)}}{pct(.65)},{pct(.65 + H)}{{opacity:1;transform:translateY(0)}}{pct(.85 + H)},100%{{opacity:0;transform:translateY(-2px)}}}}\n'
+    css += f'@keyframes feature-mode{{0%,{pct(EXPAND + WAIT)}{{opacity:0;transform:translateY(3px)}}{pct(EXPAND + WAIT + REVEAL)},{pct(EXPAND + WAIT + REVEAL + H)}{{opacity:1;transform:translateY(0)}}{pct(EXPAND + WAIT + REVEAL + H + FADE_OUT)},100%{{opacity:0;transform:translateY(-2px)}}}}\n'
     return css
 
 
@@ -157,7 +156,7 @@ def render(theme, mobile=False, appdir=None, calendar=None):
         start,gap,keyx,valx=269,32,48,157
     identity+='</g>'
     for i,(key,value) in enumerate([('study','CS @ BMSTU'),('native','Swift / SwiftUI / AppKit'),('exploring','Java / Python / C++'),('projects','native macOS apps')]):
-        identity+=f'<g class="intro-fact" style="animation-delay:{.48+i*.24:.2f}s">'+text(keyx,start+i*gap,key,11,'mono muted')+text(valx,start+i*gap,value,11 if mobile else 13,'mono')+'</g>'
+        identity+=f'<g class="intro-fact" style="animation-delay:{.67+i*.34:.2f}s">'+text(keyx,start+i*gap,key,11,'mono muted')+text(valx,start+i*gap,value,11 if mobile else 13,'mono')+'</g>'
     lx,ly,lw,lh=(112,418,196,116) if mobile else (620,162,220,157)
     identity+='<g class="intro-laptop">'
     identity+=rect(lx,ly,lw,lh,9,'outline intro-trace','pathLength="1"')
@@ -171,7 +170,7 @@ def render(theme, mobile=False, appdir=None, calendar=None):
             tx=658+i*72
             identity+=path(f'M{lx+lw/2} {ly+lh+16}v4H{tx}v5','line intro-wire','pathLength="1"')
     for i,name in enumerate(('dynamic-island','hwmonitor','clipshot')):
-        identity+=f'<g class="intro-app" style="animation-delay:{.7+i*.22:.2f}s"><g class="app-float" style="animation-delay:-{i*.65:.2f}s">'+icon(name,(147.5 if mobile else 638)+i*(48 if mobile else 72),552 if mobile else 349,29 if mobile else 40)+'</g></g>'
+        identity+=f'<g class="intro-app" style="animation-delay:{.98+i*.31:.2f}s"><g class="app-float" style="animation-delay:-{i*.85:.2f}s">'+icon(name,(147.5 if mobile else 638)+i*(48 if mobile else 72),552 if mobile else 349,29 if mobile else 40)+'</g></g>'
     body+=frame(0,identity,'Egor / CS student at BMSTU')
 
     # DynamicIsland: schematic of real functions, without fictitious media metadata.
@@ -219,13 +218,13 @@ def render(theme, mobile=False, appdir=None, calendar=None):
     boxes=[(26,220,'temperature'),(292,220,'power'),(26,366,'processes'),(292,366,'frequency')] if mobile else [(48,192,'temperature'),(486,192,'power'),(48,346,'processes'),(486,346,'frequency')]
     for i,(bx,by,label) in enumerate(boxes):
         bw=102 if mobile else 134
-        stage+=rect(bx,by,bw,46,7,'outline sensor-node',f'style="animation-delay:-{i*.6:.1f}s"')+text(bx+bw/2,by+28,label,10 if mobile else 12,'mono','text-anchor="middle"')
+        stage+=rect(bx,by,bw,46,7,'outline sensor-node',f'style="animation-delay:-{i*.85:.1f}s"')+text(bx+bw/2,by+28,label,10 if mobile else 12,'mono','text-anchor="middle"')
         left=i%2==0;port=cx+(-core/2 if left else core/2);yy=cy+(-18 if i<2 else 18)
         edge=bx+bw if left else bx;mid=(port+edge)/2
         d=f'M{port} {yy}H{mid}V{by+23}H{edge}'
         stage+=path(d,'line')+path(d,'signal','stroke-width="1.8"')
         for packet in range(3):
-            stage+=f'<circle class="bus-packet" r="2.6" fill="{accent if packet%2==0 else green}" style="offset-path:path(\'{d}\');animation-delay:-{i*.41+packet*.83:.2f}s"/>'
+            stage+=f'<circle class="bus-packet" r="2.6" fill="{accent if packet%2==0 else green}" style="offset-path:path(\'{d}\');animation-delay:-{i*.57+packet*1.17:.2f}s"/>'
     if mobile:
         stage+=text(28,472,'SMC / IOReport / process statistics',12,'mono')
         stage+=text(28,503,'Temperatures, power and processes.',14,'muted')
@@ -241,10 +240,10 @@ def render(theme, mobile=False, appdir=None, calendar=None):
     px,py,step=(34,246,18) if mobile else (68,236,23)
     for row in range(4):
         for col in range(4):
-            stage+=rect(px+col*step,py+row*step,step-5,step-5,2,'piece '+('filled' if (col+row)%3 else ''),extra=f'style="animation-delay:-{(row*4+col)*.17:.2f}s"')
+            stage+=rect(px+col*step,py+row*step,step-5,step-5,2,'piece '+('filled' if (col+row)%3 else ''),extra=f'style="animation-delay:-{(row*4+col)*.25:.2f}s"')
     bx,by,bw,bh=(159,253,89,58) if mobile else (253,248,112,69)
     stage+=rect(bx,by,bw,bh,7,'outline')
-    for i in range(4):stage+=rect(bx+12+i*(bw-24)/4,by+18,(bw-32)/4,22,3,'buffer-cell',f'style="animation-delay:-{i*.35:.2f}s"')
+    for i in range(4):stage+=rect(bx+12+i*(bw-24)/4,by+18,(bw-32)/4,22,3,'buffer-cell',f'style="animation-delay:-{i*.5:.2f}s"')
     vx,vy,vw,vh=(291,236,101,84) if mobile else (454,215,140,112)
     stage+=rect(vx,vy,vw,vh,8,'outline')
     reel_step=32 if mobile else 44
@@ -257,7 +256,7 @@ def render(theme, mobile=False, appdir=None, calendar=None):
     for ax,ay,end in [(px+step*4+3,by+bh/2,bx-10),(bx+bw+10,by+bh/2,vx-10)]:
         stage+=path(f'M{ax} {ay}H{end}m-5-4 5 4-5 4','accent-stroke','stroke-width="1.3"')
         for packet in range(2 if mobile else 3):
-            stage+=f'<rect class="stream-packet" x="-3" y="-3" width="6" height="6" rx="1.5" fill="{green}" style="offset-path:path(\'M{ax} {ay}H{end}\');animation-delay:-{packet*.62:.2f}s"/>'
+            stage+=f'<rect class="stream-packet" x="-3" y="-3" width="6" height="6" rx="1.5" fill="{green}" style="offset-path:path(\'M{ax} {ay}H{end}\');animation-delay:-{packet*.87:.2f}s"/>'
     for tx,label in [(px+(step*3+step-5)/2,'pieces'),(bx+bw/2,'buffer'),(vx+vw/2,'playback')]:stage+=text(tx,358 if mobile else 365,label,11,'mono muted','text-anchor="middle"')
     if mobile:
         stage+=text(28,450,'Swift / AppKit / C++',13,'mono')
@@ -287,7 +286,7 @@ def render(theme, mobile=False, appdir=None, calendar=None):
         if total:
             bh = cw.bar_height(total, peak, maxh)
             level = min(4, 1 + int(4 * (total - 1) / peak))
-            stage += f'<rect class="act-bar" x="{bx:.2f}" y="{base - bh:.2f}" width="{barw:.2f}" height="{bh:.2f}" rx="1.6" fill="{levels[level]}" style="animation-delay:{a_start + index * .03:.2f}s"/>'
+            stage += f'<rect class="act-bar" x="{bx:.2f}" y="{base - bh:.2f}" width="{barw:.2f}" height="{bh:.2f}" rx="1.6" fill="{levels[level]}" style="animation-delay:{a_start + index * .035:.2f}s"/>'
         else:
             stage += f'<rect x="{bx:.2f}" y="{base - 1.2:.2f}" width="{barw:.2f}" height="1.2" fill="{line}"/>'
     for index, name in cw.month_labels(weeks):
@@ -317,27 +316,27 @@ text{font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;fill:var(-
 .outline{fill:var(--panel);stroke:var(--line);stroke-width:1.2}.line{stroke:var(--line)}.accent-stroke{stroke:var(--accent)}
 .light{fill:#e8eaf2}.light-stroke{stroke:#e8eaf2}.notch,.island{fill:#07090f}.island{stroke:#665b9d;stroke-width:1.3}
 __TIMING__
-.intro-screen-sheen{animation:screen-sheen 5s cubic-bezier(.4,0,.2,1) infinite}
+.intro-screen-sheen{animation:screen-sheen 7s cubic-bezier(.4,0,.2,1) infinite}
 @keyframes screen-sheen{0%,12%{transform:translateX(0);opacity:0}25%{opacity:1}85%{transform:translateX(var(--sheen-travel));opacity:.3}100%{transform:translateX(var(--sheen-travel));opacity:0}}
-.app-float{animation:app-float 3.8s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+.app-float{animation:app-float 5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
 @keyframes app-float{to{transform:translateY(1.5px)}}
-.equalizer{transform-box:fill-box;transform-origin:bottom;animation:eq .6s ease-in-out infinite alternate}.q1{animation-delay:-.2s}.q2{animation-delay:-.4s}
-@keyframes eq{to{transform:scaleY(.2)}}.timer-ring{transform-box:fill-box;transform-origin:center;animation:turn 2.4s linear infinite}@keyframes turn{to{transform:rotate(360deg)}}
+.equalizer{transform-box:fill-box;transform-origin:bottom;animation:eq .9s ease-in-out infinite alternate}.q1{animation-delay:-.2s}.q2{animation-delay:-.4s}
+@keyframes eq{to{transform:scaleY(.2)}}.timer-ring{transform-box:fill-box;transform-origin:center;animation:turn 3.6s linear infinite}@keyframes turn{to{transform:rotate(360deg)}}
 /* Packets follow the real connection paths in the schematic; no telemetry values are displayed. */
-.signal{stroke:var(--accent);stroke-dasharray:10 130;animation:signal 2.5s linear infinite;opacity:.55}@keyframes signal{to{stroke-dashoffset:140}}
-.bus-packet{offset-distance:100%;offset-rotate:0deg;animation:bus-packet 2.5s linear infinite}
+.signal{stroke:var(--accent);stroke-dasharray:10 130;animation:signal 3.5s linear infinite;opacity:.55}@keyframes signal{to{stroke-dashoffset:140}}
+.bus-packet{offset-distance:100%;offset-rotate:0deg;animation:bus-packet 3.5s linear infinite}
 @keyframes bus-packet{0%{offset-distance:100%;opacity:0}8%,92%{opacity:1}100%{offset-distance:0%;opacity:0}}
-.core-halo{fill:none;stroke:var(--accent);stroke-width:1;transform-box:fill-box;transform-origin:center;animation:core-halo 2.5s ease-out infinite}
+.core-halo{fill:none;stroke:var(--accent);stroke-width:1;transform-box:fill-box;transform-origin:center;animation:core-halo 3.5s ease-out infinite}
 @keyframes core-halo{0%{opacity:.4;transform:scale(.92)}100%{opacity:0;transform:scale(1.16)}}
-.sensor-node{animation:sensor-poll 2.5s ease infinite}@keyframes sensor-poll{0%,100%{stroke:var(--line)}45%{stroke:var(--accent)}}
-.piece{fill:var(--panel);stroke:var(--line);stroke-width:1;animation:piece 2.8s ease-in-out infinite}.filled{fill:var(--accent)}
+.sensor-node{animation:sensor-poll 3.5s ease infinite}@keyframes sensor-poll{0%,100%{stroke:var(--line)}45%{stroke:var(--accent)}}
+.piece{fill:var(--panel);stroke:var(--line);stroke-width:1;animation:piece 4s ease-in-out infinite}.filled{fill:var(--accent)}
 @keyframes piece{0%,100%{fill:var(--panel);opacity:.5}45%,60%{fill:var(--accent);opacity:1}}
-.buffer-cell{fill:var(--accent);animation:buffer-shift 1.4s ease-in-out infinite}@keyframes buffer-shift{0%,100%{opacity:.2}50%{opacity:.9}}
-.stream-packet{offset-distance:0%;offset-rotate:0deg;animation:stream-packet 1.8s linear infinite}
+.buffer-cell{fill:var(--accent);animation:buffer-shift 2s ease-in-out infinite}@keyframes buffer-shift{0%,100%{opacity:.2}50%{opacity:.9}}
+.stream-packet{offset-distance:0%;offset-rotate:0deg;animation:stream-packet 2.6s linear infinite}
 @keyframes stream-packet{0%{offset-distance:0%;opacity:0}12%,88%{opacity:1}100%{offset-distance:100%;opacity:0}}
-.video-reel{animation:reel 1.8s linear infinite}@keyframes reel{to{transform:translateX(var(--reel-step))}}
+.video-reel{animation:reel 2.6s linear infinite}@keyframes reel{to{transform:translateX(var(--reel-step))}}
 .video-cell{fill:var(--accent);fill-opacity:.07;stroke:var(--accent);stroke-opacity:.16;stroke-width:1}
-.play-symbol{transform-box:fill-box;transform-origin:center;animation:play-pulse 1.8s ease-in-out infinite}@keyframes play-pulse{0%,100%{opacity:.7;transform:scale(.94)}50%{opacity:1;transform:scale(1)}}
+.play-symbol{transform-box:fill-box;transform-origin:center;animation:play-pulse 2.6s ease-in-out infinite}@keyframes play-pulse{0%,100%{opacity:.7;transform:scale(.94)}50%{opacity:1;transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){
 *{animation:none!important}.scene{opacity:0;transform:none}.s0{opacity:1}
 .intro-kicker,.intro-subtitle,.intro-fact,.intro-laptop,.intro-app{opacity:1!important;transform:none!important}
