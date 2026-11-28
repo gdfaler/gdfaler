@@ -78,6 +78,18 @@ class ActivitySceneTests(unittest.TestCase):
         demo=p.contribution_module().demo()
         source=p.render('dark',False,calendar=demo)
         self.assertIn('synthetic demo',source); self.assertNotEqual(source,p.render('dark',False))
+    def test_zero_and_sparse_calendars_still_render(self):
+        cw=p.contribution_module()
+        zero=cw.demo()
+        for week in zero['calendar']['weeks']:
+            for day in week['contributionDays']: day.update(contributionCount=0,contributionLevel='NONE')
+        zero['calendar']['totalContributions']=0
+        sparse=cw.demo(); sparse['calendar']['weeks']=[{'contributionDays':sparse['calendar']['weeks'][0]['contributionDays'][:1]}]
+        sparse['calendar']['totalContributions']=sparse['calendar']['weeks'][0]['contributionDays'][0]['contributionCount']
+        for calendar in (zero,sparse):
+            for mobile in (False,True):
+                source=p.render('dark',mobile,calendar=calendar); ET.fromstring(source)
+                self.assertNotIn('peak week',source) if calendar is zero else None
     def test_removed_projects_are_not_mentioned(self):
         for mobile in (False,True):
             source=p.render('dark',mobile)
