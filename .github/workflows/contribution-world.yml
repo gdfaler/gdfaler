@@ -51,10 +51,10 @@ jobs:
             echo 'Cannot inspect output branch; refusing to publish.' >&2
             exit "$status"
           fi
-          cp "$RUNNER_TEMP/world/world-dark.svg" world-dark.svg
-          cp "$RUNNER_TEMP/world/world-light.svg" world-light.svg
-          cp "$RUNNER_TEMP/world/calendar.json" calendar.json
-          git add -- world-dark.svg world-light.svg calendar.json
+          for name in world-dark.svg world-light.svg world-dark-mobile.svg world-light-mobile.svg calendar.json; do
+            cp "$RUNNER_TEMP/world/$name" "$name"
+          done
+          git add -- world-dark.svg world-light.svg world-dark-mobile.svg world-light-mobile.svg calendar.json
           if git diff --cached --quiet; then
             echo 'Activity unchanged; no commit needed.'
             exit 0
