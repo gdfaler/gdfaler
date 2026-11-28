@@ -146,6 +146,8 @@ def render(theme, mobile=False, appdir=None):
     stage+=rect(sx,sy,sw,sh,12,'outline')
     stage+=path(f'M{sx-8} {sy+sh+9}h{sw+16}l-14 8H{sx+6}z','line')
     cx=sx+sw/2;ny=sy-1;nw=210 if mobile else 254
+    # The leader is drawn under the island and anchored to the real notch, so it never dangles while the island contracts.
+    stage+=path(f'M{cx} {sy+23}V{sy+138}h-{90 if mobile else 140}','accent-stroke','stroke-dasharray="3 5"')
     stage+=rect(cx-45,ny,90,24,10,'notch')
     stage+=f'<g class="island-shell" style="--compact-x:{90/nw:.6f}">'+rect(cx-nw/2,ny,nw,96,25,'island')+'</g>'
     stage+='<g class="music-mode">'+text(cx-30,ny+34,'Music',15,'light strong')
@@ -159,7 +161,6 @@ def render(theme, mobile=False, appdir=None):
     stage+='<g class="alert-mode">'
     stage+=path(f'M{cx-68} {ny+39}v-9a13 13 0 0 1 26 0v9M{cx-68} {ny+33}h5v12h-5zM{cx-47} {ny+33}h5v12h-5z','light-stroke','stroke-width="2"')
     stage+=text(cx-27,ny+40,'Headphones',14,'light strong')+'</g>'
-    stage+=path(f'M{cx} {sy+104}v34h-{90 if mobile else 140}','accent-stroke','stroke-dasharray="3 5"')
     stage+=text(sx+20,sy+159,'a useful notch',12,'mono muted')
     if mobile:
         stage+=text(28,464,'Music controls / timers / system alerts',12,'mono')
