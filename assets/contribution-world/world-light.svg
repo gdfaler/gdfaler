@@ -2,10 +2,10 @@
 text{font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;fill:var(--fg)}
 .mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.strong{font-weight:650}
 .muted{fill:var(--muted)}.accent{fill:var(--accent)}.line{stroke:var(--line)}.accent-stroke{stroke:var(--accent)}
-.bar{transform-box:fill-box;transform-origin:50% 100%;animation:grow 10s cubic-bezier(.2,.7,.2,1) both infinite}
-@keyframes grow{0%{opacity:0;transform:scaleY(.02)}2%{opacity:1}14%,90%{opacity:1;transform:scaleY(1)}98%,100%{opacity:0;transform:scaleY(1)}}
-.peak{animation:peak 10s ease both infinite}
-@keyframes peak{0%,16%{opacity:0}22%,90%{opacity:1}98%,100%{opacity:0}}
+.bar{transform-box:fill-box;transform-origin:50% 100%;animation:grow 16s cubic-bezier(.2,.7,.2,1) both infinite}
+@keyframes grow{0%{opacity:0;transform:scaleY(.02)}1.5%{opacity:1}10%,92%{opacity:1;transform:scaleY(1)}97%,100%{opacity:0;transform:scaleY(1)}}
+.peak{animation:peak 16s ease both infinite}
+@keyframes peak{0%,12%{opacity:0}16%,92%{opacity:1}97%,100%{opacity:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}.bar,.peak{opacity:1!important;transform:none!important}}</style>
 <rect x=".5" y=".5" width="899" height="429" rx="16" fill="#f4f5fa" stroke="#bfc9dc"/>
 <rect x="18" y="52" width="864" height="320" fill="url(#grid)" opacity=".35"/><path d="M16 34V16h18" class="line" fill="none" stroke-width="1.2"/><path d="M884 34V16h-18" class="line" fill="none" stroke-width="1.2"/><path d="M16 396V414h18" class="line" fill="none" stroke-width="1.2"/><path d="M884 396V414h-18" class="line" fill="none" stroke-width="1.2"/>

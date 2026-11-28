@@ -145,7 +145,7 @@ def month_labels(weeks):
     return labels
 
 
-CYCLE = 10
+CYCLE = 16
 
 
 def render(data, theme, mobile=False):
@@ -216,9 +216,9 @@ text{{font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;fill:var(
 .mono{{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}}.strong{{font-weight:650}}
 .muted{{fill:var(--muted)}}.accent{{fill:var(--accent)}}.line{{stroke:var(--line)}}.accent-stroke{{stroke:var(--accent)}}
 .bar{{transform-box:fill-box;transform-origin:50% 100%;animation:grow {CYCLE}s cubic-bezier(.2,.7,.2,1) both infinite}}
-@keyframes grow{{0%{{opacity:0;transform:scaleY(.02)}}2%{{opacity:1}}14%,90%{{opacity:1;transform:scaleY(1)}}98%,100%{{opacity:0;transform:scaleY(1)}}}}
+@keyframes grow{{0%{{opacity:0;transform:scaleY(.02)}}1.5%{{opacity:1}}10%,92%{{opacity:1;transform:scaleY(1)}}97%,100%{{opacity:0;transform:scaleY(1)}}}}
 .peak{{animation:peak {CYCLE}s ease both infinite}}
-@keyframes peak{{0%,16%{{opacity:0}}22%,90%{{opacity:1}}98%,100%{{opacity:0}}}}
+@keyframes peak{{0%,12%{{opacity:0}}16%,92%{{opacity:1}}97%,100%{{opacity:0}}}}
 @media(prefers-reduced-motion:reduce){{*{{animation:none!important}}.bar,.peak{{opacity:1!important;transform:none!important}}}}"""
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-labelledby="title desc"><title id="title">{html.escape(data['login'])} / Contribution activity</title><desc id="desc">{html.escape(desc)}</desc><defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="{line}" stroke-width=".45"/></pattern></defs><style>{style}</style>
 <rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="16" fill="{bg}" stroke="{line}"/>

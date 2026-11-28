@@ -2,7 +2,7 @@
 
 The checked-in calendar is a real GitHub GraphQL snapshot for gdfaler. All four SVGs (desktop and mobile, dark and light) are generated from the same saved calendar; no demonstration data is used here.
 
-The layout follows the profile showcase identity scene: the same slate/violet palette, grid, frame and typography, the same 900 px (desktop) and 420 px (mobile) widths, so type renders at the same size as in the header. On the left, the contribution total, a one-line subtitle and four facts computed only from the daily counts: active days, best day, longest streak, contributions in the last 30 days. On the right, one bar per calendar week, linear in that week's total (any activity stays visible, zero weeks are a flat tick), month labels under the baseline and the peak week called out. Bars grow in on a 10-second loop; reduced motion shows the final state.
+The layout follows the profile showcase identity scene: the same slate/violet palette, grid, frame and typography, the same 900 px (desktop) and 420 px (mobile) widths, so type renders at the same size as in the header. On the left, the contribution total, a one-line subtitle and four facts computed only from the daily counts: active days, best day, longest streak, contributions in the last 30 days. On the right, one bar per calendar week, linear in that week's total (any activity stays visible, zero weeks are a flat tick), month labels under the baseline and the peak week called out. Bars grow in on a 16-second loop and stay fully visible for most of it; reduced motion shows the final state.
 
 Reproduce without network access:
 
