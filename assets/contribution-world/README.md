@@ -1,16 +1,17 @@
-# Monthly contribution preview
+# Contribution activity preview
 
-The checked-in calendar is a real GitHub GraphQL snapshot for gdfaler. Both SVGs are generated from the same saved calendar; no demonstration data is used here.
+The checked-in calendar is a real GitHub GraphQL snapshot for gdfaler. All four SVGs (desktop and mobile, dark and light) are generated from the same saved calendar; no demonstration data is used here.
 
-The slate-to-violet palette, grid, frame and typography match the profile showcase. A maximum of twelve monthly panels replaces the large calendar grid. Each panel has its month or month range, actual contribution total, and exact first/last date. Days run left to right with one raised 3D column per active day and a flat marker per zero day. When the trailing year spans thirteen months, the first month fragment is combined with the next and both months are named. Every date is preserved exactly once. One shared logarithmic height scale applies to all panels; cap colors follow GitHub activity levels. There are no weekday axes or decorative terrain elements.
+The layout follows the profile showcase identity scene: the same slate/violet palette, grid, frame and typography, the same 900 px (desktop) and 420 px (mobile) widths, so type renders at the same size as in the header. On the left, the contribution total, a one-line subtitle and four facts computed only from the daily counts: active days, best day, longest streak, contributions in the last 30 days. On the right, one bar per calendar week, linear in that week's total (any activity stays visible, zero weeks are a flat tick), month labels under the baseline and the peak week called out. Bars grow in on a 16-second loop and stay fully visible for most of it; reduced motion shows the final state.
 
 Reproduce without network access:
 
 ```sh
 python3 scripts/contribution_world.py --input assets/contribution-world/calendar.json --output-dir assets/contribution-world
+python3 scripts/profile_showcase.py --sync-only   # refresh README ?v= hashes
 python3 -m unittest discover -s tests -v
 ```
 
-To refresh from GitHub, set GH_TOKEN or GITHUB_TOKEN in your environment and omit `--input`. Refresh the README image version queries if the rendered files change.
+To refresh from GitHub, set GH_TOKEN or GITHUB_TOKEN in your environment and omit `--input`.
 
-This preview references the local snapshot so the existing image branch and default branch stay untouched. It does not update on a schedule. After the renderer is merged into the default branch, run the existing workflow. Confirm its restyled images and then switch the README image references back to `https://raw.githubusercontent.com/gdfaler/gdfaler/contribution-world/world-{dark,light}.svg` after confirming the new images. Scheduled workflows use the default branch; merging the generator is required for future scheduled renders in this style.
+This preview references the local snapshot so the existing image branch and default branch stay untouched. It does not update on a schedule. After the generator is merged into the default branch the workflow publishes the same four SVGs and `calendar.json` to the `contribution-world` branch (daily, and when the generator or workflow changes on `main`). Then switch the README image references to `https://raw.githubusercontent.com/gdfaler/gdfaler/contribution-world/world-{dark,light}{,-mobile}.svg` and remove this folder.

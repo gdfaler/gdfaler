@@ -25,7 +25,7 @@ class PublishTests(unittest.TestCase):
             git('add','.'); git('commit','-m','Initial profile')
             original=git('rev-parse','HEAD')
             git('remote','add','origin',str(remote)); git('push','-u','origin','main')
-            for name in ('world-dark.svg','world-light.svg','calendar.json'):
+            for name in ('world-dark.svg','world-light.svg','world-dark-mobile.svg','world-light-mobile.svg','calendar.json'):
                 (runner/'world'/name).write_text('fixture '+name)
             env=dict(os.environ,RUNNER_TEMP=str(runner),GIT_CONFIG_NOSYSTEM='1')
             def publish():
@@ -33,7 +33,7 @@ class PublishTests(unittest.TestCase):
             publish()
             first=git('rev-parse','HEAD')
             self.assertNotEqual(first,original)
-            self.assertEqual(git('ls-tree','--name-only','HEAD').splitlines(), ['calendar.json','world-dark.svg','world-light.svg'])
+            self.assertEqual(git('ls-tree','--name-only','HEAD').splitlines(), ['calendar.json','world-dark-mobile.svg','world-dark.svg','world-light-mobile.svg','world-light.svg'])
             publish()
             self.assertEqual(git('rev-parse','HEAD'),first)
             self.assertEqual(git('ls-remote','origin','refs/heads/main').split()[0],original)

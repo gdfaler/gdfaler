@@ -31,9 +31,11 @@ Also: [a Java voxel engine](https://github.com/gdfaler/MineAndCraft) and [a smal
 <summary><samp>ACTIVITY / Contributions</samp></summary>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/contribution-world/world-dark.svg?v=730b0a4d7d54">
-  <source media="(prefers-color-scheme: light)" srcset="assets/contribution-world/world-light.svg?v=8c36657e83f6">
-  <img src="assets/contribution-world/world-light.svg?v=8c36657e83f6" width="100%" alt="Contributions grouped into monthly panels. Each panel names its month range; daily 3D columns run left to right between the labelled start and end dates. Zero days are flat markers. Height follows real contribution counts on a logarithmic scale; cap colors follow GitHub activity levels. Dated snapshot.">
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/contribution-world/world-dark-mobile.svg?v=1bf026f26196">
+  <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="assets/contribution-world/world-light-mobile.svg?v=26c4eeaba5e8">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/contribution-world/world-dark.svg?v=00a82c5b43f1">
+  <source media="(prefers-color-scheme: light)" srcset="assets/contribution-world/world-light.svg?v=79821b857a1b">
+  <img src="assets/contribution-world/world-light.svg?v=79821b857a1b" width="100%" alt="GitHub contributions over the last year: 201 in total, 36 active days, best day 16 contributions on 8 November, longest streak 5 days, 105 contributions in the last 30 days. Weekly bars, one per calendar week, with most of the activity in October and November. Dated snapshot.">
 </picture>
 
 </details>
