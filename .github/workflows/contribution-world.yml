@@ -1,5 +1,11 @@
 name: Contribution World
 on:
+  # Re-render right after the generator or this workflow changes on the default branch.
+  push:
+    branches: [main]
+    paths:
+      - scripts/contribution_world.py
+      - .github/workflows/contribution-world.yml
   schedule:
     - cron: '23 3 * * *'
   workflow_dispatch:

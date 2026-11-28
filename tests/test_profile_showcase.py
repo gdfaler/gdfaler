@@ -42,3 +42,19 @@ class ShowcaseTests(unittest.TestCase):
             with self.assertRaises(ValueError):p.generate(out,icons)
             self.assertEqual((out/'showcase-dark.svg').read_text(),'last good output')
             self.assertEqual(len(list(out.iterdir())),1)
+
+class ReadmeVersionTests(unittest.TestCase):
+    def test_readme_image_versions_match_files(self):
+        refs=p.VERSION_REF.findall((ROOT/'README.md').read_text(encoding='utf-8'))
+        self.assertGreaterEqual(len(refs),8)
+        stale=[r for r in refs if f'{r}?v={p.content_version(ROOT/r)}' not in (ROOT/'README.md').read_text(encoding='utf-8')]
+        self.assertEqual(stale,[],'README ?v= hashes are stale; run: python3 scripts/profile_showcase.py')
+    def test_sync_rewrites_only_stale_references(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp);(root/'assets').mkdir();(root/'assets/a.svg').write_text('one');(root/'assets/b.svg').write_text('two')
+            readme=root/'README.md'
+            readme.write_text(f'![](assets/a.svg?v={p.content_version(root/"assets/a.svg")}) ![](assets/b.svg?v=000000000000) keep ?v=abc')
+            self.assertEqual(p.sync_readme_versions(readme,root),1)
+            self.assertIn('assets/b.svg?v='+p.content_version(root/'assets/b.svg'),readme.read_text())
+            self.assertIn('keep ?v=abc',readme.read_text())
+            self.assertEqual(p.sync_readme_versions(readme,root),0)
