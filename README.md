@@ -1,9 +1,9 @@
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/showcase/showcase-dark-mobile.svg?v=795fcf77ba03">
-  <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="assets/showcase/showcase-light-mobile.svg?v=5155b01fcb7e">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/showcase/showcase-dark.svg?v=44c91cc6fce7">
-  <source media="(prefers-color-scheme: light)" srcset="assets/showcase/showcase-light.svg?v=610b0c0057a4">
-  <img src="assets/showcase/showcase-light.svg?v=610b0c0057a4" width="100%" alt="Egor, gdfaler. CS student at BMSTU. Animated scenes: an introduction, schematics of DynamicIsland, HWMonitor and TorrentPlayer, and a weekly chart of GitHub contributions over the last year. The same information is in the text below.">
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gdfaler/gdfaler/contribution-world/showcase-dark-mobile.svg">
+  <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/gdfaler/gdfaler/contribution-world/showcase-light-mobile.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gdfaler/gdfaler/contribution-world/showcase-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/gdfaler/gdfaler/contribution-world/showcase-light.svg">
+  <img src="https://raw.githubusercontent.com/gdfaler/gdfaler/contribution-world/showcase-light.svg" width="100%" alt="Egor, gdfaler. CS student at BMSTU. Animated scenes: an introduction, schematics of DynamicIsland, HWMonitor and TorrentPlayer, and a weekly chart of GitHub contributions over the last year. The same information is in the text below.">
 </picture>
 
 <p align="center">
