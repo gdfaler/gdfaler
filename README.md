@@ -31,9 +31,9 @@ Also: [a Java voxel engine](https://github.com/gdfaler/MineAndCraft) and [a smal
 <summary><samp>ACTIVITY / Contributions</samp></summary>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gdfaler/gdfaler/contribution-world/world-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/gdfaler/gdfaler/contribution-world/world-light.svg">
-  <img src="https://raw.githubusercontent.com/gdfaler/gdfaler/contribution-world/world-light.svg" width="100%" alt="Contributions grouped into monthly panels. Each panel names its month range; daily 3D columns run left to right between the labelled start and end dates. Zero days are flat markers. Height follows real contribution counts on a logarithmic scale; cap colors follow GitHub activity levels. Dated snapshot.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/contribution-world/world-dark.svg?v=730b0a4d7d54">
+  <source media="(prefers-color-scheme: light)" srcset="assets/contribution-world/world-light.svg?v=8c36657e83f6">
+  <img src="assets/contribution-world/world-light.svg?v=8c36657e83f6" width="100%" alt="Contributions grouped into monthly panels. Each panel names its month range; daily 3D columns run left to right between the labelled start and end dates. Zero days are flat markers. Height follows real contribution counts on a logarithmic scale; cap colors follow GitHub activity levels. Dated snapshot.">
 </picture>
 
 </details>
