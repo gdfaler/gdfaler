@@ -2,11 +2,65 @@
 """Render the self-contained profile showcase. No network or live metrics."""
 import argparse
 import base64
+import hashlib
 import html
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SCENE_STARTS = (0, 5, 14, 19)
+# Scene lengths in seconds: identity, DynamicIsland, HWMonitor, TorrentPlayer.
+SCENE_LENGTHS = (5, 8, 4, 4)
+SCENE_STARTS = tuple(sum(SCENE_LENGTHS[:i]) for i in range(len(SCENE_LENGTHS)))
+CYCLE = sum(SCENE_LENGTHS)
+# DynamicIsland: three equal slots. Per slot: expand .35s, wait .1s, reveal .2s,
+# hold, fade .2s, contract .4s, rest .05s.
+ISLAND_HOLD = 1.2
+ISLAND_SLOT = round(.35 + .1 + .2 + ISLAND_HOLD + .2 + .4 + .05, 6)
+assert ISLAND_SLOT * 3 + .5 <= SCENE_LENGTHS[1]
+
+
+def pct(seconds):
+    """Seconds on the shared cycle clock as a CSS keyframe percentage."""
+    return f'{seconds / CYCLE * 100:.6f}%'
+
+
+def timing_css():
+    n = len(SCENE_LENGTHS)
+    i0, i1, i2, i3 = SCENE_STARTS[:4]
+    d0, d1 = SCENE_LENGTHS[0], SCENE_LENGTHS[1]
+    c = f'{CYCLE}s'
+    fade = .4
+    css = f'.scene{{opacity:0;animation:scene {c} ease-in-out infinite}}.s0{{opacity:1}}.s1{{animation-name:scene-island;animation-delay:{i1}s}}.s2{{animation-delay:{i2}s}}.s3{{animation-delay:{i3}s}}\n'
+    for name, d in (('scene', SCENE_LENGTHS[2]), ('scene-island', d1)):
+        css += f'@keyframes {name}{{0%{{opacity:0;transform:translateY(4px)}}{pct(fade)},{pct(d - fade)}{{opacity:1;transform:translateY(0)}}{pct(d)},100%{{opacity:0;transform:translateY(-4px)}}}}\n'
+    css += f'.chapter-progress{{stroke-dasharray:1;animation:chapter {c} linear infinite}}\n'
+    css += f'@keyframes chapter{{0%{{stroke-dashoffset:1}}{pct(SCENE_LENGTHS[2])},100%{{stroke-dashoffset:0}}}}\n'
+    css += f'.island-progress{{animation-name:chapter-island}}@keyframes chapter-island{{0%{{stroke-dashoffset:1}}{pct(d1)},100%{{stroke-dashoffset:0}}}}\n'
+    # Identity entrance sequences share the cycle clock, so they replay on every loop.
+    end, off = d0 - .14, d0
+    css += f'/* All entrance sequences share the {c} cycle clock. */\n'
+    css += f'.intro-kicker,.intro-subtitle,.intro-fact{{animation:intro-reveal {c} ease both infinite}}\n.intro-subtitle{{animation-delay:.22s}}\n'
+    css += f'@keyframes intro-reveal{{0%,{pct(.56)}{{opacity:0;transform:translateY(10px)}}{pct(1.4)},{pct(d0 - .28)}{{opacity:1;transform:translateY(0)}}{pct(off)},100%{{opacity:0;transform:translateY(-3px)}}}}\n'
+    css += f'.name-mask{{animation:name-type {c} cubic-bezier(.22,.61,.36,1) infinite}}\n'
+    css += f'@keyframes name-type{{0%,{pct(.28)}{{width:0;opacity:0;transform:translateY(6px)}}{pct(2.24)},{pct(end)}{{width:230px;opacity:1;transform:translateY(0)}}{pct(off)},100%{{width:0;opacity:0}}}}\n'
+    css += f'.intro-trace,.intro-rule,.intro-wire{{stroke-dasharray:1;animation:trace {c} ease both infinite}}\n'
+    css += f'@keyframes trace{{0%,{pct(.28)}{{stroke-dashoffset:1}}{pct(2.24)},{pct(end)}{{stroke-dashoffset:0}}{pct(off)},100%{{stroke-dashoffset:1}}}}\n'
+    css += f'.intro-laptop{{animation:laptop-assemble {c} cubic-bezier(.2,.7,.2,1) both infinite;animation-delay:.1s;transform-box:fill-box;transform-origin:center}}\n'
+    css += f'@keyframes laptop-assemble{{0%,{pct(.56)}{{opacity:0;transform:translateY(22px) scale(.94)}}{pct(1.68)},{pct(end)}{{opacity:1;transform:translateY(0) scale(1)}}{pct(off)},100%{{opacity:0;transform:translateY(0) scale(1)}}}}\n'
+    css += f'.intro-app{{animation:app-arrive {c} cubic-bezier(.16,.9,.25,1) both infinite;transform-box:fill-box;transform-origin:center}}\n'
+    css += f'@keyframes app-arrive{{0%,{pct(.56)}{{opacity:0;transform:translateY(10px) scale(.94)}}{pct(2.24)},{pct(end)}{{opacity:1;transform:translateY(0) scale(1)}}{pct(off)},100%{{opacity:0;transform:translateY(0) scale(1)}}}}\n'
+    # DynamicIsland: the notch contracts between three real feature modes.
+    L, H = ISLAND_SLOT, ISLAND_HOLD
+    expand, contract_at, compact = .35, .35 + .1 + .2 + H + .2, L - .05
+    shell = f'0%,{pct(compact)},{pct(L)},{pct(L + compact)},{pct(2 * L)},{pct(2 * L + compact)},100%{{transform:scale(var(--compact-x),.25)}}'
+    for k, scale in enumerate(('1,1', '.86,1', '.9,.65')):
+        shell += f'{pct(k * L + expand)},{pct(k * L + contract_at)}{{transform:scale({scale})}}'
+    css += f'.island-shell{{transform-box:fill-box;transform-origin:50% 0;animation:notch-morph {c} cubic-bezier(.4,0,.15,1) {i1}s both infinite}}\n'
+    css += f'@keyframes notch-morph{{{shell}}}\n'
+    css += f'.music-mode,.timer-mode,.alert-mode{{opacity:0;animation:feature-mode {c} ease both infinite}}\n'
+    css += f'.music-mode{{animation-delay:{i1}s}}.timer-mode{{animation-delay:{i1 + L:g}s}}.alert-mode{{animation-delay:{i1 + 2 * L:g}s}}\n'
+    css += f'@keyframes feature-mode{{0%,{pct(.45)}{{opacity:0;transform:translateY(3px)}}{pct(.65)},{pct(.65 + H)}{{opacity:1;transform:translateY(0)}}{pct(.85 + H)},100%{{opacity:0;transform:translateY(-2px)}}}}\n'
+    return css
 
 
 def text(x, y, value, size=14, cls='', extra=''):
@@ -69,7 +123,6 @@ def render(theme, mobile=False, appdir=None):
         start,gap,keyx,valx=269,32,48,157
     identity+='</g>'
     for i,(key,value) in enumerate([('study','CS @ BMSTU'),('native','Swift / SwiftUI / AppKit'),('exploring','Java / Python / C++'),('projects','apps, a voxel engine, a transformer')]):
-        if mobile and key=='projects':value='apps / graphics / ML'
         identity+=f'<g class="intro-fact" style="animation-delay:{.48+i*.24:.2f}s">'+text(keyx,start+i*gap,key,11,'mono muted')+text(valx,start+i*gap,value,11 if mobile else 13,'mono')+'</g>'
     lx,ly,lw,lh=(112,418,196,116) if mobile else (620,162,220,157)
     identity+='<g class="intro-laptop">'
@@ -187,35 +240,11 @@ text{font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;fill:var(-
 .muted{fill:var(--muted)}.accent{fill:var(--accent)}.background{fill:var(--bg)}.panel{fill:var(--panel)}
 .outline{fill:var(--panel);stroke:var(--line);stroke-width:1.2}.line{stroke:var(--line)}.accent-stroke{stroke:var(--accent)}
 .light{fill:#e8eaf2}.light-stroke{stroke:#e8eaf2}.notch,.island{fill:#07090f}.island{stroke:#665b9d;stroke-width:1.3}
-.scene{opacity:0;animation:scene 24s ease-in-out infinite}.s0{opacity:1}.s1{animation-name:scene-island;animation-delay:5s}.s2{animation-delay:14s}.s3{animation-delay:19s}
-@keyframes scene{0%{opacity:0;transform:translateY(4px)}1.666667%,19.166667%{opacity:1;transform:translateY(0)}20.833333%,100%{opacity:0;transform:translateY(-4px)}}
-@keyframes scene-island{0%{opacity:0;transform:translateY(4px)}1.666667%,35.833333%{opacity:1;transform:translateY(0)}37.5%,100%{opacity:0;transform:translateY(-4px)}}
-.chapter-progress{stroke-dasharray:1;animation:chapter 24s linear infinite}
-@keyframes chapter{0%{stroke-dashoffset:1}20.833333%,100%{stroke-dashoffset:0}}
-.island-progress{animation-name:chapter-island}@keyframes chapter-island{0%{stroke-dashoffset:1}37.5%,100%{stroke-dashoffset:0}}
-/* All entrance sequences share the 24-second scene clock, so they replay on every loop. */
-.intro-kicker,.intro-subtitle,.intro-fact{animation:intro-reveal 24s ease both infinite}
-.intro-subtitle{animation-delay:.22s}
-@keyframes intro-reveal{0.000000%,2.333333%{opacity:0;transform:translateY(10px)}5.833333%,19.666667%{opacity:1;transform:translateY(0)}20.833333%,100%{opacity:0;transform:translateY(-3px)}}
-.name-mask{animation:name-type 24s cubic-bezier(.22,.61,.36,1) infinite}
-@keyframes name-type{0.000000%,1.166667%{width:0;opacity:0;transform:translateY(6px)}9.333333%,20.250000%{width:230px;opacity:1;transform:translateY(0)}20.833333%,100%{width:0;opacity:0}}
-.intro-trace,.intro-rule,.intro-wire{stroke-dasharray:1;animation:trace 24s ease both infinite}
-@keyframes trace{0.000000%,1.166667%{stroke-dashoffset:1}9.333333%,20.250000%{stroke-dashoffset:0}20.833333%,100%{stroke-dashoffset:1}}
-.intro-laptop{animation:laptop-assemble 24s cubic-bezier(.2,.7,.2,1) both infinite;animation-delay:.1s;transform-box:fill-box;transform-origin:center}
-@keyframes laptop-assemble{0.000000%,2.333333%{opacity:0;transform:translateY(22px) scale(.94)}7.000000%,20.250000%{opacity:1;transform:translateY(0) scale(1)}20.833333%,100%{opacity:0;transform:translateY(0) scale(1)}}
+__TIMING__
 .intro-screen-sheen{animation:screen-sheen 5s cubic-bezier(.4,0,.2,1) infinite}
 @keyframes screen-sheen{0%,12%{transform:translateX(0);opacity:0}25%{opacity:1}85%{transform:translateX(var(--sheen-travel));opacity:.3}100%{transform:translateX(var(--sheen-travel));opacity:0}}
-.intro-app{animation:app-arrive 24s cubic-bezier(.16,.9,.25,1) both infinite;transform-box:fill-box;transform-origin:center}
-@keyframes app-arrive{0.000000%,2.333333%{opacity:0;transform:translateY(10px) scale(.94)}9.333333%,20.250000%{opacity:1;transform:translateY(0) scale(1)}20.833333%,100%{opacity:0;transform:translateY(0) scale(1)}}
 .app-float{animation:app-float 3.8s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
 @keyframes app-float{to{transform:translateY(1.5px)}}
-/* The notch contracts between three actual feature modes rather than just crossfading text. */
-.island-shell{transform-box:fill-box;transform-origin:50% 0;animation:notch-morph 24s cubic-bezier(.4,0,.15,1) 5s both infinite}
-@keyframes notch-morph{0%,11.458333%,11.666667%,23.125%,23.333333%,34.791667%,100%{transform:scale(var(--compact-x),.25)}1.458333%,9.791667%{transform:scale(1,1)}13.125%,21.458333%{transform:scale(.86,1)}24.791667%,33.125%{transform:scale(.9,.65)}}
-.music-mode,.timer-mode,.alert-mode{opacity:0;animation:feature-mode 24s ease both infinite}
-.music-mode{animation-delay:5s}.timer-mode{animation-delay:7.8s}.alert-mode{animation-delay:10.6s}
-/* Equal 2.8s slots: expand .35s, wait .1s, reveal .2s, hold 1.5s, fade .2s, contract .4s, rest .05s. */
-@keyframes feature-mode{0%,1.875%{opacity:0;transform:translateY(3px)}2.708333%,8.958333%{opacity:1;transform:translateY(0)}9.791667%,100%{opacity:0;transform:translateY(-2px)}}
 .equalizer{transform-box:fill-box;transform-origin:bottom;animation:eq .6s ease-in-out infinite alternate}.q1{animation-delay:-.2s}.q2{animation-delay:-.4s}
 @keyframes eq{to{transform:scaleY(.2)}}.timer-ring{transform-box:fill-box;transform-origin:center;animation:turn 2.4s linear infinite}@keyframes turn{to{transform:rotate(360deg)}}
 /* Packets follow the real connection paths in the schematic; no telemetry values are displayed. */
@@ -239,7 +268,7 @@ text{font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;fill:var(-
 .name-mask{width:230px!important;opacity:1!important;transform:none!important}.intro-trace,.intro-rule,.intro-wire,.chapter-progress{stroke-dashoffset:0!important}
 .intro-screen-sheen,.bus-packet,.stream-packet,.core-halo{display:none}
 }
-'''
+'''.replace('__TIMING__', timing_css())
     desc='Egor, gdfaler. CS student at BMSTU. Native macOS apps, systems, graphics and machine learning. Cycles through identity and original schematic illustrations of DynamicIsland, HWMonitor and TorrentPlayer. These illustrate application capabilities, not live measurements. TorrentPlayer is an early MVP. Full text and project links are below the image.'
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-labelledby="title desc"><title id="title">gdfaler / projects under the hood</title><desc id="desc">{html.escape(desc)}</desc><defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="{line}" stroke-width=".45"/></pattern></defs><style>{css}</style>{body}</svg>'''
 
@@ -260,7 +289,38 @@ def generate(out,appdir=None):
         temp=out/(name+'.tmp');temp.write_text(content,encoding='utf-8');temp.replace(out/name)
 
 
+VERSION_REF = re.compile(r'(assets/[\w./-]+\.svg)\?v=[0-9a-f]{12}')
+
+
+def content_version(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()[:12]
+
+
+def sync_readme_versions(readme=None, root=None):
+    """Point every `assets/*.svg?v=` reference in the README at its file's current hash.
+
+    GitHub caches README images by URL, so the query must change whenever the file does.
+    Returns the number of references that changed.
+    """
+    readme, root = Path(readme or ROOT / 'README.md'), Path(root or ROOT)
+    changed = 0
+    def fix(match):
+        nonlocal changed
+        new = f'{match.group(1)}?v={content_version(root / match.group(1))}'
+        changed += new != match.group(0)
+        return new
+    source = readme.read_text(encoding='utf-8')
+    updated = VERSION_REF.sub(fix, source)
+    if updated != source:
+        readme.write_text(updated, encoding='utf-8')
+    return changed
+
+
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--output-dir',type=Path,default=ROOT/'assets/showcase')
-    args=p.parse_args();generate(args.output_dir);print('Rendered showcase and project navigation SVGs.')
+    p.add_argument('--sync-only',action='store_true',help='only refresh README ?v= hashes (e.g. after regenerating Contribution World)')
+    args=p.parse_args()
+    if not args.sync_only:
+        generate(args.output_dir);print('Rendered showcase and project navigation SVGs.')
+    print(f'Updated {sync_readme_versions()} README image version(s).')

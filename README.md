@@ -1,9 +1,9 @@
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/showcase/showcase-dark-mobile.svg?v=be02ab1548ec">
-  <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="assets/showcase/showcase-light-mobile.svg?v=dc5145b98df4">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/showcase/showcase-dark.svg?v=e1970bc4cda8">
-  <source media="(prefers-color-scheme: light)" srcset="assets/showcase/showcase-light.svg?v=d0603464889e">
-  <img src="assets/showcase/showcase-light.svg?v=d0603464889e" width="100%" alt="Egor, gdfaler. CS student at BMSTU. Animated schematics of DynamicIsland, HWMonitor and TorrentPlayer. Full text is available in About and projects below.">
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/showcase/showcase-dark-mobile.svg?v=6bc21ba5caef">
+  <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="assets/showcase/showcase-light-mobile.svg?v=1f98a0f37911">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/showcase/showcase-dark.svg?v=80c9beb10926">
+  <source media="(prefers-color-scheme: light)" srcset="assets/showcase/showcase-light.svg?v=f1345cc007ce">
+  <img src="assets/showcase/showcase-light.svg?v=f1345cc007ce" width="100%" alt="Egor, gdfaler. CS student at BMSTU. Animated schematics of DynamicIsland, HWMonitor and TorrentPlayer. Full text is available in About and projects below.">
 </picture>
 
 <p align="center">
@@ -31,9 +31,9 @@ Also: [a Java voxel engine](https://github.com/gdfaler/MineAndCraft) and [a smal
 <summary><samp>ACTIVITY / Contributions</samp></summary>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/contribution-world/world-dark.svg?v=730b0a4d7d54">
-  <source media="(prefers-color-scheme: light)" srcset="assets/contribution-world/world-light.svg?v=8c36657e83f6">
-  <img src="assets/contribution-world/world-light.svg?v=8c36657e83f6" width="100%" alt="Contributions grouped into monthly panels. Each panel names its month range; daily 3D columns run left to right between the labelled start and end dates. Zero days are flat markers. Height follows real contribution counts on a logarithmic scale; cap colors follow GitHub activity levels. Dated snapshot.">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gdfaler/gdfaler/contribution-world/world-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/gdfaler/gdfaler/contribution-world/world-light.svg">
+  <img src="https://raw.githubusercontent.com/gdfaler/gdfaler/contribution-world/world-light.svg" width="100%" alt="Contributions grouped into monthly panels. Each panel names its month range; daily 3D columns run left to right between the labelled start and end dates. Zero days are flat markers. Height follows real contribution counts on a logarithmic scale; cap colors follow GitHub activity levels. Dated snapshot.">
 </picture>
 
 </details>
