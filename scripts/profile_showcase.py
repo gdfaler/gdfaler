@@ -12,11 +12,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 # Scene lengths in seconds: identity, DynamicIsland, HWMonitor, TorrentPlayer, Activity.
-SCENE_LENGTHS = (6, 9.8, 5, 5, 6)
+SCENE_LENGTHS = (6, 12.8, 5, 5, 6)
 SCENE_STARTS = tuple(sum(SCENE_LENGTHS[:i]) for i in range(len(SCENE_LENGTHS)))
 CYCLE = sum(SCENE_LENGTHS)
 # DynamicIsland: three equal slots. Per slot: expand, wait, reveal, hold, fade, contract, rest.
-EXPAND, WAIT, REVEAL, ISLAND_HOLD, FADE_OUT, CONTRACT, REST = .5, .1, .3, 1.3, .3, .5, .1
+EXPAND, WAIT, REVEAL, ISLAND_HOLD, FADE_OUT, CONTRACT, REST = 1.0, .1, .3, 1.3, .3, 1.0, .1
 ISLAND_SLOT = round(EXPAND + WAIT + REVEAL + ISLAND_HOLD + FADE_OUT + CONTRACT + REST, 6)
 assert ISLAND_SLOT * 3 + .5 <= SCENE_LENGTHS[1]
 

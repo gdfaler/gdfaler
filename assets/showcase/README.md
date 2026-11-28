@@ -10,10 +10,10 @@ The five scenes show:
 4. TorrentPlayer: a schematic of BitTorrent pieces, buffering and playback, labelled as an early MVP.
 5. Activity: one bar per calendar week from the saved GitHub contribution calendar (`assets/contribution-world/calendar.json`), with the total, active days, best day and streak computed only from the daily counts.
 
-Motion is coordinated across the 31.8-second cycle (6s identity, 9.8s DynamicIsland, 5s HWMonitor, 5s TorrentPlayer, 6s Activity; scenes crossfade over 0.7s; defined by `SCENE_LENGTHS` in the generator):
+Motion is coordinated across the 34.8-second cycle (6s identity, 12.8s DynamicIsland, 5s HWMonitor, 5s TorrentPlayer, 6s Activity; scenes crossfade over 0.7s; defined by `SCENE_LENGTHS` in the generator):
 
 - Identity: name reveal, staggered facts, traced laptop outline, full-screen glass shading and a broad clipped diagonal reflection and app icon entrances.
-- DynamicIsland: equal 3.1-second slots for music, timer and alert modes. Each mode stays fully visible for 1.3 seconds, with the same reveal/fade timing and space for expansion/contraction. Content fades in only after expansion and fades out before contraction.
+- DynamicIsland: equal 4.1-second slots for music, timer and alert modes. Each mode stays fully visible for 1.3 seconds, with the same reveal/fade timing; the island takes 1 second to expand and 1 second to contract. Content fades in only after expansion and fades out before contraction.
 - HWMonitor: packets follow the diagram connections into the app, with polling highlights and a processor pulse.
 - TorrentPlayer: incoming pieces, a shifting buffer, outgoing packets and moving schematic video frames.
 - Activity: the weekly bars grow in as the scene appears, then the peak week is labelled.
