@@ -395,8 +395,10 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--output-dir',type=Path,default=ROOT/'assets/showcase')
     p.add_argument('--calendar',type=Path,default=None,help='saved contribution calendar JSON (default: assets/contribution-world/calendar.json)')
+    p.add_argument('--no-sync',action='store_true',help='do not touch README ?v= hashes (used by the publishing workflow)')
     p.add_argument('--sync-only',action='store_true',help='only refresh README ?v= hashes (e.g. after regenerating Contribution World)')
     args=p.parse_args()
     if not args.sync_only:
         generate(args.output_dir,calendar=load_calendar(args.calendar));print('Rendered showcase and project navigation SVGs.')
-    print(f'Updated {sync_readme_versions()} README image version(s).')
+    if not args.no_sync:
+        print(f'Updated {sync_readme_versions()} README image version(s).')
