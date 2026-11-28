@@ -21,33 +21,30 @@ class WorldTests(unittest.TestCase):
         self.assertEqual(w.bounds(dt.date(2025,2,28))[0],dt.date(2024,2,29))
         self.assertEqual(len(w.validate(w.demo())),365)
 
-    def test_real_count_controls_height(self):
-        values=[w.height(n) for n in (0,1,2,10,100,10000)]
-        self.assertEqual(values,sorted(set(values)))
+    def test_bar_height_is_linear_visible_and_flat_for_zero(self):
+        self.assertEqual(w.bar_height(0,50,100),0)
+        self.assertEqual(w.bar_height(50,50,100),100)
+        self.assertEqual(w.bar_height(25,50,100),50)
+        self.assertGreaterEqual(w.bar_height(1,1000,100),3)
 
-    def test_svg_data_integrity_and_themes(self):
-        data=w.demo(); days=w.validate(data)
-        for theme in ('dark','light'):
-            svg=w.render(data,theme); root=ET.fromstring(svg)
-            tiles=[e for e in root.iter() if 'data-date' in e.attrib]
-            self.assertEqual(len(tiles),len(days))
-            self.assertEqual(sum(int(t.attrib['data-count']) for t in tiles), data['calendar']['totalContributions'])
-            self.assertEqual([t.attrib['data-date'] for t in sorted(tiles,key=lambda t:t.attrib['data-date'])], [d['date'] for d in days])
-            self.assertIn('SYNTHETIC DEMO',svg)
-            self.assertIn('prefers-reduced-motion',svg)
-            self.assertNotIn('<script',svg)
-            self.assertEqual(svg,w.render(data,theme))
-        self.assertNotEqual(w.render(data,'dark'),w.render(data,'light'))
+    def test_stats_come_only_from_daily_counts(self):
+        data=w.demo(); days=w.validate(data); info=w.stats(days)
+        counts=[d['contributionCount'] for d in days]
+        self.assertEqual(info['total'],sum(counts)); self.assertEqual(info['active'],sum(1 for c in counts if c))
+        self.assertEqual(info['best']['contributionCount'],max(counts)); self.assertEqual(info['last30'],sum(counts[-30:]))
+        longest=run=0
+        for c in counts:
+            run=run+1 if c else 0; longest=max(longest,run)
+        self.assertEqual(info['streak'],longest)
+        for day in days: day.update(contributionCount=0,contributionLevel='NONE')
+        self.assertIsNone(w.stats(days)['best']); self.assertEqual(w.stats(days)['streak'],0)
 
-    def test_zero_and_sparse_calendars(self):
-        data=w.demo()
-        for week in data['calendar']['weeks']:
-            for day in week['contributionDays']:
-                day.update(contributionCount=0,contributionLevel='NONE')
-        data['calendar']['totalContributions']=0
-        ET.fromstring(w.render(data,'light'))
-        data['calendar']['weeks']=[{'contributionDays': data['calendar']['weeks'][0]['contributionDays'][:1]}]
-        ET.fromstring(w.render(data,'dark'))
+    def test_month_labels_stay_apart_and_ordered(self):
+        for data in (w.demo(),):
+            labels=w.month_labels(w.weekly(data))
+            self.assertGreaterEqual(len(labels),11)
+            self.assertEqual([i for i,_ in labels],sorted(i for i,_ in labels))
+            self.assertTrue(all(b[0]-a[0]>=3 for a,b in zip(labels,labels[1:])))
 
     def test_reject_bad_data(self):
         for mutation in ('negative','duplicate','gap','weekday','total','level','source'):
@@ -61,7 +58,7 @@ class WorldTests(unittest.TestCase):
             if mutation=='source': data['source']='unknown'
             with self.subTest(mutation=mutation), self.assertRaises(ValueError): w.validate(data)
 
-    def test_graphql_request_and_real_label(self):
+    def test_graphql_request_and_source(self):
         calendar=w.demo()['calendar']
         payload={'data':{'user':{'login':'gdfaler','contributionsCollection':{'contributionCalendar':calendar}}}}
         with patch.object(w.urllib.request,'urlopen',return_value=io.BytesIO(json.dumps(payload).encode())) as call:
@@ -69,8 +66,7 @@ class WorldTests(unittest.TestCase):
         request=call.call_args.args[0]; body=json.loads(request.data)
         self.assertIn('contributionCalendar',body['query'])
         self.assertEqual(body['variables']['from'],'2025-11-28T00:00:00Z')
-        self.assertIn('LIVE DATA',w.render(data,'dark'))
-        self.assertNotIn('SYNTHETIC DEMO',w.render(data,'dark'))
+        self.assertEqual(data['source'],'github-graphql'); self.assertEqual(data['login'],'gdfaler')
 
     def test_api_errors_and_retry(self):
         for payload in ({'errors':[{'message':'denied'}]}, {'data':{'user':None}}):
@@ -92,6 +88,7 @@ class WorldTests(unittest.TestCase):
     def test_cli_roundtrip_and_mismatch(self):
         with tempfile.TemporaryDirectory() as temp:
             self.assertEqual(w.main(['--demo','--output-dir',temp]),0)
+            self.assertEqual(sorted(p.name for p in Path(temp).iterdir()),['calendar.json'])
             datafile=Path(temp)/'calendar.json'
             self.assertEqual(w.main(['--input',str(datafile),'--output-dir',temp]),0)
             self.assertEqual(w.main(['--input',str(datafile),'--login','someone-else','--output-dir',temp]),1)

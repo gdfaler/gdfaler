@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Contribution World: dependency-free GitHub GraphQL → accessible animated SVG."""
+"""Contribution data: dependency-free GitHub GraphQL fetch, validation and summaries.
+
+The header scene that draws this data lives in scripts/profile_showcase.py.
+"""
 import argparse
 import calendar
 import datetime as dt
-import hashlib
-import html
 import json
 import math
 import os
@@ -109,64 +110,41 @@ def validate(data):
     return days
 
 
-def height(count):
-    return 3 if count == 0 else 9 + 11 * math.log2(count+1)
+def stats(days):
+    """Honest summary numbers computed only from the daily counts."""
+    counts = [d['contributionCount'] for d in days]
+    best = min(days, key=lambda d: (-d['contributionCount'], d['date']))
+    streak = run = 0
+    for count in counts:
+        run = run + 1 if count else 0
+        streak = max(streak, run)
+    return dict(total=sum(counts), active=sum(1 for c in counts if c), best=best if best['contributionCount'] else None,
+                streak=streak, last30=sum(counts[-30:]), days=len(days))
 
 
-def render(data, theme):
-    days = validate(data)
-    dark = theme == 'dark'
-    bg, fg, muted = ('#0d141d','#e6edf3','#95a8ba') if dark else ('#f4f7f3','#1d352d','#536b61')
-    colors = ['#407f9d','#a9cc74','#74b65b','#43914e','#b0bac0']
-    origin = dt.date.fromisoformat(days[0]['date'])
-    origin -= dt.timedelta(days=(origin.weekday()+1)%7)
-    vertical_scale = min(1.0, 105 / max(height(d['contributionCount']) for d in days))
-    parts = [f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 680" width="1120" height="680" role="img" aria-labelledby="title desc">
-<title id="title">{html.escape(data['login'])} / Contribution World</title>
-<desc id="desc">{'SYNTHETIC DEMO, not real activity. ' if data['source']=='synthetic-demo' else 'GitHub GraphQL contribution calendar. '}One tile per day, weeks left to right, Sunday to Saturday frontward. Height is logarithmic in contributions; color follows GitHub contribution levels. Trees are decorative.</desc>
-<style>text{{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}}.cloud{{animation:drift 20s ease-in-out infinite alternate}}.cloud.slow{{animation-duration:28s}}@keyframes drift{{to{{transform:translateX(24px)}}}}@media(prefers-reduced-motion:reduce){{.cloud{{animation:none}}}}</style>
-<rect width="1120" height="680" rx="24" fill="{bg}"/>
-<text x="44" y="53" fill="{muted}" font-size="12" letter-spacing="3">GDFALER / UNDER THE HOOD</text>
-<text x="44" y="94" fill="{fg}" font-size="30" font-weight="700">Contribution World</text>
-<text x="44" y="124" fill="{muted}" font-size="12">{days[0]['date']} — {days[-1]['date']} · {sum(d['contributionCount'] for d in days):,} contributions</text>''']
-    label = 'SYNTHETIC DEMO · NOT REAL ACTIVITY' if data['source']=='synthetic-demo' else 'LIVE DATA · GITHUB GRAPHQL'
-    parts.append(f'<text x="1076" y="53" text-anchor="end" fill="{muted}" font-size="11">{label}</text>')
-    def poly(points, color):
-        return '<polygon points="'+' '.join(f'{x:.2f},{y:.2f}' for x,y in points)+f'" fill="{color}" stroke="{bg}" stroke-width=".45" stroke-linejoin="round"/>'
-    def cube(x,y,z,rx,ry,depth,top,left,right):
-        a,b,c,d=(x,y-z-ry),(x+rx,y-z),(x,y-z+ry),(x-rx,y-z)
-        return poly([d,c,(c[0],c[1]+depth),(d[0],d[1]+depth)],left)+poly([c,b,(b[0],b[1]+depth),(c[0],c[1]+depth)],right)+poly([a,b,c,d],top)
-    tiles=[]
-    for day in days:
-        date=dt.date.fromisoformat(day['date']); w=(date-origin).days//7; r=day['weekday']
-        tiles.append((w+r,w,r,day))
-    for _,w,r,day in sorted(tiles):
-        n=day['contributionCount']; level=LEVELS.index(day['contributionLevel']); z=height(n)*vertical_scale
-        x=180+(w-r)*15.5; y=205+(w+r)*5.8
-        parts.append(f'<g data-date="{day["date"]}" data-count="{n}" data-level="{level}"><title>{day["date"]}: {n} contributions</title>')
-        parts.append(cube(x,y,z,15.5,5.8,z+12,colors[level], '#665e52' if n else '#2b627c', '#494c48' if n else '#224d66'))
-        if n:
-            # A thin grass/stone cap leaves the earthen column visible.
-            parts.append(cube(x,y,z,15.5,5.8,3,colors[level], '#537b47' if level<4 else '#7d8c94', '#3b643c' if level<4 else '#626f79'))
-        else:
-            parts.append(f'<path d="M{x-5:.2f} {y-z:.2f}l6 2 5-2" fill="none" stroke="#9acbd5" stroke-width=".8" opacity=".7"/>')
-        seed=int(hashlib.sha256(day['date'].encode()).hexdigest()[:8],16)
-        if level in (2,3) and seed%5==0:
-            parts.append(cube(x,y-z-13,0,2.3,1.2,10,'#9b7751','#73533b','#543d30'))
-            parts.append(cube(x,y-z-13,0,9,3.8,12,'#5c9d62','#2e714d','#23583e'))
-            parts.append(cube(x,y-z-23,0,6,2.8,7,'#79b973','#438758','#316b4a'))
-        if level==4:
-            parts.append(poly([(x-5,y-z),(x,y-z-5),(x+5,y-z)],'#dde4df'))
-        parts.append('</g>')
-    # Clouds stay above the tallest terrain, with a static fallback and reduced-motion support.
-    for x,y,klass in [(350,158,'cloud'),(770,183,'cloud slow'),(925,143,'cloud')]:
-        parts.append(f'<g class="{klass}" opacity="{.45 if dark else .9}"><path d="M{x} {y}h64v-9h-13v-9h-29v7h-22z" fill="{ "#718799" if dark else "#d7e4df"}"/></g>')
-    parts.append(f'<path d="M44 578H1076" stroke="{muted}" opacity=".2"/><text x="44" y="606" fill="{fg}" font-size="12">ONE DAY. ONE BLOCK. A WORLD BUILT BY SHOWING UP.</text>')
-    for i,name in enumerate(['Water / 0','Grass / low','Meadow','Forest','Stone / high']):
-        x=44+i*167
-        parts.append(f'<rect x="{x}" y="626" width="10" height="10" rx="2" fill="{colors[i]}"/><text x="{x+18}" y="635" font-size="11" fill="{muted}">{name}</text>')
-    parts.append(f'<text x="1076" y="662" text-anchor="end" fill="{muted}" font-size="10">log-scaled height · GitHub activity levels · decorative trees</text></svg>')
-    return '\n'.join(parts)
+def weekly(data):
+    """One entry per calendar week: (first date, last date, contributions)."""
+    return [(w['contributionDays'][0]['date'], w['contributionDays'][-1]['date'],
+             sum(d['contributionCount'] for d in w['contributionDays'])) for w in data['calendar']['weeks']]
+
+
+def bar_height(count, peak, maximum):
+    """Linear in the weekly total; any activity stays visible, zero weeks are flat."""
+    return 0 if not count else max(3.0, maximum * count / peak)
+
+
+def month_labels(weeks):
+    labels = []
+    for index, (first, last, _) in enumerate(weeks):
+        start, end = dt.date.fromisoformat(first), dt.date.fromisoformat(last)
+        month_start = end.replace(day=1)
+        if start <= month_start <= end and (index or start.day == 1 or start.month != end.month):
+            labels.append((index, month_start.strftime('%b')))
+        elif index == 0:
+            labels.append((0, start.strftime('%b')))
+    if len(labels) > 1 and labels[1][0] - labels[0][0] < 3:
+        labels.pop(0)
+    return labels
 
 
 def main(argv=None):
@@ -193,14 +171,13 @@ def main(argv=None):
         if data['login'].lower()!=args.login.lower():
             raise ValueError('Input login does not match --login')
         validate(data)
-        outputs={f'world-{theme}.svg':render(data,theme) for theme in ('dark','light')}
-        outputs['calendar.json']=json.dumps(data,indent=2)+'\n'
+        outputs={'calendar.json':json.dumps(data,indent=2)+'\n'}
         args.output_dir.mkdir(parents=True,exist_ok=True)
         for name,content in outputs.items():
             temporary=args.output_dir/(name+'.tmp')
             temporary.write_text(content,encoding='utf-8')
             temporary.replace(args.output_dir/name)
-        print(f'Generated {data["source"]} world in {args.output_dir}')
+        print(f'Saved {data["source"]} contribution calendar to {args.output_dir}')
         return 0
     except (ValueError,KeyError,TypeError,OSError) as error:
         print(f'Contribution World: {error}',file=sys.stderr)

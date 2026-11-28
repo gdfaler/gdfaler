@@ -1,5 +1,13 @@
 name: Contribution World
 on:
+  # Re-render right after the generators, app icons or this workflow change on the default branch.
+  push:
+    branches: [main]
+    paths:
+      - scripts/contribution_world.py
+      - scripts/profile_showcase.py
+      - assets/apps/**
+      - .github/workflows/contribution-world.yml
   schedule:
     - cron: '23 3 * * *'
   workflow_dispatch:
@@ -16,17 +24,20 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
-          ref: ${{ github.event.repository.default_branch }}
+          # Scheduled and push runs use the default branch; a manual run uses the branch it is started from.
+          ref: ${{ github.ref }}
           fetch-depth: 1
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: '3.12'
       - name: Test generator
         run: python -m unittest discover -s tests -v
-      - name: Fetch real activity and render both themes
+      - name: Fetch real activity
         env:
           GH_TOKEN: ${{ secrets.CONTRIBUTIONS_TOKEN || github.token }}
         run: python scripts/contribution_world.py --login gdfaler --output-dir "$RUNNER_TEMP/world"
+      - name: Render the header from the fresh calendar
+        run: python scripts/profile_showcase.py --calendar "$RUNNER_TEMP/world/calendar.json" --output-dir "$RUNNER_TEMP/world" --no-sync
       - name: Publish only to the image branch
         shell: bash
         run: |
@@ -45,10 +56,10 @@ jobs:
             echo 'Cannot inspect output branch; refusing to publish.' >&2
             exit "$status"
           fi
-          cp "$RUNNER_TEMP/world/world-dark.svg" world-dark.svg
-          cp "$RUNNER_TEMP/world/world-light.svg" world-light.svg
-          cp "$RUNNER_TEMP/world/calendar.json" calendar.json
-          git add -- world-dark.svg world-light.svg calendar.json
+          for name in showcase-dark.svg showcase-light.svg showcase-dark-mobile.svg showcase-light-mobile.svg calendar.json; do
+            cp "$RUNNER_TEMP/world/$name" "$name"
+          done
+          git add -- showcase-dark.svg showcase-light.svg showcase-dark-mobile.svg showcase-light-mobile.svg calendar.json
           if git diff --cached --quiet; then
             echo 'Activity unchanged; no commit needed.'
             exit 0
