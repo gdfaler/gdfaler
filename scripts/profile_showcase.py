@@ -307,7 +307,7 @@ def render(theme, mobile=False, appdir=None, calendar=None):
         stage += text(650, 185, span, 11, 'mono muted')
         stage += text(650, 230, f"{info['total']:,} contributions", 15) + text(650, 269, f"{info['active']} active days", 15) + text(650, 308, best_text, 15)
         stage += text(650, 376, streak_text, 12, 'mono muted')
-    body += frame(4, stage, 'Activity / ' + ('synthetic demo, not real activity' if demo else f"{days[0]['date']} — {days[-1]['date']} · GitHub snapshot"))
+    body += frame(4, stage, 'Activity / ' + ('synthetic demo, not real activity' if demo else f"{days[0]['date']} — {days[-1]['date']} · GitHub, updated daily"))
 
     css = f':root{{--fg:{fg};--muted:{muted};--line:{line};--accent:{accent};--panel:{panel};--bg:{bg}}}' + '''
 text{font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;fill:var(--fg)}
@@ -344,7 +344,7 @@ __TIMING__
 .intro-screen-sheen,.bus-packet,.stream-packet,.core-halo{display:none}
 }
 '''.replace('__TIMING__', timing_css())
-    desc=('Egor, gdfaler. CS student at BMSTU. Native macOS apps, systems, graphics and machine learning. Cycles through identity, original schematic illustrations of DynamicIsland, HWMonitor and TorrentPlayer, and a weekly summary of GitHub contributions over the last year (' + f"{info['total']} contributions, {info['active']} active days, longest streak {info['streak']} days; " + ('synthetic demo data' if demo else 'saved GitHub snapshot') + '). The project illustrations show application capabilities, not live measurements. TorrentPlayer is an early MVP. Full text and project links are below the image.')
+    desc=('Egor, gdfaler. CS student at BMSTU. Native macOS apps, systems, graphics and machine learning. Cycles through identity, original schematic illustrations of DynamicIsland, HWMonitor and TorrentPlayer, and a weekly summary of GitHub contributions over the last year (' + f"{info['total']} contributions, {info['active']} active days, longest streak {info['streak']} days; " + ('synthetic demo data' if demo else 'GitHub data, updated daily') + '). The project illustrations show application capabilities, not live measurements. TorrentPlayer is an early MVP. Full text and project links are below the image.')
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-labelledby="title desc"><title id="title">gdfaler / projects under the hood</title><desc id="desc">{html.escape(desc)}</desc><defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="{line}" stroke-width=".45"/></pattern></defs><style>{css}</style>{body}</svg>'''
 
 
