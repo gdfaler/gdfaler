@@ -7,12 +7,6 @@
       {
         "contributionDays": [
           {
-            "date": "2025-12-17",
-            "weekday": 3,
-            "contributionCount": 0,
-            "contributionLevel": "NONE"
-          },
-          {
             "date": "2025-12-18",
             "weekday": 4,
             "contributionCount": 0,
@@ -2403,6 +2397,12 @@
             "weekday": 3,
             "contributionCount": 4,
             "contributionLevel": "FIRST_QUARTILE"
+          },
+          {
+            "date": "2026-12-17",
+            "weekday": 4,
+            "contributionCount": 0,
+            "contributionLevel": "NONE"
           }
         ]
       }
