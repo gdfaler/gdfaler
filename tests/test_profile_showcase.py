@@ -137,6 +137,29 @@ class ActivitySceneTests(unittest.TestCase):
                         self.assertLessEqual(times[-2] * p.CYCLE / 100, p.SCENE_LENGTHS[index]+1e-5)
                         self.assertEqual(times, sorted(set(times)))
 
+    def test_timer_check_holds_before_the_mode_fades(self):
+        css = ET.fromstring(p.render('dark')).findtext(NS+'style')
+        rule = next(line for line in css.splitlines() if line.startswith('@keyframes di-complete{'))
+        complete = float(re.search(r'([\d.]+)%\{stroke-dashoffset:0\}', rule).group(1))
+        fade = p.ISLAND_SLOT + p.EXPAND + p.WAIT + p.REVEAL + p.ISLAND_HOLD
+        self.assertGreaterEqual(fade - complete*p.CYCLE/100, .3)
+
+    def test_incoming_tokens_clear_the_previous_row(self):
+        for mobile in (False, True):
+            root = ET.fromstring(p.render('dark', mobile))
+            css = root.findtext(NS+'style')
+            previous_bottom = None
+            for row in range(5):
+                for col in range(row+1):
+                    name = f'prefix-{row}-{col}'
+                    cell = root.find(f".//{NS}g[@class='{name}']/{NS}rect[@class='token-cell']")
+                    rule = next(line for line in css.splitlines() if line.startswith('@keyframes '+name+'{'))
+                    offsets = re.findall(r'translate\([^,]+,(-?[\d.]+)px\)', rule)
+                    self.assertTrue(offsets)
+                    if previous_bottom is not None:
+                        self.assertGreater(float(cell.get('y')) + min(map(float, offsets)), previous_bottom)
+                previous_bottom = float(cell.get('y')) + float(cell.get('height'))
+
     def test_scene_timeline_covers_the_cycle_without_overlap(self):
         self.assertEqual(p.SCENE_STARTS[0],0)
         for a,b,length in zip(p.SCENE_STARTS,p.SCENE_STARTS[1:],p.SCENE_LENGTHS): self.assertEqual(a+length,b)

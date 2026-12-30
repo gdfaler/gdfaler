@@ -498,10 +498,15 @@ def render(theme, mobile=False, appdir=None, calendar=None):
     # Timer. A countdown shortens the arc from its moving end. The dot
     # follows that end until the last fraction disappears at twelve o'clock.
     t = ISLAND_SLOT
-    arc = cue(4, 'di-remaining', [(0,'stroke-dashoffset:22'),(t+1.35,'stroke-dashoffset:22'),(t+2.54,'stroke-dashoffset:132')])
+    # Keep the completed check visible for a beat before the mode fades.
+    complete_at = t + EXPAND + WAIT + REVEAL + ISLAND_HOLD - .34
+    countdown_end = complete_at - .21
+    arc = cue(4, 'di-remaining', [(0,'stroke-dashoffset:22'),(t+1.35,'stroke-dashoffset:22'),
+               (countdown_end,'stroke-dashoffset:132')])
     tip = cue(4, 'di-tip', [(0,'transform:rotate(300deg);opacity:1'),(t+1.35,'transform:rotate(300deg);opacity:1'),
-               (t+2.54,'transform:rotate(0deg);opacity:1'),(t+2.62,'transform:rotate(0deg);opacity:0')])
-    done = cue(4, 'di-complete', [(0,'stroke-dashoffset:24'),(t+2.48,'stroke-dashoffset:24'),(t+2.69,'stroke-dashoffset:0')])
+               (countdown_end,'transform:rotate(0deg);opacity:1'),(countdown_end+.08,'transform:rotate(0deg);opacity:0')])
+    done = cue(4, 'di-complete', [(0,'stroke-dashoffset:24'),(countdown_end,'stroke-dashoffset:24'),
+                (complete_at,'stroke-dashoffset:0')])
     stage += f'<g class="timer-mode"><g transform="translate({cx-45} {ny+47})">'
     stage += '<circle r="21" fill="none" stroke="#49465d" stroke-width="3"/>'
     stage += f'<circle class="{arc}" r="21" transform="rotate(-90)" fill="none" stroke="#a69bf7" stroke-width="3" stroke-dasharray="132 132" stroke-dashoffset="22"/>'
@@ -544,20 +549,23 @@ def render(theme, mobile=False, appdir=None, calendar=None):
     step_x, out_x = (58, 351) if mobile else (99, 530)
     for hx, label in ((step_x, 'STEP'), (first + 2*pitch, 'VISIBLE TOKENS'), (out_x, 'PREDICT')):
         stage += text(hx, sy+30, label, 10 if mobile else 11, 'mono muted', 'text-anchor="middle"')
-    # Build the lower triangle one row at a time. The last tile of each
-    # prefix starts in the previous row's prediction slot, then slides home.
+    # Paint the guides first so a prediction slides over them inside its own row.
+    dest = out_x - size/2 - 10
+    right = first + pitch*4 + size/2 + 9
     for row in range(5):
         cy = sy + 64 + row * 43
         start = .32 + 1.13 * row
         stage += text(step_x, cy+4, f'{row+1:02}', 12, 'mono muted', 'text-anchor="middle"')
-        for col in range(5):
+        arrow = f'M{right} {cy}H{dest}m-5-4 5 4-5 4'
+        stage += path(arrow, '', f'stroke="{muted}" stroke-width="1.4" opacity=".55"')
+        for col in range(row+1, 5):
             cx = first + col*pitch
-            if col > row:
-                stage += f'<circle cx="{cx}" cy="{cy}" r="2" fill="{muted}" opacity=".48"/>'
-                continue
+            stage += f'<circle cx="{cx}" cy="{cy}" r="2" fill="{muted}" opacity=".48"/>'
+        for col in range(row+1):
+            cx = first + col*pitch
             fresh = col == row and row > 0
             x_shift = (out_x - cx) if fresh else 0
-            y_shift = -43 if row else 6
+            y_shift = -8 if row else 6
             initial = f'opacity:0;transform:translate({x_shift}px,{y_shift}px)'
             delay = start + col*.035 if not fresh else start
             duration = .46 if fresh else .25
@@ -567,6 +575,8 @@ def render(theme, mobile=False, appdir=None, calendar=None):
                 (delay+duration, 'opacity:1;transform:translate(0px,0px)')
             ], 'cubic-bezier(.22,.64,.26,1)')
             stage += f'<g class="{move}">'
+            if fresh:
+                stage += rect(cx-size/2, cy-15, size, 30, 6, 'panel')
             stage += rect(cx-size/2, cy-15, size, 30, 6, 'token-cell',
                           f'fill="{accent}" stroke="{accent}" fill-opacity=".12" stroke-opacity=".65"')
             stage += text(cx, cy+5, f't{col+1}', 13, 'mono', 'text-anchor="middle"')
@@ -574,10 +584,6 @@ def render(theme, mobile=False, appdir=None, calendar=None):
 
         # Read the visible prefix from left to right, then reveal the output.
         edge = first + pitch*row + size/2
-        dest = out_x - size/2 - 10
-        right = first + pitch*4 + size/2 + 9
-        arrow = f'M{right} {cy}H{dest}m-5-4 5 4-5 4'
-        stage += path(arrow, '', f'stroke="{muted}" stroke-width="1.4" opacity=".55"')
         read = cue(5, f'prefix-read-{row}', [
             (0, 'stroke-dashoffset:1;opacity:0'), (start+.40, 'stroke-dashoffset:1;opacity:0'),
             (start+.5, 'opacity:1'), (start+.75, 'stroke-dashoffset:0;opacity:1'),
