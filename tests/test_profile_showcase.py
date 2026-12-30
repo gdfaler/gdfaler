@@ -28,10 +28,10 @@ class ShowcaseTests(unittest.TestCase):
             for mobile in (False,True):
                 source=p.render(theme,mobile);root=ET.fromstring(source)
                 scenes=[x for x in root.findall(NS+'g') if 'scene' in x.attrib.get('class','').split()]
-                self.assertEqual(len(scenes),5)
+                self.assertEqual(len(scenes),7)
                 self.assertIsNotNone(root.find(NS+'desc'))
                 self.assertIn('prefers-reduced-motion:reduce',source)
-                for label in ('DynamicIsland','HWMonitor','TorrentPlayer','BMSTU','EARLY MVP','Activity'):
+                for label in ('Burmalstu','DynamicIsland','HWMonitor','TorrentPlayer','BMSTU','EARLY MVP','GDF AI','Activity'):
                     self.assertIn(label,source)
                 self.assertEqual(root.attrib['width'],'420' if mobile else '900')
     def test_corrupt_icon_preserves_last_good_output(self):
@@ -66,7 +66,7 @@ class ActivitySceneTests(unittest.TestCase):
         for theme in ('dark','light'):
             for mobile in (False,True):
                 source=p.render(theme,mobile,calendar=calendar); root=ET.fromstring(source)
-                scene=[g for g in root.findall(NS+'g') if 's4' in g.attrib.get('class','').split()][0]
+                scene=[g for g in root.findall(NS+'g') if 's6' in g.attrib.get('class','').split()][0]
                 bars=[e for e in scene.iter(NS+'rect') if e.attrib.get('class')=='act-bar']
                 weeks=[w for w in cw.weekly(calendar) if w[2]]
                 self.assertEqual(len(bars),len(weeks))
@@ -90,10 +90,25 @@ class ActivitySceneTests(unittest.TestCase):
             for mobile in (False,True):
                 source=p.render('dark',mobile,calendar=calendar); ET.fromstring(source)
                 self.assertNotIn('peak week',source) if calendar is zero else None
-    def test_removed_projects_are_not_mentioned(self):
-        for mobile in (False,True):
-            source=p.render('dark',mobile)
-            for word in ('voxel','transformer','MineAndCraft','gdf_ai'): self.assertNotIn(word,source)
+    def test_project_order_and_diagrams(self):
+        for mobile in (False, True):
+            root = ET.fromstring(p.render('dark', mobile))
+            scenes = [g for g in root.findall(NS+'g') if 'scene' in g.get('class', '').split()]
+            names = ['Egor', 'Burmalstu', 'HWMonitor', 'TorrentPlayer', 'DynamicIsland', 'GDF AI', 'Activity']
+            self.assertEqual(len(scenes), len(names))
+            for i, (scene, name) in enumerate(zip(scenes, names)):
+                self.assertEqual(scene.get('class'), f'scene s{i}')
+                self.assertIn(name, ' '.join(scene.itertext()))
+                self.assertIsNotNone(scene.find(f".//*[@class='chapter-progress p{i}']"))
+            self.assertEqual(len(scenes[1].findall(".//*[@class='outline catalog-node']")), 4)
+            self.assertEqual(len(scenes[1].findall(".//*[@class='catalog-hop']")), 6)
+            self.assertEqual(len(scenes[5].findall(".//*[@class='token-cell']")), 15+5)
+            self.assertIn('Elasticsearch', ' '.join(scenes[1].itertext()))
+            self.assertIn('128-token context', ' '.join(scenes[5].itertext()))
+            self.assertIn('notch-morph', p.timing_css())
+            self.assertIn(f'{p.SCENE_STARTS[4]}s both infinite', p.timing_css())
+            self.assertIn(f'.s6{{animation-name:scene-6;animation-delay:{p.SCENE_STARTS[6]:g}s}}', p.timing_css())
+
     def test_scene_timeline_covers_the_cycle_without_overlap(self):
         self.assertEqual(p.SCENE_STARTS[0],0)
         for a,b,length in zip(p.SCENE_STARTS,p.SCENE_STARTS[1:],p.SCENE_LENGTHS): self.assertEqual(a+length,b)

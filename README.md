@@ -1,9 +1,9 @@
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gdfaler/gdfaler/contribution-world/showcase-dark-mobile.svg">
-  <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/gdfaler/gdfaler/contribution-world/showcase-light-mobile.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gdfaler/gdfaler/contribution-world/showcase-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/gdfaler/gdfaler/contribution-world/showcase-light.svg">
-  <img src="https://raw.githubusercontent.com/gdfaler/gdfaler/contribution-world/showcase-light.svg" width="100%" alt="Egor, gdfaler. CS student at BMSTU. Animated scenes: an introduction, schematics of DynamicIsland, HWMonitor and TorrentPlayer, and a weekly chart of GitHub contributions over the last year. Project links follow the animation.">
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/showcase/showcase-dark-mobile.svg?v=b1d47b240a99">
+  <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="assets/showcase/showcase-light-mobile.svg?v=20658e9bb704">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/showcase/showcase-dark.svg?v=f1cb037d8667">
+  <source media="(prefers-color-scheme: light)" srcset="assets/showcase/showcase-light.svg?v=97c15973709d">
+  <img src="assets/showcase/showcase-light.svg?v=97c15973709d" width="100%" alt="Egor, gdfaler. CS student at BMSTU. Animated diagrams show library search in Burmalstu, Apple silicon monitoring in HWMonitor, streaming in TorrentPlayer, DynamicIsland controls and next-token prediction in GDF AI, followed by GitHub activity. Project links follow the animation.">
 </picture>
 
 I'm **Egor**, a computer science student at **BMSTU**. I build native Mac apps, backend services and AI assistants that run on local models.

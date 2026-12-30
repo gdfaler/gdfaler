@@ -11,14 +11,16 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-# Scene lengths in seconds: identity, DynamicIsland, HWMonitor, TorrentPlayer, Activity.
-SCENE_LENGTHS = (6, 12.8, 5, 5, 6)
+# Scene lengths in seconds: identity, Burmalstu, HWMonitor, TorrentPlayer, DynamicIsland, GDF AI, Activity.
+SCENE_LENGTHS = (6, 8, 5, 5, 12.8, 7, 6)
 SCENE_STARTS = tuple(sum(SCENE_LENGTHS[:i]) for i in range(len(SCENE_LENGTHS)))
 CYCLE = sum(SCENE_LENGTHS)
 # DynamicIsland: three equal slots. Per slot: expand, wait, reveal, hold, fade, contract, rest.
 EXPAND, WAIT, REVEAL, ISLAND_HOLD, FADE_OUT, CONTRACT, REST = 1.0, .1, .3, 1.3, .3, 1.0, .1
 ISLAND_SLOT = round(EXPAND + WAIT + REVEAL + ISLAND_HOLD + FADE_OUT + CONTRACT + REST, 6)
-assert ISLAND_SLOT * 3 + .5 <= SCENE_LENGTHS[1]
+ISLAND_INDEX = 4
+ACTIVITY_INDEX = len(SCENE_LENGTHS) - 1
+assert ISLAND_SLOT * 3 + .5 <= SCENE_LENGTHS[ISLAND_INDEX]
 
 
 def pct(seconds):
@@ -28,9 +30,9 @@ def pct(seconds):
 
 def timing_css():
     n = len(SCENE_LENGTHS)
-    i1 = SCENE_STARTS[1]
-    d0, d1 = SCENE_LENGTHS[0], SCENE_LENGTHS[1]
-    c = f'{CYCLE}s'
+    island_start = SCENE_STARTS[ISLAND_INDEX]
+    d0 = SCENE_LENGTHS[0]
+    c = f'{CYCLE:g}s'
     fade = .7
     css = f'.scene{{opacity:0;animation:scene-0 {c} ease-in-out infinite}}.s0{{opacity:1}}'
     css += ''.join(f'.s{i}{{animation-name:scene-{i};animation-delay:{SCENE_STARTS[i]:g}s}}' for i in range(1, n)) + '\n'
@@ -41,7 +43,7 @@ def timing_css():
     for i, d in enumerate(SCENE_LENGTHS):
         css += f'@keyframes chapter-{i}{{0%{{stroke-dashoffset:1}}{pct(d)},100%{{stroke-dashoffset:0}}}}\n'
     # Activity scene: bars grow in as the scene appears.
-    a_start = SCENE_STARTS[4]
+    a_start = SCENE_STARTS[ACTIVITY_INDEX]
     css += f'.act-bar{{transform-box:fill-box;transform-origin:50% 100%;animation:act-grow {c} cubic-bezier(.2,.7,.2,1) both infinite}}\n'
     css += f'@keyframes act-grow{{0%{{opacity:0;transform:scaleY(.02)}}{pct(.3)}{{opacity:1}}{pct(1.9)},100%{{opacity:1;transform:scaleY(1)}}}}\n'
     css += f'.act-peak{{animation:act-peak {c} ease both infinite;animation-delay:{a_start:g}s}}\n'
@@ -65,10 +67,10 @@ def timing_css():
     shell = f'0%,{pct(compact)},{pct(L)},{pct(L + compact)},{pct(2 * L)},{pct(2 * L + compact)},100%{{transform:scale(var(--compact-x),.25)}}'
     for k, scale in enumerate(('1,1', '.86,1', '.9,.65')):
         shell += f'{pct(k * L + expand)},{pct(k * L + contract_at)}{{transform:scale({scale})}}'
-    css += f'.island-shell{{transform-box:fill-box;transform-origin:50% 0;animation:notch-morph {c} cubic-bezier(.4,0,.15,1) {i1}s both infinite}}\n'
+    css += f'.island-shell{{transform-box:fill-box;transform-origin:50% 0;animation:notch-morph {c} cubic-bezier(.4,0,.15,1) {island_start}s both infinite}}\n'
     css += f'@keyframes notch-morph{{{shell}}}\n'
     css += f'.music-mode,.timer-mode,.alert-mode{{opacity:0;animation:feature-mode {c} ease both infinite}}\n'
-    css += f'.music-mode{{animation-delay:{i1}s}}.timer-mode{{animation-delay:{i1 + L:g}s}}.alert-mode{{animation-delay:{i1 + 2 * L:g}s}}\n'
+    css += f'.music-mode{{animation-delay:{island_start}s}}.timer-mode{{animation-delay:{island_start + L:g}s}}.alert-mode{{animation-delay:{island_start + 2 * L:g}s}}\n'
     css += f'@keyframes feature-mode{{0%,{pct(EXPAND + WAIT)}{{opacity:0;transform:translateY(3px)}}{pct(EXPAND + WAIT + REVEAL)},{pct(EXPAND + WAIT + REVEAL + H)}{{opacity:1;transform:translateY(0)}}{pct(EXPAND + WAIT + REVEAL + H + FADE_OUT)},100%{{opacity:0;transform:translateY(-2px)}}}}\n'
     return css
 
@@ -132,7 +134,7 @@ def render(theme, mobile=False, appdir=None, calendar=None):
             d=f'M{x:.1f} {h-37}h{(w-56)/count-4:.1f}'
             bar+=f'<path d="{d}" stroke="{line}" stroke-width="2"/>'
             if j==index:
-                bar+=f'<path class="chapter-progress p{index}" d="{d}" pathLength="1" stroke="{accent}" stroke-width="2" style="animation-delay:{SCENE_STARTS[index]}s"/>'
+                bar+=f'<path class="chapter-progress p{index}" d="{d}" pathLength="1" stroke="{accent}" stroke-width="2" style="animation-delay:{SCENE_STARTS[index]:g}s"/>'
         return f'<g class="scene s{index}">{body}{bar}'+text(44,h-18,footer,9 if mobile else 10,'mono muted')+'</g>'
 
     body = rect(.5,.5,w-1,h-1,16,'background')
@@ -143,19 +145,19 @@ def render(theme, mobile=False, appdir=None, calendar=None):
 
     # Identity. All copy is factual and also available as text below the image.
     x=28 if mobile else 48
-    identity=text(x,79,'PROFILE / NATIVE APPS',10,'mono accent intro-kicker','letter-spacing="2"')
+    identity=text(x,79,'PROFILE / SOFTWARE ENGINEERING',10,'mono accent intro-kicker','letter-spacing="2"')
     identity+=f'<defs><clipPath id="name-mask"><rect class="name-mask" x="{x}" y="85" width="230" height="75"/></clipPath></defs>'
     identity+='<g clip-path="url(#name-mask)">'+text(x,145,'Egor',54 if mobile else 66,'strong')+'</g>'
     identity+=path(f'M{x} 168h{220 if mobile else 290}','accent-stroke intro-rule', 'stroke-width="1.5" pathLength="1"')
     identity+='<g class="intro-subtitle">'
     if mobile:
-        identity+=text(x,202,'macOS apps. Systems.',18,'muted')+text(x,229,'Graphics. Machine learning.',18,'muted')
+        identity+=text(x,202,'Native apps and systems.',18,'muted')+text(x,229,'Backend services and AI.',18,'muted')
         start,gap,keyx,valx=279,31,28,120
     else:
-        identity+=text(x,208,'macOS apps. Systems. Graphics. ML.',23,'muted')
+        identity+=text(x,208,'Native apps, systems and AI services.',23,'muted')
         start,gap,keyx,valx=269,32,48,157
     identity+='</g>'
-    for i,(key,value) in enumerate([('study','CS @ BMSTU'),('native','Swift / SwiftUI / AppKit'),('exploring','Java / Python / C++'),('projects','native macOS apps')]):
+    for i,(key,value) in enumerate([('study','CS @ BMSTU'),('native','Swift / AppKit / C++'),('backend','Python / .NET / PostgreSQL'),('AI','PyTorch / local models')]):
         identity+=f'<g class="intro-fact" style="animation-delay:{.67+i*.34:.2f}s">'+text(keyx,start+i*gap,key,11,'mono muted')+text(valx,start+i*gap,value,11 if mobile else 13,'mono')+'</g>'
     lx,ly,lw,lh=(112,418,196,116) if mobile else (620,162,220,157)
     identity+='<g class="intro-laptop">'
@@ -173,37 +175,64 @@ def render(theme, mobile=False, appdir=None, calendar=None):
         identity+=f'<g class="intro-app" style="animation-delay:{.98+i*.31:.2f}s"><g class="app-float" style="animation-delay:-{i*.85:.2f}s">'+icon(name,(147.5 if mobile else 638)+i*(48 if mobile else 72),552 if mobile else 349,29 if mobile else 40)+'</g></g>'
     body+=frame(0,identity,'Egor / CS student at BMSTU')
 
-    # DynamicIsland: schematic of real functions, without fictitious media metadata.
-    stage=heading(1,'DynamicIsland',['Music, timers and alerts', 'around the MacBook notch.'] if mobile else ['Music, timers and alerts around the MacBook notch.'])
-    sx,sy,sw,sh=(30,192,360,211) if mobile else (52,166,536,254)
-    stage+=rect(sx,sy,sw,sh,12,'outline')
-    stage+=path(f'M{sx-8} {sy+sh+9}h{sw+16}l-14 8H{sx+6}z','line')
-    cx=sx+sw/2;ny=sy-1;nw=210 if mobile else 254
-    # The leader is drawn under the island and anchored to the real notch, so it never dangles while the island contracts.
-    stage+=path(f'M{cx} {sy+23}V{sy+138}h-{90 if mobile else 140}','accent-stroke','stroke-dasharray="3 5"')
-    stage+=rect(cx-45,ny,90,24,10,'notch')
-    stage+=f'<g class="island-shell" style="--compact-x:{90/nw:.6f}">'+rect(cx-nw/2,ny,nw,96,25,'island')+'</g>'
-    stage+='<g class="music-mode">'+text(cx-30,ny+34,'Music',15,'light strong')
-    for i,height in enumerate((14,26,36,22,30,12)):
-        stage+=f'<rect class="equalizer q{i%3}" x="{cx-68+i*9}" y="{ny+72-height}" width="4" height="{height}" rx="2" fill="#a69bf7"/>'
-    stage+=f'<path d="M{cx+22} {ny+51}v18l14-9z" fill="#e8eaf2"/>'
-    stage+=path(f'M{cx+46} {ny+52}v16m6-16v16','light-stroke','stroke-width="2"')+'</g>'
-    stage+='<g class="timer-mode">'+f'<circle cx="{cx-45}" cy="{ny+47}" r="21" fill="none" stroke="#77708f" stroke-width="3"/>'
-    stage+=f'<circle class="timer-ring" cx="{cx-45}" cy="{ny+47}" r="21" fill="none" stroke="#a69bf7" stroke-width="3" stroke-dasharray="84 48"/>'
-    stage+=text(cx-9,ny+53,'Timer',17,'light strong')+'</g>'
-    stage+='<g class="alert-mode">'
-    stage+=path(f'M{cx-68} {ny+39}v-9a13 13 0 0 1 26 0v9M{cx-68} {ny+33}h5v12h-5zM{cx-47} {ny+33}h5v12h-5z','light-stroke','stroke-width="2"')
-    stage+=text(cx-27,ny+40,'Headphones',14,'light strong')+'</g>'
-    stage+=text(sx+20,sy+159,'a useful notch',12,'mono muted')
-    if mobile:
-        stage+=text(28,464,'Music controls / timers / system alerts',12,'mono')
-        stage+=text(28,494,'Swift · SwiftUI',13,'muted')
-        stage+=text(28,530,'DynamicIsland',12,'mono accent')
-    else:
-        for y,label in [(185,'IN THE APP'),(230,'Music controls'),(269,'Timers'),(308,'System alerts')]:
-            stage+=text(650,y,label,11 if y==185 else 15,'mono muted' if y==185 else '')
-        stage+=text(650,376,'Swift / SwiftUI',12,'mono muted')
-    body+=frame(1,stage,'DynamicIsland / interface schematic')
+    # Burmalstu: the explicit catalog route skips model inference. The four
+    # containers shown here are the search path, omitting SSO and ingestion.
+    stage = heading(1, 'Burmalstu', [
+        'The university assistant searches the catalog',
+        'and links each book to its library record.'
+    ] if mobile else ['The university assistant finds books and links to their library records.'])
+    mid = 'text-anchor="middle"'
+    period = CYCLE / 14  # Two request/response passes, phase-locked to the scene.
+    def catalog_delay(phase):
+        return f'style="animation-delay:{SCENE_STARTS[1] + .38 + phase * period:.3f}s"'
+    containers = [
+        ('API Gateway', 'YARP / .NET', 'Routes requests', 'M-10 0H10M5-5L10 0 5 5M-5-9V-5M-5 5V9'),
+        ('AI Call', 'FastAPI', 'Builds the reply', 'M-10-8H10V5H-3L-8 10V5H-10ZM-5-3H5M-5 1H1'),
+        ('AI Context', 'ASP.NET Core', 'Finds books', 'M-11-8Q-4-10 0-6Q4-10 11-8V7Q4 5 0 9Q-4 5-11 7ZM0-6V9'),
+        ('Elasticsearch', 'Search index', 'Stores metadata', 'M-9-7A9 3 0 1 0 9-7A9 3 0 1 0-9-7V7A9 3 0 0 0 9 7V-7M-9 0A9 3 0 0 0 9 0'),
+    ]
+    stage += f'<g style="--period:{period:.6f}s">'
+    x0, y0, dx, dy, bw, bh = (46, 184, 0, 90, 328, 54) if mobile else (54, 207, 216, 0, 144, 132)
+    bx, by, bwall, bhall = (28, 145, 364, 380) if mobile else (36, 146, 828, 226)
+    stage += rect(bx, by, bwall, bhall, 12, '', f'fill="none" stroke="{muted}" stroke-dasharray="4 5" stroke-opacity=".6"')
+    stage += text(bx+18, by+24 if mobile else by+31, 'BMSTU PORTAL', 11, 'mono muted')
+    stage += text(bx+bwall-18, by+24 if mobile else by+31, 'C4 / CONTAINERS', 11, 'mono muted', 'text-anchor="end"')
+    for i, (name, stack, role, glyph) in enumerate(containers):
+        nx, ny = x0 + i * dx, y0 + i * dy
+        stage += rect(nx, ny, bw, bh, 9, 'outline catalog-node', catalog_delay(.12*i))
+        ix, iy = (nx+26, ny+27) if mobile else (nx+72, ny+26)
+        stage += path(glyph, 'accent-stroke', f'transform="translate({ix} {iy})" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"')
+        if mobile:
+            stage += text(nx+52, ny+22, name, 15, 'strong')
+            stage += text(nx+52, ny+40, stack + '  /  ' + role, 12, 'muted')
+        else:
+            stage += text(ix, ny+63, name, 16, 'strong', mid)
+            stage += text(ix, ny+85, stack, 11, 'mono accent', mid)
+            stage += text(ix, ny+111, role, 13, 'muted', mid)
+        if i == 3:
+            break
+        verb = ('forwards', 'requests', 'queries')[i]
+        if mobile:
+            ax, ay = nx+26, ny+bh
+            outbound, inbound = f'M{ax} {ay}v34', f'M{ax} {ay+34}v-34'
+            tip = f'M{ax-4} {ay+29}l4 5 4-5'
+            stage += text(ax+26, ay+22, verb + ' / HTTP', 11, 'mono muted')
+        else:
+            ax, ay = nx+bw, ny+bh/2
+            outbound, inbound = f'M{ax} {ay}h70', f'M{ax+70} {ay}h-70'
+            tip = f'M{ax+65} {ay-4}l5 4-5 4'
+            stage += text(ax+36, ay-11, verb, 11, 'mono muted', mid)
+            stage += text(ax+36, ay+22, 'HTTP', 10, 'mono muted', mid)
+        stage += path(outbound + tip, '', f'stroke="{muted}" stroke-width="1.2"')
+        for route, color, phase in ((outbound, accent, .12*i), (inbound, green, .46 + .12*(2-i))):
+            stage += path(route, 'catalog-hop', f'pathLength="1" stroke="{color}" {catalog_delay(phase)}')
+    for lx, color, label in ((46 if mobile else 55, accent, 'Catalog query'), (217 if mobile else 324, green, 'Search results')):
+        ly = 551 if mobile else 411
+        stage += path(f'M{lx} {ly-4}h17', '', f'stroke="{color}" stroke-width="3" stroke-linecap="round"')
+        stage += text(lx+27, ly, label, 12 if mobile else 13, 'mono')
+    stage += '</g>'
+    body += frame(1, stage, 'Burmalstu / library search · selected containers')
+
 
     # HWMonitor: interfaces and capabilities only, never sample temperatures or rates.
     stage=heading(2,'HWMonitor',['A closer look at', 'Apple Silicon.'] if mobile else ['A closer look at Apple Silicon.'])
@@ -268,11 +297,88 @@ def render(theme, mobile=False, appdir=None, calendar=None):
         stage+=text(660,377,'EARLY MVP',11,'mono accent','letter-spacing="2"')
     body+=frame(3,stage,'TorrentPlayer / streaming · early MVP' if mobile else 'TorrentPlayer / streaming architecture · early MVP')
 
+    # DynamicIsland: schematic of real functions, without fictitious media metadata.
+    stage=heading(4,'DynamicIsland',['Music, timers and alerts', 'around the MacBook notch.'] if mobile else ['Music, timers and alerts around the MacBook notch.'])
+    sx,sy,sw,sh=(30,192,360,211) if mobile else (52,166,536,254)
+    stage+=rect(sx,sy,sw,sh,12,'outline')
+    stage+=path(f'M{sx-8} {sy+sh+9}h{sw+16}l-14 8H{sx+6}z','line')
+    cx=sx+sw/2;ny=sy-1;nw=210 if mobile else 254
+    # The leader is drawn under the island and anchored to the real notch, so it never dangles while the island contracts.
+    stage+=path(f'M{cx} {sy+23}V{sy+138}h-{90 if mobile else 140}','accent-stroke','stroke-dasharray="3 5"')
+    stage+=rect(cx-45,ny,90,24,10,'notch')
+    stage+=f'<g class="island-shell" style="--compact-x:{90/nw:.6f}">'+rect(cx-nw/2,ny,nw,96,25,'island')+'</g>'
+    stage+='<g class="music-mode">'+text(cx-30,ny+34,'Music',15,'light strong')
+    for i,height in enumerate((14,26,36,22,30,12)):
+        stage+=f'<rect class="equalizer q{i%3}" x="{cx-68+i*9}" y="{ny+72-height}" width="4" height="{height}" rx="2" fill="#a69bf7"/>'
+    stage+=f'<path d="M{cx+22} {ny+51}v18l14-9z" fill="#e8eaf2"/>'
+    stage+=path(f'M{cx+46} {ny+52}v16m6-16v16','light-stroke','stroke-width="2"')+'</g>'
+    stage+='<g class="timer-mode">'+f'<circle cx="{cx-45}" cy="{ny+47}" r="21" fill="none" stroke="#77708f" stroke-width="3"/>'
+    stage+=f'<circle class="timer-ring" cx="{cx-45}" cy="{ny+47}" r="21" fill="none" stroke="#a69bf7" stroke-width="3" stroke-dasharray="84 48"/>'
+    stage+=text(cx-9,ny+53,'Timer',17,'light strong')+'</g>'
+    stage+='<g class="alert-mode">'
+    stage+=path(f'M{cx-68} {ny+39}v-9a13 13 0 0 1 26 0v9M{cx-68} {ny+33}h5v12h-5zM{cx-47} {ny+33}h5v12h-5z','light-stroke','stroke-width="2"')
+    stage+=text(cx-27,ny+40,'Headphones',14,'light strong')+'</g>'
+    stage+=text(sx+20,sy+159,'a useful notch',12,'mono muted')
+    if mobile:
+        stage+=text(28,464,'Music controls / timers / system alerts',12,'mono')
+        stage+=text(28,494,'Swift · SwiftUI',13,'muted')
+        stage+=text(28,530,'DynamicIsland',12,'mono accent')
+    else:
+        for y,label in [(185,'IN THE APP'),(230,'Music controls'),(269,'Timers'),(308,'System alerts')]:
+            stage+=text(650,y,label,11 if y==185 else 15,'mono muted' if y==185 else '')
+        stage+=text(650,376,'Swift / SwiftUI',12,'mono muted')
+    body+=frame(4,stage,'DynamicIsland / interface schematic')
+
+    # A five-step prefix diagram illustrates the causal mask, not learned weights.
+    stage = heading(5, 'GDF AI', [
+        'A small PyTorch transformer predicts the next',
+        'token using only the tokens seen so far.'
+    ] if mobile else ['A PyTorch transformer predicts the next token from the tokens it has seen.'])
+    period = CYCLE / 16
+    stage += f'<g style="--period:{period:.6f}s">'
+    sx, sy, sw, sh = (28, 157, 364, 272) if mobile else (48, 149, 548, 268)
+    stage += rect(sx, sy, sw, sh, 12, 'outline')
+    first, pitch, size = (105, 40, 33) if mobile else (168, 60, 49)
+    step_x, out_x = (58, 351) if mobile else (99, 530)
+    for hx, label in ((step_x, 'STEP'), (first + 2*pitch, 'VISIBLE TOKENS'), (out_x, 'PREDICT')):
+        stage += text(hx, sy+30, label, 10 if mobile else 11, 'mono muted', 'text-anchor="middle"')
+    for row in range(5):
+        cy = sy + 64 + row * 43
+        start = SCENE_STARTS[5] + .44 + row * period * .19
+        stage += text(step_x, cy+4, f'{row+1:02}', 12, 'mono muted', 'text-anchor="middle"')
+        for col in range(5):
+            cx = first + col*pitch
+            if col > row:
+                stage += f'<circle cx="{cx}" cy="{cy}" r="2" fill="{muted}" opacity=".48"/>'
+                continue
+            at = start + period * .017 * col
+            stage += rect(cx-size/2, cy-15, size, 30, 6, 'token-cell',
+                          f'fill="{accent}" stroke="{accent}" style="animation-delay:{at:.3f}s"')
+            stage += text(cx, cy+5, f't{col+1}', 13, 'mono', 'text-anchor="middle"')
+        right = first + pitch*4 + size/2 + 9
+        dest = out_x - size/2 - 10
+        stage += path(f'M{right} {cy}H{dest}m-5-4 5 4-5 4', '', f'stroke="{muted}" stroke-width="1.4"')
+        stage += rect(out_x-size/2, cy-15, size, 30, 6, 'token-cell',
+                      f'fill="{green}" stroke="{green}" style="animation-delay:{start+period*.093:.3f}s"')
+        stage += text(out_x, cy+5, f't{row+2}', 13, 'mono strong', f'text-anchor="middle" style="fill:{green}"')
+    stage += '</g>'
+    if mobile:
+        stage += text(28, 469, 'DEFAULT MODEL', 11, 'mono muted')
+        stage += text(28, 499, '4 decoder blocks · 4 heads per block', 15)
+        stage += text(28, 529, '128-token context · KV cache', 14, 'mono muted')
+    else:
+        stage += text(650, 186, 'DEFAULT MODEL', 11, 'mono muted')
+        for i, label in enumerate(('4 decoder blocks', '4 heads per block', '128-token context')):
+            stage += text(650, 231 + 39*i, label, 15)
+        stage += text(650, 376, 'PyTorch / KV cache', 12, 'mono muted')
+    body += frame(5, stage, 'GDF AI / causal attention · next-token prediction')
+
+
     # Activity: real weekly totals from the saved GitHub calendar; nothing invented.
-    a_start = SCENE_STARTS[4]
+    a_start = SCENE_STARTS[ACTIVITY_INDEX]
     demo = calendar.get('source') == 'synthetic-demo'
     levels = ['#252c3c', '#6b6397', '#8175bb', '#a69bf7', '#d6cffb'] if dark else ['#dde2ed', '#b6acd9', '#9b8cc9', '#7c69b7', '#6756b3']
-    stage = heading(4, 'Activity', ['GitHub contributions', 'over the last year.'] if mobile else ['GitHub contributions over the last year.'])
+    stage = heading(ACTIVITY_INDEX, 'Activity', ['GitHub contributions', 'over the last year.'] if mobile else ['GitHub contributions over the last year.'])
     card = (30, 192, 360, 211) if mobile else (52, 166, 536, 254)
     x0, x1, base, maxh = (46, 374, 368, 128) if mobile else (74, 566, 378, 168)
     stage += rect(*card, 12, 'outline')
@@ -306,8 +412,8 @@ def render(theme, mobile=False, appdir=None, calendar=None):
     else:
         stage += text(650, 185, span, 11, 'mono muted')
         stage += text(650, 230, f"{info['total']:,} contributions", 15) + text(650, 269, f"{info['active']} active days", 15) + text(650, 308, best_text, 15)
-        stage += text(650, 376, streak_text, 12, 'mono muted')
-    body += frame(4, stage, 'Activity / ' + ('synthetic demo, not real activity' if demo else f"{days[0]['date']} — {days[-1]['date']} · GitHub, updated daily"))
+        stage += text(650, 376, streak_text, 11, 'mono muted')
+    body += frame(ACTIVITY_INDEX, stage, 'Activity / ' + ('synthetic demo, not real activity' if demo else f"{days[0]['date']} — {days[-1]['date']} · GitHub"))
 
     css = f':root{{--fg:{fg};--muted:{muted};--line:{line};--accent:{accent};--panel:{panel};--bg:{bg}}}' + '''
 text{font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;fill:var(--fg)}
@@ -337,6 +443,13 @@ __TIMING__
 .video-reel{animation:reel 2.6s linear infinite}@keyframes reel{to{transform:translateX(var(--reel-step))}}
 .video-cell{fill:var(--accent);fill-opacity:.07;stroke:var(--accent);stroke-opacity:.16;stroke-width:1}
 .play-symbol{transform-box:fill-box;transform-origin:center;animation:play-pulse 2.6s ease-in-out infinite}@keyframes play-pulse{0%,100%{opacity:.7;transform:scale(.94)}50%{opacity:1;transform:scale(1)}}
+.catalog-hop{opacity:0;stroke-width:3.4;stroke-linecap:round;stroke-dasharray:.24 1.76;animation:catalog-flow var(--period) linear both infinite}
+@keyframes catalog-flow{0%{stroke-dashoffset:.24;opacity:0}2%,10%{opacity:1}12%,100%{stroke-dashoffset:-1;opacity:0}}
+.catalog-node{animation:catalog-focus var(--period) ease both infinite}
+@keyframes catalog-focus{0%,22%,100%{stroke:var(--line)}5%,12%{stroke:var(--accent)}}
+.token-cell{fill-opacity:.08;stroke-opacity:.42;animation:token-scan var(--period) ease both infinite}
+@keyframes token-scan{0%,25%,100%{fill-opacity:.08;stroke-opacity:.42}6%,15%{fill-opacity:.25;stroke-opacity:1}}
+
 @media(prefers-reduced-motion:reduce){
 *{animation:none!important}.scene{opacity:0;transform:none}.s0{opacity:1}
 .intro-kicker,.intro-subtitle,.intro-fact,.intro-laptop,.intro-app{opacity:1!important;transform:none!important}
@@ -344,7 +457,7 @@ __TIMING__
 .intro-screen-sheen,.bus-packet,.stream-packet,.core-halo{display:none}
 }
 '''.replace('__TIMING__', timing_css())
-    desc=('Egor, gdfaler. CS student at BMSTU. Native macOS apps, systems, graphics and machine learning. Cycles through identity, original schematic illustrations of DynamicIsland, HWMonitor and TorrentPlayer, and a weekly summary of GitHub contributions over the last year (' + f"{info['total']} contributions, {info['active']} active days, longest streak {info['streak']} days; " + ('synthetic demo data' if demo else 'GitHub data, updated daily') + '). The project illustrations show application capabilities, not live measurements. TorrentPlayer is an early MVP. Full text and project links are below the image.')
+    desc=('Egor, gdfaler. CS student at BMSTU. Native apps, systems and AI services. The animation shows library search in Burmalstu, Apple silicon monitoring in HWMonitor, streaming in TorrentPlayer, controls in DynamicIsland, next-token prediction in GDF AI, and a weekly chart of GitHub contributions (' + f"{info['total']} contributions, {info['active']} active days, longest streak {info['streak']} days; " + ('synthetic demo data' if demo else 'GitHub data through ' + days[-1]['date']) + '). The diagrams illustrate project capabilities. TorrentPlayer is an early MVP. Links to each project follow the image.')
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-labelledby="title desc"><title id="title">gdfaler / projects under the hood</title><desc id="desc">{html.escape(desc)}</desc><defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="{line}" stroke-width=".45"/></pattern></defs><style>{css}</style>{body}</svg>'''
 
 
