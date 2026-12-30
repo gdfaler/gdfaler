@@ -1,10 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="840" height="308" viewBox="0 0 420 154" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="872" height="340" viewBox="0 0 436 170" role="img" aria-labelledby="title desc">
 <title id="title">GDF AI</title>
 <desc id="desc">A full pass over 32 tokens and a cached pass over 10 followed by 22 single tokens produce matching logits within the test tolerance.</desc>
 <style>
 text { font-family: -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif; font-variant-numeric:tabular-nums }
 .mono { font-family: SFMono-Regular,Menlo,Consolas,monospace }
 </style>
+<rect x="0" y="0" width="436" height="170" rx="7" fill="#151b23" />
+<g transform="translate(8 8) scale(1)" >
 <style>
 
 @keyframes fill{0%,15%{transform:scaleX(0)}70%,100%{transform:scaleX(1)}}
@@ -116,6 +118,8 @@ text { font-family: -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans
 <g transform="translate(0)" class="compare">
 <text x="8" y="141" fill="#e6edf3" font-size="13.5" font-weight="500" text-anchor="start" class="mono">torch.testing.assert_close</text>
 <text x="410" y="141" fill="#56d364" font-size="13.5" font-weight="600" text-anchor="end" class="mono">PASS</text>
+</g>
+
 </g>
 
 <style>

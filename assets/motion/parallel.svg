@@ -1,10 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="840" height="348" viewBox="0 0 420 174" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="872" height="380" viewBox="0 0 436 190" role="img" aria-labelledby="title desc">
 <title id="title">VPOTOKE</title>
 <desc id="desc">Twelve requests arrive together. One creates a payment. Eleven receive HTTP 409. PostgreSQL has one payment row.</desc>
 <style>
 text { font-family: -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif; font-variant-numeric:tabular-nums }
 .mono { font-family: SFMono-Regular,Menlo,Consolas,monospace }
 </style>
+<rect x="0" y="0" width="436" height="190" rx="7" fill="#f6f8fa" />
+<g transform="translate(8 8) scale(1)" >
 <text x="8" y="22" fill="#1f2328" font-size="14" font-weight="400" text-anchor="start" class="mono">12 requests for one QR code</text>
 <style>
 @keyframes done{0%,48%{opacity:0}52%,92%{opacity:1}100%{opacity:0}}
@@ -129,6 +131,8 @@ text { font-family: -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans
 <g transform="translate(0)" class="row">
 <text x="9" y="160" fill="#1f2328" font-size="13" font-weight="400" text-anchor="start" class="mono">SELECT count(*) FROM payments</text>
 <text x="406" y="160" fill="#18733a" font-size="15" font-weight="600" text-anchor="end" class="mono">1</text>
+</g>
+
 </g>
 
 <style>

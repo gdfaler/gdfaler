@@ -18,8 +18,8 @@ I'm **Egor**. I study computer science at BMSTU and write apps for my Mac.
 <summary>Adding a workout to the calendar</summary>
 
 <a href="https://github.com/akkne/dobrobmstu/blob/009814c8e47c20b1a2e9df24eddc41c040eb4f25/frontend/lks/tests/assistant-planning.spec.ts#L47"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/motion/planner-dark.svg?v=a8f62f341596">
-  <img width="420" src="assets/motion/planner.svg?v=f34cbaa96bd9" alt="The assistant sends a workout request to Planner. The student confirms the event for tomorrow at 6 pm.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/motion/planner-dark.svg?v=558fb24cd03d">
+  <img width="420" src="assets/motion/planner.svg?v=61924c2f2e4f" alt="The assistant sends a workout request to Planner. The student confirms the event for tomorrow at 6 pm.">
 </picture></a>
 
 [Planner test](https://github.com/akkne/dobrobmstu/blob/009814c8e47c20b1a2e9df24eddc41c040eb4f25/frontend/lks/tests/assistant-planning.spec.ts#L47)
@@ -32,8 +32,8 @@ I'm **Egor**. I study computer science at BMSTU and write apps for my Mac.
 <summary>What happens when 12 requests hit the same QR code?</summary>
 
 <a href="https://github.com/AndrewStrizhevskiy/vpotoke-case3-tips/blob/843a00961d5c792f95b1c58b54c281091d301133/tests/test_http.py#L327"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/motion/parallel-dark.svg?v=662c0a3df003">
-  <img width="420" src="assets/motion/parallel.svg?v=3709cb61f762" alt="One request creates a payment. The other eleven get HTTP 409. The database contains one payment.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/motion/parallel-dark.svg?v=5ba7bb19d78f">
+  <img width="420" src="assets/motion/parallel.svg?v=a49c6ec654a0" alt="One request creates a payment. The other eleven get HTTP 409. The database contains one payment.">
 </picture></a>
 
 [Concurrency test](https://github.com/AndrewStrizhevskiy/vpotoke-case3-tips/blob/843a00961d5c792f95b1c58b54c281091d301133/tests/test_http.py#L327)
@@ -50,8 +50,8 @@ I built [GDF AI](https://github.com/gdfaler/gdf_ai), a four-layer transformer in
 <summary>Checking the KV cache against a full forward pass</summary>
 
 <a href="https://github.com/gdfaler/gdf_ai/blob/074e3e434a7a67d323d80699421dd7a8eb10e4a8/tests/test_model.py#L26"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/motion/cache-dark.svg?v=8e5004c7d9ce">
-  <img width="420" src="assets/motion/cache.svg?v=80aec0663e17" alt="A 32-token forward pass and a cached run starting with 10 tokens agree within the test tolerance.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/motion/cache-dark.svg?v=9496b339b0bd">
+  <img width="420" src="assets/motion/cache.svg?v=0c685d495353" alt="A 32-token forward pass and a cached run starting with 10 tokens agree within the test tolerance.">
 </picture></a>
 
 [Model test](https://github.com/gdfaler/gdf_ai/blob/074e3e434a7a67d323d80699421dd7a8eb10e4a8/tests/test_model.py#L26)
