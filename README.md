@@ -1,9 +1,9 @@
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gdfaler/gdfaler/contribution-world/showcase-dark-mobile.svg">
-  <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/gdfaler/gdfaler/contribution-world/showcase-light-mobile.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gdfaler/gdfaler/contribution-world/showcase-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/gdfaler/gdfaler/contribution-world/showcase-light.svg">
-  <img src="https://raw.githubusercontent.com/gdfaler/gdfaler/contribution-world/showcase-light.svg" width="100%" alt="Egor, gdfaler. CS student at BMSTU. Animated scenes: an introduction, schematics of DynamicIsland, HWMonitor and TorrentPlayer, and a weekly chart of GitHub contributions over the last year. Project links follow the animation.">
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gdfaler/gdfaler/contribution-world/showcase-dark-mobile.svg?v=658dd1fd243e">
+  <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/gdfaler/gdfaler/contribution-world/showcase-light-mobile.svg?v=658dd1fd243e">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gdfaler/gdfaler/contribution-world/showcase-dark.svg?v=658dd1fd243e">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/gdfaler/gdfaler/contribution-world/showcase-light.svg?v=658dd1fd243e">
+  <img src="https://raw.githubusercontent.com/gdfaler/gdfaler/contribution-world/showcase-light.svg?v=658dd1fd243e" width="100%" alt="Egor, gdfaler. CS student at BMSTU. Animated diagrams show library search in Burmalstu, Apple silicon monitoring in HWMonitor, streaming in TorrentPlayer, DynamicIsland controls and next-token prediction in GDF AI, followed by GitHub activity. Project links follow the animation.">
 </picture>
 
 I'm **Egor**, a computer science student at **BMSTU**. I build native Mac apps, backend services and AI assistants that run on local models.
