@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="840" height="308" viewBox="0 0 420 154" role="img" aria-labelledby="title desc">
+<title id="title">GDF AI</title>
+<desc id="desc">A full pass over 32 tokens and a cached pass over 10 followed by 22 single tokens produce matching logits within the test tolerance.</desc>
+<style>
+text { font-family: -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif; font-variant-numeric:tabular-nums }
+.mono { font-family: SFMono-Regular,Menlo,Consolas,monospace }
+</style>
+<style>
+
+@keyframes fill{0%,15%{transform:scaleX(0)}70%,100%{transform:scaleX(1)}}
+.tokens{animation:fill 8s steps(22,end) infinite}
+@keyframes verdict{0%,70%,99%,100%{opacity:0}74%,94%{opacity:1}}
+.compare{animation:verdict 8s ease-out infinite}
+
+</style>
+<text x="8" y="21" fill="#e6edf3" font-size="14" font-weight="400" text-anchor="start" class="mono">Full forward pass</text>
+<text x="410" y="21" fill="#adb7c1" font-size="13" font-weight="400" text-anchor="end" class="mono">32 tokens</text>
+<text x="8" y="81" fill="#e6edf3" font-size="14" font-weight="400" text-anchor="start" class="mono">With KV cache</text>
+<text x="410" y="81" fill="#adb7c1" font-size="13" font-weight="400" text-anchor="end" class="mono">10 + 22 single steps</text>
+<defs>
+<clipPath id="strip">
+<rect x="0" y="0" width="277.2" height="18" rx="0" fill="white" class="tokens"/>
+</clipPath>
+</defs>
+<rect x="9.0" y="33" width="10.5" height="18" rx="1.7" fill="#79b8ff" opacity=".82"/>
+<rect x="9.0" y="92" width="10.5" height="18" rx="1.7" fill="#79b8ff" />
+<rect x="21.6" y="33" width="10.5" height="18" rx="1.7" fill="#79b8ff" opacity=".82"/>
+<rect x="21.6" y="92" width="10.5" height="18" rx="1.7" fill="#79b8ff" />
+<rect x="34.2" y="33" width="10.5" height="18" rx="1.7" fill="#79b8ff" opacity=".82"/>
+<rect x="34.2" y="92" width="10.5" height="18" rx="1.7" fill="#79b8ff" />
+<rect x="46.8" y="33" width="10.5" height="18" rx="1.7" fill="#79b8ff" opacity=".82"/>
+<rect x="46.8" y="92" width="10.5" height="18" rx="1.7" fill="#79b8ff" />
+<rect x="59.4" y="33" width="10.5" height="18" rx="1.7" fill="#79b8ff" opacity=".82"/>
+<rect x="59.4" y="92" width="10.5" height="18" rx="1.7" fill="#79b8ff" />
+<rect x="72.0" y="33" width="10.5" height="18" rx="1.7" fill="#79b8ff" opacity=".82"/>
+<rect x="72.0" y="92" width="10.5" height="18" rx="1.7" fill="#79b8ff" />
+<rect x="84.6" y="33" width="10.5" height="18" rx="1.7" fill="#79b8ff" opacity=".82"/>
+<rect x="84.6" y="92" width="10.5" height="18" rx="1.7" fill="#79b8ff" />
+<rect x="97.2" y="33" width="10.5" height="18" rx="1.7" fill="#79b8ff" opacity=".82"/>
+<rect x="97.2" y="92" width="10.5" height="18" rx="1.7" fill="#79b8ff" />
+<rect x="109.8" y="33" width="10.5" height="18" rx="1.7" fill="#79b8ff" opacity=".82"/>
+<rect x="109.8" y="92" width="10.5" height="18" rx="1.7" fill="#79b8ff" />
+<rect x="122.4" y="33" width="10.5" height="18" rx="1.7" fill="#79b8ff" opacity=".82"/>
+<rect x="122.4" y="92" width="10.5" height="18" rx="1.7" fill="#79b8ff" />
+<rect x="135.0" y="33" width="10.5" height="18" rx="1.7" fill="#79b8ff" opacity=".82"/>
+<rect x="135.0" y="92" width="10.5" height="18" rx="1.7" fill="#212830" />
+<rect x="147.6" y="33" width="10.5" height="18" rx="1.7" fill="#79b8ff" opacity=".82"/>
+<rect x="147.6" y="92" width="10.5" height="18" rx="1.7" fill="#212830" />
+<rect x="160.2" y="33" width="10.5" height="18" rx="1.7" fill="#79b8ff" opacity=".82"/>
+<rect x="160.2" y="92" width="10.5" height="18" rx="1.7" fill="#212830" />
+<rect x="172.8" y="33" width="10.5" height="18" rx="1.7" fill="#79b8ff" opacity=".82"/>
+<rect x="172.8" y="92" width="10.5" height="18" rx="1.7" fill="#212830" />
+<rect x="185.4" y="33" width="10.5" height="18" rx="1.7" fill="#79b8ff" opacity=".82"/>
+<rect x="185.4" y="92" width="10.5" height="18" rx="1.7" fill="#212830" />
+<rect x="198.0" y="33" width="10.5" height="18" rx="1.7" fill="#79b8ff" opacity=".82"/>
+<rect x="198.0" y="92" width="10.5" height="18" rx="1.7" fill="#212830" />
+<rect x="210.6" y="33" width="10.5" height="18" rx="1.7" fill="#79b8ff" opacity=".82"/>
+<rect x="210.6" y="92" width="10.5" height="18" rx="1.7" fill="#212830" />
+<rect x="223.2" y="33" width="10.5" height="18" rx="1.7" fill="#79b8ff" opacity=".82"/>
+<rect x="223.2" y="92" width="10.5" height="18" rx="1.7" fill="#212830" />
+<rect x="235.8" y="33" width="10.5" height="18" rx="1.7" fill="#79b8ff" opacity=".82"/>
+<rect x="235.8" y="92" width="10.5" height="18" rx="1.7" fill="#212830" />
+<rect x="248.4" y="33" width="10.5" height="18" rx="1.7" fill="#79b8ff" opacity=".82"/>
+<rect x="248.4" y="92" width="10.5" height="18" rx="1.7" fill="#212830" />
+<rect x="261.0" y="33" width="10.5" height="18" rx="1.7" fill="#79b8ff" opacity=".82"/>
+<rect x="261.0" y="92" width="10.5" height="18" rx="1.7" fill="#212830" />
+<rect x="273.6" y="33" width="10.5" height="18" rx="1.7" fill="#79b8ff" opacity=".82"/>
+<rect x="273.6" y="92" width="10.5" height="18" rx="1.7" fill="#212830" />
+<rect x="286.2" y="33" width="10.5" height="18" rx="1.7" fill="#79b8ff" opacity=".82"/>
+<rect x="286.2" y="92" width="10.5" height="18" rx="1.7" fill="#212830" />
+<rect x="298.8" y="33" width="10.5" height="18" rx="1.7" fill="#79b8ff" opacity=".82"/>
+<rect x="298.8" y="92" width="10.5" height="18" rx="1.7" fill="#212830" />
+<rect x="311.4" y="33" width="10.5" height="18" rx="1.7" fill="#79b8ff" opacity=".82"/>
+<rect x="311.4" y="92" width="10.5" height="18" rx="1.7" fill="#212830" />
+<rect x="324.0" y="33" width="10.5" height="18" rx="1.7" fill="#79b8ff" opacity=".82"/>
+<rect x="324.0" y="92" width="10.5" height="18" rx="1.7" fill="#212830" />
+<rect x="336.6" y="33" width="10.5" height="18" rx="1.7" fill="#79b8ff" opacity=".82"/>
+<rect x="336.6" y="92" width="10.5" height="18" rx="1.7" fill="#212830" />
+<rect x="349.2" y="33" width="10.5" height="18" rx="1.7" fill="#79b8ff" opacity=".82"/>
+<rect x="349.2" y="92" width="10.5" height="18" rx="1.7" fill="#212830" />
+<rect x="361.8" y="33" width="10.5" height="18" rx="1.7" fill="#79b8ff" opacity=".82"/>
+<rect x="361.8" y="92" width="10.5" height="18" rx="1.7" fill="#212830" />
+<rect x="374.4" y="33" width="10.5" height="18" rx="1.7" fill="#79b8ff" opacity=".82"/>
+<rect x="374.4" y="92" width="10.5" height="18" rx="1.7" fill="#212830" />
+<rect x="387.0" y="33" width="10.5" height="18" rx="1.7" fill="#79b8ff" opacity=".82"/>
+<rect x="387.0" y="92" width="10.5" height="18" rx="1.7" fill="#212830" />
+<rect x="399.6" y="33" width="10.5" height="18" rx="1.7" fill="#79b8ff" opacity=".82"/>
+<rect x="399.6" y="92" width="10.5" height="18" rx="1.7" fill="#212830" />
+<g transform="translate(135 92) scale(1)" >
+<g transform="translate(0)" clip-path="url(#strip)">
+<rect x="0.0" y="0" width="10.5" height="18" rx="1.7" fill="#56d364" />
+<rect x="12.6" y="0" width="10.5" height="18" rx="1.7" fill="#56d364" />
+<rect x="25.2" y="0" width="10.5" height="18" rx="1.7" fill="#56d364" />
+<rect x="37.8" y="0" width="10.5" height="18" rx="1.7" fill="#56d364" />
+<rect x="50.4" y="0" width="10.5" height="18" rx="1.7" fill="#56d364" />
+<rect x="63.0" y="0" width="10.5" height="18" rx="1.7" fill="#56d364" />
+<rect x="75.6" y="0" width="10.5" height="18" rx="1.7" fill="#56d364" />
+<rect x="88.2" y="0" width="10.5" height="18" rx="1.7" fill="#56d364" />
+<rect x="100.8" y="0" width="10.5" height="18" rx="1.7" fill="#56d364" />
+<rect x="113.4" y="0" width="10.5" height="18" rx="1.7" fill="#56d364" />
+<rect x="126.0" y="0" width="10.5" height="18" rx="1.7" fill="#56d364" />
+<rect x="138.6" y="0" width="10.5" height="18" rx="1.7" fill="#56d364" />
+<rect x="151.2" y="0" width="10.5" height="18" rx="1.7" fill="#56d364" />
+<rect x="163.8" y="0" width="10.5" height="18" rx="1.7" fill="#56d364" />
+<rect x="176.4" y="0" width="10.5" height="18" rx="1.7" fill="#56d364" />
+<rect x="189.0" y="0" width="10.5" height="18" rx="1.7" fill="#56d364" />
+<rect x="201.6" y="0" width="10.5" height="18" rx="1.7" fill="#56d364" />
+<rect x="214.2" y="0" width="10.5" height="18" rx="1.7" fill="#56d364" />
+<rect x="226.8" y="0" width="10.5" height="18" rx="1.7" fill="#56d364" />
+<rect x="239.4" y="0" width="10.5" height="18" rx="1.7" fill="#56d364" />
+<rect x="252.0" y="0" width="10.5" height="18" rx="1.7" fill="#56d364" />
+<rect x="264.6" y="0" width="10.5" height="18" rx="1.7" fill="#56d364" />
+</g>
+
+</g>
+<g transform="translate(0)" class="compare">
+<text x="8" y="141" fill="#e6edf3" font-size="13.5" font-weight="500" text-anchor="start" class="mono">torch.testing.assert_close</text>
+<text x="410" y="141" fill="#56d364" font-size="13.5" font-weight="600" text-anchor="end" class="mono">PASS</text>
+</g>
+
+<style>
+@media (prefers-reduced-motion: reduce) {
+  * { animation:none !important }
+  .pointer { display:none }
+}
+</style>
+</svg>

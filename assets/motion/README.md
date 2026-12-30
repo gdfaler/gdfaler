@@ -1,18 +1,16 @@
-# Motion gallery
+# Profile demos
 
-The six SVG posters are the editable artwork for the [profile](../../README.md). Each shows one feature as an illustration. The example appointment, model output and receipt are fictional. The receipt cannot initiate a payment.
+The [profile](../../README.md) shows three Mac apps sharing a desktop. This is an animated illustration with sample readings. The film leader is original artwork. The desktop loop lasts 12 seconds. The compact version moves the sensor panel over the player to keep the text readable.
 
-The links live in the profile Markdown. Each poster has its own CSS loop, so all six can play independently. At 400 pixels per poster, pairs wrap into a single column on narrow screens. The header and activity chart each have a separate mobile composition.
+- [DynamicIsland](https://github.com/gdfaler/DynamicIsland/tree/cc9a9af93051c3e4142445df3709b1c6e211d416/assets) supplies the two embedded screenshots, `expanded-clock.png` and `expanded-timer.png`. The animation clips the images to the notch.
+- [TorrentPlayer](https://github.com/gdfaler/TorrentPlayer/blob/a2fb90aff65547387cb52789538785cf2dd2b5d1/app/Sources/GlassControls.swift) supplies the control order. The gray segments show buffered video.
+- [HWMonitor](https://github.com/gdfaler/HWMonitor/blob/70b3d257b3c1fc12b20b3da71f4fb99e7a5bafb7/Sources/App.swift#L166) supplies the menu layout, sensor labels and units.
 
-To edit a poster, change the SVG directly. Keep the resting frame readable with animation disabled. Each file includes a title, a description and a reduced motion rule. There are no scripts, external fonts or remote image dependencies.
+Each expandable example links to the test that defines its behavior. The planner uses an English rendering of the test prompt. In the payment example the winning request is arbitrary. The cache example uses the small test model and its 32-token sequence. These animations run locally in the viewer without calling the apps or sending requests to the services.
 
-## Activity snapshot
+The SVGs contain their own styles and artwork. Edit the corresponding variants together. For the desktop, keep both PNGs intact and adjust the surrounding SVG groups. For the examples, keep the light and dark versions in sync. The resting frame should make sense with reduced motion enabled.
 
-The chart uses the [saved GitHub calendar](https://github.com/gdfaler/gdfaler/blob/f9cd10f58d829afa36102045f1f3c4606deeb865/calendar.json) for December 31, 2025 through December 30, 2026. Each bar stores its weekly contribution count in `data-total`. The two sizes share the same 53 weeks, including the partial weeks at each end. This preview keeps the chart fixed so the daily workflow can continue publishing the original profile.
-
-## Check an edit
-
-Run these commands from the repository root to refresh image version strings and check the links, artwork and weekly totals.
+From the repository root, refresh the image references and run the offline tests after an edit.
 
 ```sh
 python3 scripts/profile_showcase.py --sync-only

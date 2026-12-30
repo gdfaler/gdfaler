@@ -1,51 +1,61 @@
-<p align="center">
-  <picture>
-    <source media="(max-width: 840px)" srcset="assets/motion/cover-mobile.svg?v=104d176d62e4">
-    <img src="assets/motion/cover.svg?v=30a0bd491f30" width="804" alt="Egor (@gdfaler) · Computer science at BMSTU · Native apps, backend and AI">
-  </picture>
-</p>
+I'm **Egor**. I study computer science at BMSTU and write apps for my Mac.
 
-<p align="center">
-  <a href="https://github.com/akkne/dobrobmstu"><img src="assets/motion/burmalstu.svg?v=b1133e14d61b" width="400" alt="Burmalstu · A message becomes a calendar event."></a>
-  <a href="https://github.com/gdfaler/HWMonitor"><img src="assets/motion/hwmonitor.svg?v=d93c68726b22" width="400" alt="HWMonitor · Heat and power on Apple silicon."></a><br>
-  <a href="https://github.com/gdfaler/TorrentPlayer"><img src="assets/motion/torrentplayer.svg?v=025a794ec748" width="400" alt="TorrentPlayer · Play video as it downloads."></a>
-  <a href="https://github.com/gdfaler/DynamicIsland"><img src="assets/motion/dynamicisland.svg?v=e7dd22adc1ee" width="400" alt="DynamicIsland · Music and timers at the MacBook notch."></a><br>
-  <a href="https://github.com/AndrewStrizhevskiy/vpotoke-case3-tips"><img src="assets/motion/vpotoke.svg?v=47634af36b91" width="400" alt="VPOTOKE · Scan a receipt to leave a tip."></a>
-  <a href="https://github.com/gdfaler/gdf_ai"><img src="assets/motion/gdf-ai.svg?v=6bcd6f0bf9b6" width="400" alt="GDF AI · A language model built from scratch."></a>
-</p>
+<picture>
+  <source media="(max-width: 680px)" srcset="assets/motion/mac-small.svg?v=1bb8ce6e26e5">
+  <img width="820" src="assets/motion/mac.svg?v=3d5dfe8faafb" alt="TorrentPlayer plays a film countdown, DynamicIsland starts a timer in the notch and HWMonitor shows the chip temperature in the menu bar.">
+</picture>
 
-I'm **Egor**, a computer science student at **BMSTU**. I build native Mac apps, backend services and AI assistants that run on local models.
+- [TorrentPlayer](https://github.com/gdfaler/TorrentPlayer) plays a video while the torrent is still downloading. The player uses AppKit, mpv and libtorrent.
+- [DynamicIsland](https://github.com/gdfaler/DynamicIsland) puts a timer, playback controls and Codex activity around the MacBook camera.
+- [HWMonitor](https://github.com/gdfaler/HWMonitor) shows what's heating up the chip and can lower the priority of background processes.
+- [ClipShot](https://github.com/gdfaler/ClipShot) copies a screenshot to the clipboard with a keyboard shortcut.
 
 ### Team projects
 
-**[Burmalstu](https://github.com/akkne/dobrobmstu) · University portal**
+**[Burmalstu](https://github.com/akkne/dobrobmstu)** is our student portal. I built the assistant's backend and deployed its language model on our server. Students can ask when their next class starts, [look up a book](https://github.com/akkne/dobrobmstu/pull/49) or [add an event](https://github.com/akkne/dobrobmstu/pull/50). I also worked on [service recovery](https://github.com/akkne/dobrobmstu/pull/25) and the [news editor](https://github.com/akkne/dobrobmstu/pull/29).
 
-As the team's AI and DevOps engineer, I built the student assistant's backend and deployed its local language model. Students can ask about their next class, [find books in the university catalog](https://github.com/akkne/dobrobmstu/pull/49) and [turn a message into a calendar event](https://github.com/akkne/dobrobmstu/pull/50). I also worked on [service recovery](https://github.com/akkne/dobrobmstu/pull/25) and built the [news service and admin panel](https://github.com/akkne/dobrobmstu/pull/29).
+<details>
+<summary>Adding a workout to the calendar</summary>
 
-**[VPOTOKE](https://github.com/AndrewStrizhevskiy/vpotoke-case3-tips) · QR tipping**
+<a href="https://github.com/akkne/dobrobmstu/blob/009814c8e47c20b1a2e9df24eddc41c040eb4f25/frontend/lks/tests/assistant-planning.spec.ts#L47"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/motion/planner-dark.svg?v=a8f62f341596">
+  <img width="420" src="assets/motion/planner.svg?v=f34cbaa96bd9" alt="The assistant sends a workout request to Planner. The student confirms the event for tomorrow at 6 pm.">
+</picture></a>
 
-I implemented the [FastAPI endpoints](https://github.com/AndrewStrizhevskiy/vpotoke-case3-tips/commit/5c1ead8852817d0f6f7e4874e97eccf38c278879) and [PostgreSQL storage](https://github.com/AndrewStrizhevskiy/vpotoke-case3-tips/commit/bc2c7643a71ed03347fd9ca6dc55f083a90b837c), including tests for simultaneous payment requests.
+[Planner test](https://github.com/akkne/dobrobmstu/blob/009814c8e47c20b1a2e9df24eddc41c040eb4f25/frontend/lks/tests/assistant-planning.spec.ts#L47)
 
-**[Detective Board](https://github.com/AndrewStrizhevskiy/detective-board) · GraphRAG**
+</details>
 
-I [optimized rendering](https://github.com/AndrewStrizhevskiy/detective-board/pull/30) for large evidence boards and [tested whether the system could identify the culprit](https://github.com/AndrewStrizhevskiy/detective-board/pull/34) in Sherlock Holmes stories.
+**[VPOTOKE](https://github.com/AndrewStrizhevskiy/vpotoke-case3-tips)** lets guests leave a tip by scanning their receipt. I wrote the [FastAPI endpoints](https://github.com/AndrewStrizhevskiy/vpotoke-case3-tips/commit/5c1ead8852817d0f6f7e4874e97eccf38c278879) and the [PostgreSQL storage layer](https://github.com/AndrewStrizhevskiy/vpotoke-case3-tips/commit/bc2c7643a71ed03347fd9ca6dc55f083a90b837c).
 
-### Native macOS apps
+<details>
+<summary>What happens when 12 requests hit the same QR code?</summary>
 
-- **[HWMonitor](https://github.com/gdfaler/HWMonitor)** reads Apple silicon sensors and lowers the priority of background processes when the chip gets hot.
-- **[TorrentPlayer](https://github.com/gdfaler/TorrentPlayer)** plays local files and streams video as it downloads. It pairs a Swift and AppKit interface with a C++ core.
-- **[DynamicIsland](https://github.com/gdfaler/DynamicIsland)** puts media controls, timers and Codex activity around the MacBook camera.
-- **[ClipShot](https://github.com/gdfaler/ClipShot)** copies a screenshot straight to the clipboard with a configurable keyboard shortcut.
+<a href="https://github.com/AndrewStrizhevskiy/vpotoke-case3-tips/blob/843a00961d5c792f95b1c58b54c281091d301133/tests/test_http.py#L327"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/motion/parallel-dark.svg?v=662c0a3df003">
+  <img width="420" src="assets/motion/parallel.svg?v=3709cb61f762" alt="One request creates a payment. The other eleven get HTTP 409. The database contains one payment.">
+</picture></a>
 
-### Other projects
+[Concurrency test](https://github.com/AndrewStrizhevskiy/vpotoke-case3-tips/blob/843a00961d5c792f95b1c58b54c281091d301133/tests/test_http.py#L327)
 
-- **Machine learning** · [GDF AI](https://github.com/gdfaler/gdf_ai) is a small transformer I built in PyTorch to study tokenization, training and text generation.
-- **Graphics and games** · [MineAndCraft](https://github.com/gdfaler/MineAndCraft) generates a voxel world in Java and OpenGL. [FiveNightOnYourOwn](https://github.com/gdfaler/FiveNightOnYourOwn) renders a survival game in a JavaFX terminal.
-- **Libraries and tools** · [arraylib](https://github.com/gdfaler/arraylib) is a C++17 shared library with a CMake build and CTest coverage.
+</details>
 
-<p align="center">
-  <picture>
-    <source media="(max-width: 840px)" srcset="assets/motion/activity-mobile.svg?v=834dd02b6779">
-    <img src="assets/motion/activity.svg?v=7739b945b6b3" width="804" alt="335 GitHub contributions on 50 active days from December 31, 2025 to December 30, 2026. Each bar represents one week.">
-  </picture>
-</p>
+**[Detective Board](https://github.com/AndrewStrizhevskiy/detective-board)** maps connections between clues. I [sped up rendering](https://github.com/AndrewStrizhevskiy/detective-board/pull/30) on large boards and [tested whether it could identify the culprit](https://github.com/AndrewStrizhevskiy/detective-board/pull/34) in Sherlock Holmes stories.
+
+### Side projects
+
+I built [GDF AI](https://github.com/gdfaler/gdf_ai), a four-layer transformer in PyTorch, to learn how text generation works. On the tiny dialogue dataset in the repo, it mostly memorizes the answers.
+
+<details>
+<summary>Checking the KV cache against a full forward pass</summary>
+
+<a href="https://github.com/gdfaler/gdf_ai/blob/074e3e434a7a67d323d80699421dd7a8eb10e4a8/tests/test_model.py#L26"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/motion/cache-dark.svg?v=8e5004c7d9ce">
+  <img width="420" src="assets/motion/cache.svg?v=80aec0663e17" alt="A 32-token forward pass and a cached run starting with 10 tokens agree within the test tolerance.">
+</picture></a>
+
+[Model test](https://github.com/gdfaler/gdf_ai/blob/074e3e434a7a67d323d80699421dd7a8eb10e4a8/tests/test_model.py#L26)
+
+</details>
+
+I've also made a [voxel world in OpenGL](https://github.com/gdfaler/MineAndCraft), a [terminal-style survival game](https://github.com/gdfaler/FiveNightOnYourOwn) and a [C++ array library](https://github.com/gdfaler/arraylib).

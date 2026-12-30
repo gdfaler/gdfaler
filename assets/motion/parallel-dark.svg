@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="840" height="348" viewBox="0 0 420 174" role="img" aria-labelledby="title desc">
+<title id="title">VPOTOKE</title>
+<desc id="desc">Twelve requests arrive together. One creates a payment. Eleven receive HTTP 409. PostgreSQL has one payment row.</desc>
+<style>
+text { font-family: -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif; font-variant-numeric:tabular-nums }
+.mono { font-family: SFMono-Regular,Menlo,Consolas,monospace }
+</style>
+<text x="8" y="22" fill="#e6edf3" font-size="14" font-weight="400" text-anchor="start" class="mono">12 requests for one QR code</text>
+<style>
+@keyframes done{0%,48%{opacity:0}52%,92%{opacity:1}100%{opacity:0}}
+.done{animation:done 8s ease infinite}
+</style>
+<style>
+@keyframes row{0%,62%{opacity:0}66%,92%{opacity:1}100%{opacity:0}}
+.row{animation:row 8s ease infinite}
+</style>
+<style>
+@keyframes client0{0%,7%{opacity:0;transform:translateY(-27px)}13%,40%{opacity:1;transform:translateY(-20px)}44%,91%{opacity:1;transform:translateY(0)}99%,100%{opacity:0;transform:translateY(0)}}
+.client0{transform:translateY(0);animation:client0 8s ease-in-out infinite}
+</style>
+<rect x="10.0" y="58" width="26" height="24" rx="3" fill="none" stroke="#3d464f"/>
+<g transform="translate(0)" class="client0">
+<rect x="10.0" y="58" width="26" height="24" rx="3" fill="#212830" stroke="#3d464f"/>
+<text x="23.0" y="74" fill="#adb7c1" font-size="12" font-weight="600" text-anchor="middle" class="mono">409</text>
+</g>
+<style>
+@keyframes client1{0%,7%{opacity:0;transform:translateY(-27px)}13%,32%{opacity:1;transform:translateY(-20px)}36%,91%{opacity:1;transform:translateY(0)}99%,100%{opacity:0;transform:translateY(0)}}
+.client1{transform:translateY(0);animation:client1 8s ease-in-out infinite}
+</style>
+<rect x="43.6" y="58" width="26" height="24" rx="3" fill="none" stroke="#3d464f"/>
+<g transform="translate(0)" class="client1">
+<rect x="43.6" y="58" width="26" height="24" rx="3" fill="#212830" stroke="#3d464f"/>
+<text x="56.6" y="74" fill="#adb7c1" font-size="12" font-weight="600" text-anchor="middle" class="mono">409</text>
+</g>
+<style>
+@keyframes client2{0%,7%{opacity:0;transform:translateY(-27px)}13%,34%{opacity:1;transform:translateY(-20px)}38%,91%{opacity:1;transform:translateY(0)}99%,100%{opacity:0;transform:translateY(0)}}
+.client2{transform:translateY(0);animation:client2 8s ease-in-out infinite}
+</style>
+<rect x="77.2" y="58" width="26" height="24" rx="3" fill="none" stroke="#3d464f"/>
+<g transform="translate(0)" class="client2">
+<rect x="77.2" y="58" width="26" height="24" rx="3" fill="#212830" stroke="#3d464f"/>
+<text x="90.2" y="74" fill="#adb7c1" font-size="12" font-weight="600" text-anchor="middle" class="mono">409</text>
+</g>
+<style>
+@keyframes client3{0%,7%{opacity:0;transform:translateY(-27px)}13%,23%{opacity:1;transform:translateY(-20px)}27%,91%{opacity:1;transform:translateY(0)}99%,100%{opacity:0;transform:translateY(0)}}
+.client3{transform:translateY(0);animation:client3 8s ease-in-out infinite}
+</style>
+<rect x="110.80000000000001" y="58" width="26" height="24" rx="3" fill="none" stroke="#3d464f"/>
+<g transform="translate(0)" class="client3">
+<rect x="110.80000000000001" y="58" width="26" height="24" rx="3" fill="#212830" stroke="#3d464f"/>
+<text x="123.80000000000001" y="74" fill="#56d364" font-size="12" font-weight="600" text-anchor="middle" class="mono">201</text>
+</g>
+<style>
+@keyframes client4{0%,7%{opacity:0;transform:translateY(-27px)}13%,30%{opacity:1;transform:translateY(-20px)}34%,91%{opacity:1;transform:translateY(0)}99%,100%{opacity:0;transform:translateY(0)}}
+.client4{transform:translateY(0);animation:client4 8s ease-in-out infinite}
+</style>
+<rect x="144.4" y="58" width="26" height="24" rx="3" fill="none" stroke="#3d464f"/>
+<g transform="translate(0)" class="client4">
+<rect x="144.4" y="58" width="26" height="24" rx="3" fill="#212830" stroke="#3d464f"/>
+<text x="157.4" y="74" fill="#adb7c1" font-size="12" font-weight="600" text-anchor="middle" class="mono">409</text>
+</g>
+<style>
+@keyframes client5{0%,7%{opacity:0;transform:translateY(-27px)}13%,35%{opacity:1;transform:translateY(-20px)}39%,91%{opacity:1;transform:translateY(0)}99%,100%{opacity:0;transform:translateY(0)}}
+.client5{transform:translateY(0);animation:client5 8s ease-in-out infinite}
+</style>
+<rect x="178.0" y="58" width="26" height="24" rx="3" fill="none" stroke="#3d464f"/>
+<g transform="translate(0)" class="client5">
+<rect x="178.0" y="58" width="26" height="24" rx="3" fill="#212830" stroke="#3d464f"/>
+<text x="191.0" y="74" fill="#adb7c1" font-size="12" font-weight="600" text-anchor="middle" class="mono">409</text>
+</g>
+<style>
+@keyframes client6{0%,7%{opacity:0;transform:translateY(-27px)}13%,39%{opacity:1;transform:translateY(-20px)}43%,91%{opacity:1;transform:translateY(0)}99%,100%{opacity:0;transform:translateY(0)}}
+.client6{transform:translateY(0);animation:client6 8s ease-in-out infinite}
+</style>
+<rect x="211.60000000000002" y="58" width="26" height="24" rx="3" fill="none" stroke="#3d464f"/>
+<g transform="translate(0)" class="client6">
+<rect x="211.60000000000002" y="58" width="26" height="24" rx="3" fill="#212830" stroke="#3d464f"/>
+<text x="224.60000000000002" y="74" fill="#adb7c1" font-size="12" font-weight="600" text-anchor="middle" class="mono">409</text>
+</g>
+<style>
+@keyframes client7{0%,7%{opacity:0;transform:translateY(-27px)}13%,28%{opacity:1;transform:translateY(-20px)}32%,91%{opacity:1;transform:translateY(0)}99%,100%{opacity:0;transform:translateY(0)}}
+.client7{transform:translateY(0);animation:client7 8s ease-in-out infinite}
+</style>
+<rect x="245.20000000000002" y="58" width="26" height="24" rx="3" fill="none" stroke="#3d464f"/>
+<g transform="translate(0)" class="client7">
+<rect x="245.20000000000002" y="58" width="26" height="24" rx="3" fill="#212830" stroke="#3d464f"/>
+<text x="258.20000000000005" y="74" fill="#adb7c1" font-size="12" font-weight="600" text-anchor="middle" class="mono">409</text>
+</g>
+<style>
+@keyframes client8{0%,7%{opacity:0;transform:translateY(-27px)}13%,37%{opacity:1;transform:translateY(-20px)}41%,91%{opacity:1;transform:translateY(0)}99%,100%{opacity:0;transform:translateY(0)}}
+.client8{transform:translateY(0);animation:client8 8s ease-in-out infinite}
+</style>
+<rect x="278.8" y="58" width="26" height="24" rx="3" fill="none" stroke="#3d464f"/>
+<g transform="translate(0)" class="client8">
+<rect x="278.8" y="58" width="26" height="24" rx="3" fill="#212830" stroke="#3d464f"/>
+<text x="291.8" y="74" fill="#adb7c1" font-size="12" font-weight="600" text-anchor="middle" class="mono">409</text>
+</g>
+<style>
+@keyframes client9{0%,7%{opacity:0;transform:translateY(-27px)}13%,38%{opacity:1;transform:translateY(-20px)}42%,91%{opacity:1;transform:translateY(0)}99%,100%{opacity:0;transform:translateY(0)}}
+.client9{transform:translateY(0);animation:client9 8s ease-in-out infinite}
+</style>
+<rect x="312.40000000000003" y="58" width="26" height="24" rx="3" fill="none" stroke="#3d464f"/>
+<g transform="translate(0)" class="client9">
+<rect x="312.40000000000003" y="58" width="26" height="24" rx="3" fill="#212830" stroke="#3d464f"/>
+<text x="325.40000000000003" y="74" fill="#adb7c1" font-size="12" font-weight="600" text-anchor="middle" class="mono">409</text>
+</g>
+<style>
+@keyframes client10{0%,7%{opacity:0;transform:translateY(-27px)}13%,26%{opacity:1;transform:translateY(-20px)}30%,91%{opacity:1;transform:translateY(0)}99%,100%{opacity:0;transform:translateY(0)}}
+.client10{transform:translateY(0);animation:client10 8s ease-in-out infinite}
+</style>
+<rect x="346.0" y="58" width="26" height="24" rx="3" fill="none" stroke="#3d464f"/>
+<g transform="translate(0)" class="client10">
+<rect x="346.0" y="58" width="26" height="24" rx="3" fill="#212830" stroke="#3d464f"/>
+<text x="359.0" y="74" fill="#adb7c1" font-size="12" font-weight="600" text-anchor="middle" class="mono">409</text>
+</g>
+<style>
+@keyframes client11{0%,7%{opacity:0;transform:translateY(-27px)}13%,38%{opacity:1;transform:translateY(-20px)}42%,91%{opacity:1;transform:translateY(0)}99%,100%{opacity:0;transform:translateY(0)}}
+.client11{transform:translateY(0);animation:client11 8s ease-in-out infinite}
+</style>
+<rect x="379.6" y="58" width="26" height="24" rx="3" fill="none" stroke="#3d464f"/>
+<g transform="translate(0)" class="client11">
+<rect x="379.6" y="58" width="26" height="24" rx="3" fill="#212830" stroke="#3d464f"/>
+<text x="392.6" y="74" fill="#adb7c1" font-size="12" font-weight="600" text-anchor="middle" class="mono">409</text>
+</g>
+<g transform="translate(0)" class="done">
+<text x="9" y="108" fill="#56d364" font-size="13" font-weight="500" text-anchor="start" class="mono"> 1 × 201   Created</text>
+<text x="9" y="130" fill="#adb7c1" font-size="13" font-weight="400" text-anchor="start" class="mono">11 × 409   PAYMENT_IN_PROGRESS</text>
+</g>
+<g transform="translate(0)" class="row">
+<text x="9" y="160" fill="#e6edf3" font-size="13" font-weight="400" text-anchor="start" class="mono">SELECT count(*) FROM payments</text>
+<text x="406" y="160" fill="#56d364" font-size="15" font-weight="600" text-anchor="end" class="mono">1</text>
+</g>
+
+<style>
+@media (prefers-reduced-motion: reduce) {
+  * { animation:none !important }
+  .pointer { display:none }
+}
+</style>
+</svg>

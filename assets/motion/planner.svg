@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="840" height="288" viewBox="0 0 420 144" role="img" aria-labelledby="title desc">
+<title id="title">Burmalstu</title>
+<desc id="desc">The student asks for a workout tomorrow at 6 pm, reviews the request in Planner and saves the event for Friday.</desc>
+<style>
+text { font-family: -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif; font-variant-numeric:tabular-nums }
+.mono { font-family: SFMono-Regular,Menlo,Consolas,monospace }
+</style>
+<style>
+
+@keyframes ask {0%,6%,96%,100%{opacity:0;transform:translateY(5px)}12%,90%{opacity:1;transform:none}}
+.question{animation:ask 9s ease-out infinite}
+@keyframes reply{0%,16%,43%,100%{opacity:0}20%,39%{opacity:1}}
+.reply{opacity:0;animation:reply 9s ease-in-out infinite}
+@keyframes review{0%,43%,68%,100%{opacity:0}47%,64%{opacity:1}}
+.review{opacity:0;animation:review 9s ease-in-out infinite}
+@keyframes result{0%,68%,100%{opacity:0}72%,90%{opacity:1}}
+.result{animation:result 9s ease-in-out infinite}
+
+</style>
+<g transform="translate(0)" class="question">
+<rect x="116" y="6" width="296" height="34" rx="16" fill="#085ec8" />
+<text x="264" y="28" fill="white" font-size="15" font-weight="450" text-anchor="middle" >Add a workout tomorrow at 6 pm.</text>
+</g>
+<g transform="translate(0)" class="reply">
+<text x="10" y="65" fill="#495662" font-size="12.5" font-weight="550" text-anchor="start" >AI Assistant</text>
+<text x="10" y="87" fill="#1f2328" font-size="15" font-weight="400" text-anchor="start" >I can add that to your calendar.</text>
+<rect x="10" y="101" width="147" height="29" rx="14.5" fill="#085ec8" />
+<text x="83.5" y="120.5" fill="white" font-size="13" font-weight="550" text-anchor="middle" >Continue to event</text>
+</g>
+<g transform="translate(0)" class="review">
+<text x="10" y="65" fill="#495662" font-size="12.5" font-weight="550" text-anchor="start" >Event description</text>
+<rect x="9" y="72" width="299" height="28" rx="5" fill="none" stroke="#d0d7de"/>
+<text x="16" y="91" fill="#1f2328" font-size="14" font-weight="400" text-anchor="start" >Add a workout tomorrow at 6 pm.</text>
+<rect x="10" y="108" width="104" height="29" rx="14.5" fill="#085ec8" />
+<text x="62.0" y="127.5" fill="white" font-size="13" font-weight="550" text-anchor="middle" >Add event</text>
+</g>
+<g transform="translate(0)" class="result">
+<text x="10" y="68" fill="#495662" font-size="13" font-weight="500" text-anchor="start" >Friday, December 11</text>
+<path d="M11 82v46" fill="none" stroke="#085ec8" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" />
+<text x="22" y="98" fill="#1f2328" font-size="16" font-weight="600" text-anchor="start" >Workout</text>
+<text x="22" y="121" fill="#495662" font-size="14" font-weight="400" text-anchor="start" >18:00 – 19:30</text>
+</g>
+
+<style>
+@media (prefers-reduced-motion: reduce) {
+  * { animation:none !important }
+  .pointer { display:none }
+}
+</style>
+</svg>
