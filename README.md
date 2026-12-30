@@ -1,61 +1,38 @@
-I'm **Egor**. I study computer science at BMSTU and write apps for my Mac.
-
 <picture>
-  <source media="(max-width: 680px)" srcset="assets/motion/mac-small.svg?v=1bb8ce6e26e5">
-  <img width="820" src="assets/motion/mac.svg?v=3d5dfe8faafb" alt="TorrentPlayer plays a film countdown, DynamicIsland starts a timer in the notch and HWMonitor shows the chip temperature in the menu bar.">
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/showcase/showcase-dark-mobile.svg?v=0a53d87b928a">
+  <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="assets/showcase/showcase-light-mobile.svg?v=a0e27f5b2104">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/showcase/showcase-dark.svg?v=75f4004b55a1">
+  <source media="(prefers-color-scheme: light)" srcset="assets/showcase/showcase-light.svg?v=9564e2a17d52">
+  <img src="assets/showcase/showcase-light.svg?v=9564e2a17d52" width="100%" alt="Egor, gdfaler. CS student at BMSTU. Animated diagrams show library search in Burmalstu, Apple silicon monitoring in HWMonitor, streaming in TorrentPlayer, DynamicIsland controls and next-token prediction in GDF AI, followed by GitHub activity. Project links follow the animation.">
 </picture>
 
-- [TorrentPlayer](https://github.com/gdfaler/TorrentPlayer) plays a video while the torrent is still downloading. The player uses AppKit, mpv and libtorrent.
-- [DynamicIsland](https://github.com/gdfaler/DynamicIsland) puts a timer, playback controls and Codex activity around the MacBook camera.
-- [HWMonitor](https://github.com/gdfaler/HWMonitor) shows what's heating up the chip and can lower the priority of background processes.
-- [ClipShot](https://github.com/gdfaler/ClipShot) copies a screenshot to the clipboard with a keyboard shortcut.
+I'm **Egor**, a computer science student at **BMSTU**. I build native Mac apps, backend services and AI assistants that run on local models.
 
 ### Team projects
 
-**[Burmalstu](https://github.com/akkne/dobrobmstu)** is our student portal. I built the assistant's backend and deployed its language model on our server. Students can ask when their next class starts, [look up a book](https://github.com/akkne/dobrobmstu/pull/49) or [add an event](https://github.com/akkne/dobrobmstu/pull/50). I also worked on [service recovery](https://github.com/akkne/dobrobmstu/pull/25) and the [news editor](https://github.com/akkne/dobrobmstu/pull/29).
+**[Burmalstu](https://github.com/akkne/dobrobmstu) · University portal**
 
-<details>
-<summary>Adding a workout to the calendar</summary>
+As the team's AI and DevOps engineer, I built the student assistant's backend and deployed its local language model. Students can ask about their next class, [find books in the university catalog](https://github.com/akkne/dobrobmstu/pull/49) and [turn a message into a calendar event](https://github.com/akkne/dobrobmstu/pull/50). I also worked on [service recovery](https://github.com/akkne/dobrobmstu/pull/25) and built the [news service and admin panel](https://github.com/akkne/dobrobmstu/pull/29).
 
-<a href="https://github.com/akkne/dobrobmstu/blob/009814c8e47c20b1a2e9df24eddc41c040eb4f25/frontend/lks/tests/assistant-planning.spec.ts#L47"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/motion/planner-dark.svg?v=558fb24cd03d">
-  <img width="420" src="assets/motion/planner.svg?v=61924c2f2e4f" alt="The assistant sends a workout request to Planner. The student confirms the event for tomorrow at 6 pm.">
-</picture></a>
+**[VPOTOKE](https://github.com/AndrewStrizhevskiy/vpotoke-case3-tips) · QR tipping**
 
-[Planner test](https://github.com/akkne/dobrobmstu/blob/009814c8e47c20b1a2e9df24eddc41c040eb4f25/frontend/lks/tests/assistant-planning.spec.ts#L47)
+I implemented the [FastAPI endpoints](https://github.com/AndrewStrizhevskiy/vpotoke-case3-tips/commit/5c1ead8852817d0f6f7e4874e97eccf38c278879) and [PostgreSQL storage](https://github.com/AndrewStrizhevskiy/vpotoke-case3-tips/commit/bc2c7643a71ed03347fd9ca6dc55f083a90b837c), including tests for simultaneous payment requests.
 
-</details>
+**[Detective Board](https://github.com/AndrewStrizhevskiy/detective-board) · GraphRAG**
 
-**[VPOTOKE](https://github.com/AndrewStrizhevskiy/vpotoke-case3-tips)** lets guests leave a tip by scanning their receipt. I wrote the [FastAPI endpoints](https://github.com/AndrewStrizhevskiy/vpotoke-case3-tips/commit/5c1ead8852817d0f6f7e4874e97eccf38c278879) and the [PostgreSQL storage layer](https://github.com/AndrewStrizhevskiy/vpotoke-case3-tips/commit/bc2c7643a71ed03347fd9ca6dc55f083a90b837c).
+I [optimized rendering](https://github.com/AndrewStrizhevskiy/detective-board/pull/30) for large evidence boards and [tested whether the system could identify the culprit](https://github.com/AndrewStrizhevskiy/detective-board/pull/34) in Sherlock Holmes stories.
 
-<details>
-<summary>What happens when 12 requests hit the same QR code?</summary>
+### Native macOS apps
 
-<a href="https://github.com/AndrewStrizhevskiy/vpotoke-case3-tips/blob/843a00961d5c792f95b1c58b54c281091d301133/tests/test_http.py#L327"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/motion/parallel-dark.svg?v=5ba7bb19d78f">
-  <img width="420" src="assets/motion/parallel.svg?v=a49c6ec654a0" alt="One request creates a payment. The other eleven get HTTP 409. The database contains one payment.">
-</picture></a>
+| App | What it does |
+| --- | --- |
+| <a href="https://github.com/gdfaler/HWMonitor"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/showcase/link-hwmonitor-dark.svg?v=9a2622b1384d"><img src="assets/showcase/link-hwmonitor-light.svg?v=75b83610f8c3" height="28" alt="HWMonitor"></picture></a> | Reads Apple silicon sensors and lowers background process priority when the chip gets hot. |
+| <a href="https://github.com/gdfaler/TorrentPlayer"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/showcase/link-torrentplayer-dark.svg?v=98a4b65f58e6"><img src="assets/showcase/link-torrentplayer-light.svg?v=6ae0ec14cf0a" height="28" alt="TorrentPlayer"></picture></a> | Plays local files and streams video while it downloads. Swift and AppKit on top of a C++ core. |
+| <a href="https://github.com/gdfaler/DynamicIsland"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/showcase/link-dynamicisland-dark.svg?v=ff6022a20e9f"><img src="assets/showcase/link-dynamicisland-light.svg?v=2e04077a2420" height="28" alt="DynamicIsland"></picture></a> | Puts media controls, timers and Codex activity around the MacBook camera. |
+| <a href="https://github.com/gdfaler/ClipShot"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/showcase/link-clipshot-dark.svg?v=2f0f3f5a28bc"><img src="assets/showcase/link-clipshot-light.svg?v=3d62b7e5d185" height="28" alt="ClipShot"></picture></a> | Copies a screenshot directly to the clipboard with a configurable shortcut. |
 
-[Concurrency test](https://github.com/AndrewStrizhevskiy/vpotoke-case3-tips/blob/843a00961d5c792f95b1c58b54c281091d301133/tests/test_http.py#L327)
+### Other projects
 
-</details>
-
-**[Detective Board](https://github.com/AndrewStrizhevskiy/detective-board)** maps connections between clues. I [sped up rendering](https://github.com/AndrewStrizhevskiy/detective-board/pull/30) on large boards and [tested whether it could identify the culprit](https://github.com/AndrewStrizhevskiy/detective-board/pull/34) in Sherlock Holmes stories.
-
-### Side projects
-
-I built [GDF AI](https://github.com/gdfaler/gdf_ai), a four-layer transformer in PyTorch, to learn how text generation works. On the tiny dialogue dataset in the repo, it mostly memorizes the answers.
-
-<details>
-<summary>Checking the KV cache against a full forward pass</summary>
-
-<a href="https://github.com/gdfaler/gdf_ai/blob/074e3e434a7a67d323d80699421dd7a8eb10e4a8/tests/test_model.py#L26"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/motion/cache-dark.svg?v=9496b339b0bd">
-  <img width="420" src="assets/motion/cache.svg?v=0c685d495353" alt="A 32-token forward pass and a cached run starting with 10 tokens agree within the test tolerance.">
-</picture></a>
-
-[Model test](https://github.com/gdfaler/gdf_ai/blob/074e3e434a7a67d323d80699421dd7a8eb10e4a8/tests/test_model.py#L26)
-
-</details>
-
-I've also made a [voxel world in OpenGL](https://github.com/gdfaler/MineAndCraft), a [terminal-style survival game](https://github.com/gdfaler/FiveNightOnYourOwn) and a [C++ array library](https://github.com/gdfaler/arraylib).
+- **Machine learning** · [GDF AI](https://github.com/gdfaler/gdf_ai) is a small transformer I built in PyTorch to study tokenization, training and text generation.
+- **Graphics and games** · [MineAndCraft](https://github.com/gdfaler/MineAndCraft) generates a voxel world in Java and OpenGL. [FiveNightOnYourOwn](https://github.com/gdfaler/FiveNightOnYourOwn) renders a survival game in a JavaFX terminal.
+- **Libraries and tools** · [arraylib](https://github.com/gdfaler/arraylib) is a C++17 shared library with a CMake build and CTest coverage.
