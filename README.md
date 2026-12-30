@@ -32,12 +32,10 @@ I [optimized rendering](https://github.com/AndrewStrizhevskiy/detective-board/pu
 
 ### Native macOS apps
 
-| App | What it does |
-| --- | --- |
-| <a href="https://github.com/gdfaler/HWMonitor"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/showcase/link-hwmonitor-dark.svg?v=9a2622b1384d"><img src="assets/showcase/link-hwmonitor-light.svg?v=75b83610f8c3" height="28" alt="HWMonitor"></picture></a> | Reads Apple silicon sensors and lowers background process priority when the chip gets hot. |
-| <a href="https://github.com/gdfaler/TorrentPlayer"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/showcase/link-torrentplayer-dark.svg?v=98a4b65f58e6"><img src="assets/showcase/link-torrentplayer-light.svg?v=6ae0ec14cf0a" height="28" alt="TorrentPlayer"></picture></a> | Plays local files and streams video while it downloads. Swift and AppKit on top of a C++ core. |
-| <a href="https://github.com/gdfaler/DynamicIsland"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/showcase/link-dynamicisland-dark.svg?v=ff6022a20e9f"><img src="assets/showcase/link-dynamicisland-light.svg?v=2e04077a2420" height="28" alt="DynamicIsland"></picture></a> | Puts media controls, timers and Codex activity around the MacBook camera. |
-| <a href="https://github.com/gdfaler/ClipShot"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/showcase/link-clipshot-dark.svg?v=2f0f3f5a28bc"><img src="assets/showcase/link-clipshot-light.svg?v=3d62b7e5d185" height="28" alt="ClipShot"></picture></a> | Copies a screenshot directly to the clipboard with a configurable shortcut. |
+- **[HWMonitor](https://github.com/gdfaler/HWMonitor)** reads Apple silicon sensors and lowers the priority of background processes when the chip gets hot.
+- **[TorrentPlayer](https://github.com/gdfaler/TorrentPlayer)** plays local files and streams video as it downloads. It pairs a Swift and AppKit interface with a C++ core.
+- **[DynamicIsland](https://github.com/gdfaler/DynamicIsland)** puts media controls, timers and Codex activity around the MacBook camera.
+- **[ClipShot](https://github.com/gdfaler/ClipShot)** copies a screenshot straight to the clipboard with a configurable keyboard shortcut.
 
 ### Other projects
 
