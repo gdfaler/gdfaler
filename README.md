@@ -1,10 +1,18 @@
-<picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gdfaler/gdfaler/contribution-world/showcase-dark-mobile.svg">
-  <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/gdfaler/gdfaler/contribution-world/showcase-light-mobile.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gdfaler/gdfaler/contribution-world/showcase-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/gdfaler/gdfaler/contribution-world/showcase-light.svg">
-  <img src="https://raw.githubusercontent.com/gdfaler/gdfaler/contribution-world/showcase-light.svg" width="100%" alt="Egor, gdfaler. CS student at BMSTU. Animated scenes: an introduction, schematics of DynamicIsland, HWMonitor and TorrentPlayer, and a weekly chart of GitHub contributions over the last year. Project links follow the animation.">
-</picture>
+<p align="center">
+  <picture>
+    <source media="(max-width: 840px)" srcset="assets/motion/cover-mobile.svg?v=104d176d62e4">
+    <img src="assets/motion/cover.svg?v=30a0bd491f30" width="804" alt="Egor (@gdfaler) · Computer science at BMSTU · Native apps, backend and AI">
+  </picture>
+</p>
+
+<p align="center">
+  <a href="https://github.com/akkne/dobrobmstu"><img src="assets/motion/burmalstu.svg?v=b1133e14d61b" width="400" alt="Burmalstu · A message becomes a calendar event."></a>
+  <a href="https://github.com/gdfaler/HWMonitor"><img src="assets/motion/hwmonitor.svg?v=d93c68726b22" width="400" alt="HWMonitor · Heat and power on Apple silicon."></a><br>
+  <a href="https://github.com/gdfaler/TorrentPlayer"><img src="assets/motion/torrentplayer.svg?v=025a794ec748" width="400" alt="TorrentPlayer · Play video as it downloads."></a>
+  <a href="https://github.com/gdfaler/DynamicIsland"><img src="assets/motion/dynamicisland.svg?v=e7dd22adc1ee" width="400" alt="DynamicIsland · Music and timers at the MacBook notch."></a><br>
+  <a href="https://github.com/AndrewStrizhevskiy/vpotoke-case3-tips"><img src="assets/motion/vpotoke.svg?v=47634af36b91" width="400" alt="VPOTOKE · Scan a receipt to leave a tip."></a>
+  <a href="https://github.com/gdfaler/gdf_ai"><img src="assets/motion/gdf-ai.svg?v=6bcd6f0bf9b6" width="400" alt="GDF AI · A language model built from scratch."></a>
+</p>
 
 I'm **Egor**, a computer science student at **BMSTU**. I build native Mac apps, backend services and AI assistants that run on local models.
 
@@ -36,3 +44,10 @@ I [optimized rendering](https://github.com/AndrewStrizhevskiy/detective-board/pu
 - **Machine learning** · [GDF AI](https://github.com/gdfaler/gdf_ai) is a small transformer I built in PyTorch to study tokenization, training and text generation.
 - **Graphics and games** · [MineAndCraft](https://github.com/gdfaler/MineAndCraft) generates a voxel world in Java and OpenGL. [FiveNightOnYourOwn](https://github.com/gdfaler/FiveNightOnYourOwn) renders a survival game in a JavaFX terminal.
 - **Libraries and tools** · [arraylib](https://github.com/gdfaler/arraylib) is a C++17 shared library with a CMake build and CTest coverage.
+
+<p align="center">
+  <picture>
+    <source media="(max-width: 840px)" srcset="assets/motion/activity-mobile.svg?v=834dd02b6779">
+    <img src="assets/motion/activity.svg?v=7739b945b6b3" width="804" alt="335 GitHub contributions on 50 active days from December 31, 2025 to December 30, 2026. Each bar represents one week.">
+  </picture>
+</p>

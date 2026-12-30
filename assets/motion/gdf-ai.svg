@@ -1,0 +1,309 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="800" height="560" viewBox="0 0 800 560" role="img" aria-labelledby="title description">
+<title id="title">GDF AI · PyTorch</title>
+<desc id="description">A retro terminal illustrates how a model predicts the next token. A language model built from scratch.</desc>
+<defs>
+<radialGradient id="base" cx="50%" cy="40%" r="67%">
+<stop offset="0%" stop-color="#422f78" stop-opacity="1"/>
+<stop offset="100%" stop-color="#100d1c" stop-opacity="1"/>
+</radialGradient>
+<linearGradient id="shade" x1="0%" y1="0%" x2="0%" y2="100%">
+<stop offset="0%" stop-color="#030511" stop-opacity=".20"/>
+<stop offset="19%" stop-color="#000000" stop-opacity="0"/>
+<stop offset="64%" stop-color="#020308" stop-opacity="0"/>
+<stop offset="80%" stop-color="#060812" stop-opacity=".36"/>
+<stop offset="100%" stop-color="#040710" stop-opacity=".83"/>
+</linearGradient>
+<clipPath id="edges">
+<rect x="0" y="0" width="800" height="560" rx="30" fill="#fff" />
+</clipPath>
+</defs>
+<g clip-path="url(#edges)">
+<rect x="0" y="0" width="800" height="560" rx="0" fill="url(#base)" />
+<defs>
+<filter id="gdSmall" x="-50%" y="-50%" width="200%" height="200%">
+<feGaussianBlur stdDeviation="4"/>
+</filter>
+<pattern id="gdScan" width="4" height="5" patternUnits="userSpaceOnUse">
+<path d="M0 1H4" stroke="#071516" stroke-opacity=".32" stroke-width="1.2"/>
+</pattern>
+<linearGradient id="gdShelf" x1="0%" y1="0%" x2="100%" y2="100%">
+<stop offset="0%" stop-color="#d7cce1" stop-opacity="1"/>
+<stop offset="33%" stop-color="#ffffff" stop-opacity="1"/>
+<stop offset="66%" stop-color="#d1c7d3" stop-opacity="1"/>
+<stop offset="100%" stop-color="#b1a3c3" stop-opacity="1"/>
+</linearGradient>
+<linearGradient id="gdCase" x1="0%" y1="0%" x2="100%" y2="100%">
+<stop offset="0%" stop-color="#fff3de" stop-opacity="1"/>
+<stop offset="33%" stop-color="#d9cde1" stop-opacity="1"/>
+<stop offset="66%" stop-color="#d0c1d4" stop-opacity="1"/>
+<stop offset="100%" stop-color="#9890ae" stop-opacity="1"/>
+</linearGradient>
+<linearGradient id="gdCaseSide" x1="0%" y1="0%" x2="0%" y2="100%">
+<stop offset="0%" stop-color="#968aa2" stop-opacity="1"/>
+<stop offset="33%" stop-color="#736c92" stop-opacity="1"/>
+<stop offset="66%" stop-color="#4f496d" stop-opacity="1"/>
+<stop offset="100%" stop-color="#53496e" stop-opacity="1"/>
+</linearGradient>
+<linearGradient id="gdFace" x1="0%" y1="0%" x2="0%" y2="100%">
+<stop offset="0%" stop-color="#665c76" stop-opacity="1"/>
+<stop offset="33%" stop-color="#948c95" stop-opacity="1"/>
+<stop offset="66%" stop-color="#433e50" stop-opacity="1"/>
+<stop offset="100%" stop-color="#e5deec" stop-opacity="1"/>
+</linearGradient>
+<linearGradient id="gdDial" x1="0%" y1="0%" x2="100%" y2="100%">
+<stop offset="0%" stop-color="#f8efe9" stop-opacity="1"/>
+<stop offset="50%" stop-color="#b9abc0" stop-opacity="1"/>
+<stop offset="100%" stop-color="#736879" stop-opacity="1"/>
+</linearGradient>
+<linearGradient id="gdKeys" x1="0%" y1="0%" x2="0%" y2="100%">
+<stop offset="0%" stop-color="#fcf9ed" stop-opacity="1"/>
+<stop offset="100%" stop-color="#e2d8e6" stop-opacity="1"/>
+</linearGradient>
+<linearGradient id="gdGlass" x1="0%" y1="0%" x2="100%" y2="100%">
+<stop offset="0%" stop-color="#b1eeff" stop-opacity=".12"/>
+<stop offset="45%" stop-color="#b1eeff" stop-opacity=".01"/>
+<stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+</linearGradient>
+<radialGradient id="gdScreen" cx="50%" cy="56%" r="66%">
+<stop offset="0%" stop-color="#133c3f" stop-opacity="1"/>
+<stop offset="50%" stop-color="#0b262a" stop-opacity="1"/>
+<stop offset="100%" stop-color="#041519" stop-opacity="1"/>
+</radialGradient>
+<radialGradient id="gdHalo" >
+<stop offset="0%" stop-color="#bb76ff" stop-opacity=".8"/>
+<stop offset="50%" stop-color="#6f45ff" stop-opacity=".32"/>
+<stop offset="100%" stop-color="#a688ff" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="gdDesk" >
+<stop offset="0%" stop-color="#090223" stop-opacity="1"/>
+<stop offset="50%" stop-color="#160935" stop-opacity=".76"/>
+<stop offset="100%" stop-color="#07051c" stop-opacity="0"/>
+</radialGradient>
+</defs>
+<style>
+.gd-key{animation:gd-key 7s ease-in-out infinite}
+@keyframes gd-key{0%,5%,100%{transform:translateY(0)}2%{transform:translateY(4px)}}
+.gd-token{animation:gd-type 7s steps(1,end) infinite}
+@keyframes gd-type{0%,13%,85%,100%{opacity:0}14%,84%{opacity:1}}
+.gd-next{animation:gd-next 7s steps(1,end) infinite}
+@keyframes gd-next{0%,30%,85%,100%{opacity:0}31%,84%{opacity:1}}
+.gd-result{animation:gd-result 7s steps(1,end) infinite}
+@keyframes gd-result{0%,51%,85%,100%{opacity:0}52%,84%{opacity:1}}
+.gd-cursor{animation:gd-move 7s steps(1,end) infinite,gd-blink 1s steps(1,end) infinite}
+@keyframes gd-move{0%,85%,100%{transform:translate(-37px,-48px)}14%{transform:translate(39px,-48px)}31%{transform:translate(94px,-48px)}52%{transform:translate(0,0)}}
+@keyframes gd-blink{0%,79%{opacity:1}80%,100%{opacity:0}}
+.gd-disk{animation:gd-disk 7s ease infinite}
+@keyframes gd-disk{0%,12%,18%,29%,38%,50%,59%,100%{opacity:.24}14%,31%,54%{opacity:1}}
+.gd-grid{animation:gd-grid 7s ease-in-out infinite}
+@keyframes gd-grid{0%,100%{opacity:.7}54%{opacity:1}}
+</style>
+<ellipse cx="407" cy="245" rx="383" ry="275" fill="url(#gdHalo)" />
+<g class="gd-grid">
+<path d="M0 258H800" fill="none" stroke="#cfa3ff" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity=".18"/>
+<path d="M0 270H800" fill="none" stroke="#cfa3ff" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity=".18"/>
+<path d="M0 286H800" fill="none" stroke="#cfa3ff" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity=".18"/>
+<path d="M0 306H800" fill="none" stroke="#cfa3ff" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity=".18"/>
+<path d="M0 332H800" fill="none" stroke="#cfa3ff" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity=".18"/>
+<path d="M0 366H800" fill="none" stroke="#cfa3ff" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity=".18"/>
+<path d="M0 410H800" fill="none" stroke="#cfa3ff" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity=".18"/>
+<path d="M0 466H800" fill="none" stroke="#cfa3ff" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity=".18"/>
+<path d="M0 534H800" fill="none" stroke="#cfa3ff" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity=".18"/>
+<path d="M-51 258L-1382 560" fill="none" stroke="#eca8ff" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity=".16"/>
+<path d="M-10 258L-1220 560" fill="none" stroke="#eca8ff" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity=".16"/>
+<path d="M31 258L-1058 560" fill="none" stroke="#eca8ff" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity=".16"/>
+<path d="M72 258L-896 560" fill="none" stroke="#eca8ff" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity=".16"/>
+<path d="M113 258L-734 560" fill="none" stroke="#eca8ff" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity=".16"/>
+<path d="M154 258L-572 560" fill="none" stroke="#eca8ff" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity=".16"/>
+<path d="M195 258L-410 560" fill="none" stroke="#eca8ff" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity=".16"/>
+<path d="M236 258L-248 560" fill="none" stroke="#eca8ff" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity=".16"/>
+<path d="M277 258L-86 560" fill="none" stroke="#eca8ff" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity=".16"/>
+<path d="M318 258L76 560" fill="none" stroke="#eca8ff" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity=".16"/>
+<path d="M359 258L238 560" fill="none" stroke="#eca8ff" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity=".16"/>
+<path d="M400 258L400 560" fill="none" stroke="#eca8ff" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity=".16"/>
+<path d="M441 258L562 560" fill="none" stroke="#eca8ff" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity=".16"/>
+<path d="M482 258L724 560" fill="none" stroke="#eca8ff" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity=".16"/>
+<path d="M523 258L886 560" fill="none" stroke="#eca8ff" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity=".16"/>
+<path d="M564 258L1048 560" fill="none" stroke="#eca8ff" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity=".16"/>
+<path d="M605 258L1210 560" fill="none" stroke="#eca8ff" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity=".16"/>
+<path d="M646 258L1372 560" fill="none" stroke="#eca8ff" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity=".16"/>
+<path d="M687 258L1534 560" fill="none" stroke="#eca8ff" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity=".16"/>
+<path d="M728 258L1696 560" fill="none" stroke="#eca8ff" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity=".16"/>
+<path d="M769 258L1858 560" fill="none" stroke="#eca8ff" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity=".16"/>
+<path d="M810 258L2020 560" fill="none" stroke="#eca8ff" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity=".16"/>
+<path d="M851 258L2182 560" fill="none" stroke="#eca8ff" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity=".16"/>
+</g>
+<ellipse cx="408" cy="365" rx="364" ry="73" fill="url(#gdDesk)" />
+<path d="M620 298C724 350 714 262 780 296C802 308 775 346 854 365" fill="none" stroke="#151229" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M620 295C724 347 714 259 780 293C802 305 775 343 854 362" fill="none" stroke="#73608a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M232 277H609V331L557 359H222L214 350V309Z" fill="url(#gdCaseSide)" />
+<rect x="222" y="298" width="335" height="60" rx="10" fill="#918798" />
+<rect x="239" y="300" width="294" height="37" rx="4" fill="#2d2841" />
+<path d="M201 85L264 50Q270 47 285 47H606Q633 48 638 69L640 286Q639 303 616 311L559 331L548 91Z" fill="url(#gdCaseSide)" />
+<path d="M195 87Q224 57 255 44L598 44Q619 46 627 54L556 92Z" fill="url(#gdShelf)" />
+<path d="M266 68l20-10" fill="none" stroke="#776981" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M301 68l20-10" fill="none" stroke="#776981" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M336 68l20-10" fill="none" stroke="#776981" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M371 68l20-10" fill="none" stroke="#776981" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M406 68l20-10" fill="none" stroke="#776981" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M441 68l20-10" fill="none" stroke="#776981" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M476 68l20-10" fill="none" stroke="#776981" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M511 68l20-10" fill="none" stroke="#776981" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M574.0 113.0v65" fill="none" stroke="#433654" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M578.65 111.3v65" fill="none" stroke="#433654" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M583.3 109.6v65" fill="none" stroke="#433654" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M587.95 107.9v65" fill="none" stroke="#433654" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M592.6 106.2v65" fill="none" stroke="#433654" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M597.25 104.5v65" fill="none" stroke="#433654" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M601.9 102.8v65" fill="none" stroke="#433654" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M606.55 101.1v65" fill="none" stroke="#433654" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M611.2 99.4v65" fill="none" stroke="#433654" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M615.85 97.7v65" fill="none" stroke="#433654" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M620.5 96.0v65" fill="none" stroke="#433654" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M625.15 94.3v65" fill="none" stroke="#433654" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="181" y="75" width="390" height="261" rx="27" fill="#4d405e" />
+<rect x="181" y="71" width="390" height="259" rx="27" fill="url(#gdCase)" stroke="#ede1e8" stroke-width="2"/>
+<rect x="194" y="83" width="360" height="233" rx="17" fill="none" stroke="#554866" stroke-width="1.5" stroke-opacity=".50"/>
+<rect x="205" y="96" width="330" height="187" rx="28" fill="url(#gdFace)" />
+<rect x="215" y="103" width="310" height="173" rx="25" fill="#271e31" />
+<path d="M239 113 Q369 105 503 113 Q517 116 518 134 Q524 193 517 252 Q515 266 500 268 Q370 274 238 267 Q221 264 221 245 Q216 188 222 133 Q224 114 239 113Z" fill="url(#gdScreen)" stroke="#3a4849" stroke-width="2"/>
+<text x="244" y="146" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="14" font-weight="600" letter-spacing="2" text-anchor="start" fill="#95e8d1" >LOCAL MODEL</text>
+<circle cx="467" cy="140" r="2.8" fill="#91e7c6" opacity="1.0"/>
+<circle cx="478" cy="140" r="2.8" fill="#91e7c6" opacity="0.75"/>
+<circle cx="489" cy="140" r="2.8" fill="#91e7c6" opacity="0.5"/>
+<path d="M244 158H493" fill="none" stroke="#70efbc" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity=".4"/>
+<g opacity=".32" filter="url(#gdSmall)">
+<text x="241" y="202" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="32" font-weight="600" letter-spacing="-0.4" text-anchor="start" fill="#ceffe0" >The</text>
+<g class="gd-token">
+<text x="317" y="202" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="32" font-weight="600" letter-spacing="-0.4" text-anchor="start" fill="#ceffe0" >sky</text>
+</g>
+<g class="gd-next">
+<text x="393" y="202" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="32" font-weight="600" letter-spacing="-0.4" text-anchor="start" fill="#ceffe0" >is</text>
+</g>
+<g class="gd-result">
+<text x="241" y="250" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="32" font-weight="600" letter-spacing="-0.4" text-anchor="start" fill="#87f6d2" >blue.</text>
+</g>
+
+</g>
+<text x="241" y="202" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="32" font-weight="600" letter-spacing="-0.4" text-anchor="start" fill="#ceffe0" >The</text>
+<g class="gd-token">
+<text x="317" y="202" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="32" font-weight="600" letter-spacing="-0.4" text-anchor="start" fill="#ceffe0" >sky</text>
+</g>
+<g class="gd-next">
+<text x="393" y="202" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="32" font-weight="600" letter-spacing="-0.4" text-anchor="start" fill="#ceffe0" >is</text>
+</g>
+<g class="gd-result">
+<text x="241" y="250" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="32" font-weight="600" letter-spacing="-0.4" text-anchor="start" fill="#87f6d2" >blue.</text>
+</g>
+<rect x="342" y="226" width="15" height="29" rx="1" fill="#a6ffca" class="gd-cursor"/>
+<path d="M239 113 Q369 105 503 113 Q517 116 518 134 Q524 193 517 252 Q515 266 500 268 Q370 274 238 267 Q221 264 221 245 Q216 188 222 133 Q224 114 239 113Z" fill="url(#gdScan)" />
+<path d="M239 113Q369 105 503 113 Q517 116 518 134 Q523 145 520 155Q361 136 219 206Q219 111 239 113Z" fill="url(#gdGlass)" />
+<rect x="219" y="291" width="5" height="16" rx="2" fill="#5a4967" />
+<rect x="229" y="291" width="5" height="16" rx="2" fill="#5a4967" />
+<rect x="239" y="291" width="5" height="16" rx="2" fill="#5a4967" />
+<rect x="249" y="291" width="5" height="16" rx="2" fill="#5a4967" />
+<rect x="259" y="291" width="5" height="16" rx="2" fill="#5a4967" />
+<rect x="269" y="291" width="5" height="16" rx="2" fill="#5a4967" />
+<rect x="279" y="291" width="5" height="16" rx="2" fill="#5a4967" />
+<rect x="332" y="292" width="124" height="11" rx="4" fill="#615a72" />
+<rect x="335" y="294" width="118" height="5" rx="2" fill="#322937" />
+<rect x="469" y="292" width="14" height="8" rx="2" fill="#403247" />
+<rect x="470" y="294" width="11" height="5" rx="2" fill="#ff8758" class="gd-disk"/>
+<circle cx="512" cy="300" r="15" fill="#64566b" />
+<circle cx="511" cy="298" r="13" fill="url(#gdDial)" />
+<path d="M512 295l5-6" fill="none" stroke="#392e56" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M159 384L205 349H553L574 378V389L563 397H171L159 391Z" fill="#524569" />
+<path d="M159 384L200 342H552L574 378L562 387H169Z" fill="url(#gdShelf)" />
+<path d="M175 378L203 346H545L561 378Z" fill="#43344d" />
+<rect x="205" y="345" width="23" height="10" rx="2" fill="#837591" />
+<rect x="205" y="342" width="23" height="9" rx="2" fill="#ff8b5f" />
+<rect x="231" y="345" width="23" height="10" rx="2" fill="#837591" />
+<rect x="231" y="342" width="23" height="9" rx="2" fill="url(#gdKeys)" />
+<rect x="257" y="345" width="23" height="10" rx="2" fill="#837591" />
+<rect x="257" y="342" width="23" height="9" rx="2" fill="url(#gdKeys)" />
+<rect x="283" y="345" width="23" height="10" rx="2" fill="#837591" />
+<rect x="283" y="342" width="23" height="9" rx="2" fill="url(#gdKeys)" />
+<rect x="309" y="345" width="23" height="10" rx="2" fill="#837591" />
+<rect x="309" y="342" width="23" height="9" rx="2" fill="url(#gdKeys)" />
+<rect x="335" y="345" width="23" height="10" rx="2" fill="#837591" />
+<rect x="335" y="342" width="23" height="9" rx="2" fill="url(#gdKeys)" />
+<rect x="361" y="345" width="23" height="10" rx="2" fill="#837591" />
+<rect x="361" y="342" width="23" height="9" rx="2" fill="url(#gdKeys)" />
+<g class="gd-key" style="animation-delay:0.9s">
+<rect x="387" y="345" width="23" height="10" rx="2" fill="#837591" />
+<rect x="387" y="342" width="23" height="9" rx="2" fill="url(#gdKeys)" />
+</g>
+<rect x="413" y="345" width="23" height="10" rx="2" fill="#837591" />
+<rect x="413" y="342" width="23" height="9" rx="2" fill="url(#gdKeys)" />
+<rect x="439" y="345" width="23" height="10" rx="2" fill="#837591" />
+<rect x="439" y="342" width="23" height="9" rx="2" fill="url(#gdKeys)" />
+<rect x="465" y="345" width="23" height="10" rx="2" fill="#837591" />
+<rect x="465" y="342" width="23" height="9" rx="2" fill="url(#gdKeys)" />
+<rect x="491" y="345" width="23" height="10" rx="2" fill="#837591" />
+<rect x="491" y="342" width="23" height="9" rx="2" fill="url(#gdKeys)" />
+<rect x="517" y="345" width="23" height="10" rx="2" fill="#837591" />
+<rect x="517" y="342" width="23" height="9" rx="2" fill="url(#gdKeys)" />
+<rect x="194" y="357" width="24.8" height="10" rx="2" fill="#837591" />
+<rect x="194" y="354" width="24.8" height="9" rx="2" fill="url(#gdKeys)" />
+<rect x="221.8" y="357" width="24.8" height="10" rx="2" fill="#837591" />
+<rect x="221.8" y="354" width="24.8" height="9" rx="2" fill="url(#gdKeys)" />
+<rect x="249.6" y="357" width="24.8" height="10" rx="2" fill="#837591" />
+<rect x="249.6" y="354" width="24.8" height="9" rx="2" fill="url(#gdKeys)" />
+<rect x="277.4" y="357" width="24.8" height="10" rx="2" fill="#837591" />
+<rect x="277.4" y="354" width="24.8" height="9" rx="2" fill="url(#gdKeys)" />
+<g class="gd-key" style="animation-delay:2.07s">
+<rect x="305.2" y="357" width="24.8" height="10" rx="2" fill="#837591" />
+<rect x="305.2" y="354" width="24.8" height="9" rx="2" fill="url(#gdKeys)" />
+</g>
+<rect x="333" y="357" width="24.8" height="10" rx="2" fill="#837591" />
+<rect x="333" y="354" width="24.8" height="9" rx="2" fill="url(#gdKeys)" />
+<rect x="360.8" y="357" width="24.8" height="10" rx="2" fill="#837591" />
+<rect x="360.8" y="354" width="24.8" height="9" rx="2" fill="url(#gdKeys)" />
+<rect x="388.6" y="357" width="24.8" height="10" rx="2" fill="#837591" />
+<rect x="388.6" y="354" width="24.8" height="9" rx="2" fill="url(#gdKeys)" />
+<rect x="416.4" y="357" width="24.8" height="10" rx="2" fill="#837591" />
+<rect x="416.4" y="354" width="24.8" height="9" rx="2" fill="url(#gdKeys)" />
+<rect x="444.2" y="357" width="24.8" height="10" rx="2" fill="#837591" />
+<rect x="444.2" y="354" width="24.8" height="9" rx="2" fill="url(#gdKeys)" />
+<rect x="472" y="357" width="24.8" height="10" rx="2" fill="#837591" />
+<rect x="472" y="354" width="24.8" height="9" rx="2" fill="url(#gdKeys)" />
+<rect x="499.8" y="357" width="24.8" height="10" rx="2" fill="#837591" />
+<rect x="499.8" y="354" width="24.8" height="9" rx="2" fill="url(#gdKeys)" />
+<g class="gd-key" style="animation-delay:3.53s">
+<rect x="527.6" y="357" width="24.8" height="10" rx="2" fill="#837591" />
+<rect x="527.6" y="354" width="24.8" height="9" rx="2" fill="#ff8b5f" />
+</g>
+<rect x="183" y="369" width="26.6" height="10" rx="2" fill="#837591" />
+<rect x="183" y="366" width="26.6" height="9" rx="2" fill="#b2aac9" />
+<rect x="212.6" y="369" width="26.6" height="10" rx="2" fill="#837591" />
+<rect x="212.6" y="366" width="26.6" height="9" rx="2" fill="#b2aac9" />
+<rect x="242.2" y="369" width="26.6" height="10" rx="2" fill="#837591" />
+<rect x="242.2" y="366" width="26.6" height="9" rx="2" fill="#b2aac9" />
+<rect x="271.8" y="369" width="26.6" height="10" rx="2" fill="#837591" />
+<rect x="271.8" y="366" width="26.6" height="9" rx="2" fill="#b2aac9" />
+<g class="gd-key" style="animation-delay:2.8s">
+<rect x="301.4" y="369" width="145" height="10" rx="2" fill="#837591" />
+<rect x="301.4" y="366" width="145" height="9" rx="2" fill="#b2aac9" />
+</g>
+<rect x="449.4" y="369" width="26.6" height="10" rx="2" fill="#837591" />
+<rect x="449.4" y="366" width="26.6" height="9" rx="2" fill="#b2aac9" />
+<rect x="479" y="369" width="26.6" height="10" rx="2" fill="#837591" />
+<rect x="479" y="366" width="26.6" height="9" rx="2" fill="#b2aac9" />
+<rect x="508.6" y="369" width="26.6" height="10" rx="2" fill="#837591" />
+<rect x="508.6" y="366" width="26.6" height="9" rx="2" fill="#b2aac9" />
+<rect x="538.2" y="369" width="26.6" height="10" rx="2" fill="#837591" />
+<rect x="538.2" y="366" width="26.6" height="9" rx="2" fill="#b2aac9" />
+<rect x="0" y="0" width="800" height="560" rx="0" fill="url(#shade)" />
+<rect x="44" y="43" width="14" height="14" rx="7" fill="#c7adff" />
+<text x="76" y="58" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="20" font-weight="600" letter-spacing="2.1" text-anchor="start" fill="#f1f3f7" >PYTORCH</text>
+<path d="M732 64l25-25m-25 0h25v25" fill="none" stroke="#f8fafc" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+<text x="41" y="470" font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="61" font-weight="700" letter-spacing="-2.6" text-anchor="start" fill="#fcfdff" >GDF AI</text>
+<text x="44" y="518" font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="26" font-weight="400" letter-spacing="-0.2" text-anchor="start" fill="#e2e6f2" >A language model built from scratch.</text>
+<rect x="1" y="1" width="798" height="558" rx="29" fill="none" stroke="#f2f6ff" stroke-opacity=".135" stroke-width="2"/>
+</g>
+
+<style>
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</svg>
