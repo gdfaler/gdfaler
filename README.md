@@ -14,7 +14,7 @@ I'm **Egor**, a computer science student at **BMSTU**. I build native Mac apps, 
 
 As the team's AI and DevOps engineer, I built the student assistant's backend and deployed its local language model. Students can ask about their next class, [find books in the university catalog](https://github.com/akkne/dobrobmstu/pull/49) and [turn a message into a calendar event](https://github.com/akkne/dobrobmstu/pull/50). I also worked on [service recovery](https://github.com/akkne/dobrobmstu/pull/25) and built the [news service and admin panel](https://github.com/akkne/dobrobmstu/pull/29).
 
-**[ВПОТОКЕ](https://github.com/AndrewStrizhevskiy/vpotoke-case3-tips) · QR tipping**
+**[VPOTOKE](https://github.com/AndrewStrizhevskiy/vpotoke-case3-tips) · QR tipping**
 
 I implemented the [FastAPI endpoints](https://github.com/AndrewStrizhevskiy/vpotoke-case3-tips/commit/5c1ead8852817d0f6f7e4874e97eccf38c278879) and [PostgreSQL storage](https://github.com/AndrewStrizhevskiy/vpotoke-case3-tips/commit/bc2c7643a71ed03347fd9ca6dc55f083a90b837c), including tests for simultaneous payment requests.
 
