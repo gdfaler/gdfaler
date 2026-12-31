@@ -8,6 +8,8 @@
 
 I'm **Egor**, a computer science student at **BMSTU**. I build native Mac apps, backend services and AI assistants that run on local models.
 
+**[Portfolio ↗](https://gdfaler.github.io/)**
+
 ### Team projects
 
 **[Burmalstu](https://github.com/akkne/dobrobmstu) · University portal**
