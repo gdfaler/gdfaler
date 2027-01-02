@@ -7,12 +7,6 @@
       {
         "contributionDays": [
           {
-            "date": "2026-01-02",
-            "weekday": 5,
-            "contributionCount": 0,
-            "contributionLevel": "NONE"
-          },
-          {
             "date": "2026-01-03",
             "weekday": 6,
             "contributionCount": 0,
@@ -2401,6 +2395,12 @@
           {
             "date": "2027-01-01",
             "weekday": 5,
+            "contributionCount": 0,
+            "contributionLevel": "NONE"
+          },
+          {
+            "date": "2027-01-02",
+            "weekday": 6,
             "contributionCount": 0,
             "contributionLevel": "NONE"
           }
